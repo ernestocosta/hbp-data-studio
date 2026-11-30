@@ -1,0 +1,59 @@
+[project]
+name = "interface-bi-bp-backend"
+version = "0.1.0"
+description = "Backend da plataforma de BI da Beneficente Portuguesa do Pará"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlglot>=28,<29",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.13",
+    "pydantic-settings>=2.6",
+    "oracledb>=2.5",
+    "pyjwt>=2.9",
+    "httpx>=0.27",
+    "pywebpush>=2.0",
+    "pyotp>=2.9",
+    # Gráficos PNG do painel embutido nos e-mails de alerta (dashboard_snapshot.py).
+    "matplotlib>=3.8",
+    "Pillow>=10.0",
+    # Senha das conexões de dados (Administração › Conexões de dados) criptografada com Fernet.
+    "cryptography>=42",
+    # Envio de arquivo (SQLite/DuckDB/CSV/Excel) na tela de Conexões de dados.
+    "python-multipart>=0.0.9",
+    # Exportar tabela/planilha do painel em Excel formatado (exportar_excel.py) e ler Excel enviado.
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+# Drivers dos bancos da tela Conexões de dados (instalados na imagem do backend;
+# os testes do CI não precisam deles: cada conector importa o driver só quando usado).
+conectores = [
+    "pymysql>=1.1",
+    "pymssql>=2.3",
+    "pymongo>=4.6",
+    "redis>=5.0",
+    "cassandra-driver>=3.29",
+    "neo4j>=5.20",
+    "PyHive[hive_pure_sasl]>=0.7",
+    "snowflake-connector-python>=3.12",
+    "google-auth>=2.30",
+    "requests>=2.31",
+    "ibm_db>=3.2",
+    "firebird-driver>=1.10",
+    "duckdb>=1.1",
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

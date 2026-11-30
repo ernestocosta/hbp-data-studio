@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* Tailwind v4 usa prefers-color-scheme por padrão pra `dark:`. Redefine pra
+   depender da classe .dark na <html> (ver ThemeProvider.tsx), assim o toggle
+   manual do usuário manda mais que a preferência do SO quando ele escolhe. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bp-primary: #1a707e;
+  --color-bp-primary-hover: #145c68;
+  --color-bp-primary-muted: #e6f3f4;
+  --color-bp-green: #33b24a;
+  --color-bp-green-dark: #237a34;
+  --color-bp-green-muted: #eaf7ed;
+  --color-bp-cream: #f7f4ef;
+}
+
+:root {
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #242a2b;
+  background: var(--color-bp-cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* No modo escuro o teal/verde de marca saturado demais fica pesado sobre fundo
+   escuro (falha de contraste AA em texto pequeno) — versões "muted" trocam pra
+   um tom escurecido translúcido em vez do tint claro usado no modo claro. */
+.dark {
+  color-scheme: dark;
+  color: #e7e5e0;
+  background: #14171a;
+  --color-bp-primary: #4fb3c2;
+  --color-bp-primary-hover: #6fc4d1;
+  --color-bp-primary-muted: color-mix(in srgb, #1a707e 30%, transparent);
+  --color-bp-green: #4fce68;
+  --color-bp-green-dark: #6fce85;
+  --color-bp-green-muted: color-mix(in srgb, #237a34 30%, transparent);
+  --color-bp-cream: #14171a;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-bp-cream);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Sombra usada nos cards de gráfico e KPI (guia de estilo de 16/09) — só no
+   card, nunca em todos os elementos de uma vez, senão vira poluição visual.
+   Ajustado após QA de 17/09: a versão original (alpha 0.04/0.06) ficava
+   imperceptível contra o fundo creme e ao lado da borda de 1px do card — o
+   card lia como "chapado" mesmo com a sombra tecnicamente presente. Mantém o
+   espírito "suave", só com contraste suficiente pra realmente ler como elevação. */
+.chart-card {
+  box-shadow: 0 1px 2px rgba(16, 24, 24, 0.06), 0 6px 16px rgba(16, 24, 24, 0.1);
+  transition: box-shadow 0.15s ease, transform 0.15s ease, background-color 150ms ease, border-color 150ms ease;
+}
+.chart-card:hover {
+  box-shadow: 0 2px 4px rgba(16, 24, 24, 0.08), 0 12px 28px rgba(16, 24, 24, 0.16);
+  transform: translateY(-2px);
+}
+/* No escuro a sombra some contra o fundo já escuro — a elevação passa a vir
+   de um leve clareamento da borda/superfície do card em vez de sombra. */
+.dark .chart-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+.dark .chart-card:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+button,
+input,
+select {
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease,
+    box-shadow 150ms ease, transform 150ms ease;
+}
+
+/* Lista aberta dos <select>: a opção herdava o texto claro do tema escuro sobre o
+   fundo branco do popup do navegador (Contar, Somar… quase invisíveis). Cores
+   explícitas nos dois temas. */
+select option,
+select optgroup {
+  background-color: #ffffff;
+  color: #262626;
+}
+.dark select option,
+.dark select optgroup {
+  background-color: #1e2226;
+  color: #f5f5f4;
+}
+select option:disabled {
+  color: #a3a3a3;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+@utility control {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid #d4d4d4;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #171717;
+  outline: none;
+}
+
+.dark .control {
+  border-color: #3a3f44;
+  background: #1e2226;
+  color: #e7e5e0;
+}
+
+.control:focus {
+  border-color: var(--color-bp-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-bp-primary) 15%, transparent);
+}
+
+::selection {
+  color: #ffffff;
+  background: var(--color-bp-primary);
+}
+
+/* O Recharts liga por padrão um "accessibility layer" que torna o <svg> raiz do
+   gráfico focável (tabIndex=0, role="application") pra permitir navegação por
+   teclado. Ao clicar numa barra pro cross-filter, esse foco cai no <svg> inteiro e o
+   navegador desenha o outline padrão — sem estilo, geralmente preto — em volta do
+   gráfico todo, não só na barra clicada. Não desligamos o accessibility layer (perderia
+   a navegação por teclado); só troca o outline cru por um estado de foco deliberado:
+   nenhum quando o foco vem de clique (a seleção já fica visível via opacidade das
+   barras), e um contorno sutil na cor da marca só quando o foco vem de teclado.
+
+   Confirmado via teste ao vivo (17/09): o `.recharts-surface:focus` sozinho não
+   bastava. No Recharts 3.x o clique numa barra não foca o <svg> raiz — foca um <g
+   class="recharts-zIndex-layer_N"> interno do sistema de portal de z-index da lib
+   (tabIndex=-1, focável por clique mas fora da navegação por Tab), que não batia com
+   esse seletor e ficava com o outline "auto" cru do navegador (preto, 5px). Por isso
+   o seletor descendente `.recharts-surface :focus` abaixo, que cobre qualquer nó focado
+   dentro do gráfico, não só o próprio <svg>. */
+.recharts-surface:focus,
+.recharts-surface :focus {
+  outline: none;
+}
+.recharts-surface:focus-visible,
+.recharts-surface :focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-bp-primary) 35%, transparent);
+  outline-offset: 2px;
+}
+
+/* Studio e Governança antecedem o tema escuro e concentram muitas superfícies
+   utilitárias. O escopo evita alterar páginas que já têm dark mode próprio. */
+.dark .studio-page .bg-white,
+.dark .governance-page .bg-white { background-color: #181b1f !important; }
+.dark .studio-page .bg-neutral-50,
+.dark .studio-page .bg-neutral-50\/60,
+.dark .studio-page .bg-neutral-50\/70,
+.dark .governance-page .bg-neutral-50 { background-color: #1e2226 !important; }
+.dark .studio-page .border-neutral-200,
+.dark .studio-page .border-neutral-100,
+.dark .governance-page .border-neutral-200,
+.dark .governance-page .border-neutral-100 { border-color: #343a40 !important; }
+.dark .studio-page .text-neutral-900,
+.dark .studio-page .text-neutral-800,
+.dark .governance-page .text-neutral-900,
+.dark .governance-page .text-neutral-800 { color: #f5f5f4 !important; }
+.dark .studio-page .text-neutral-700,
+.dark .studio-page .text-neutral-600,
+.dark .governance-page .text-neutral-700,
+.dark .governance-page .text-neutral-600 { color: #d4d4d4 !important; }
+.dark .studio-page input,
+.dark .studio-page select,
+.dark .studio-page textarea { color: #f5f5f4; background-color: #1e2226; border-color: #3f454b; }
+.dark .studio-page input::placeholder,
+.dark .studio-page textarea::placeholder { color: #737373; }
+
+/* Canvas do Studio (react-grid-layout). A sombra mostra onde o visual vai cair,
+   no tamanho dele; fica vermelha só quando a posição é inválida (algum visual
+   sairia da página fixa) — ao soltar ali, tudo volta para onde estava. */
+.studio-grid .react-grid-item.react-grid-placeholder {
+  background: rgba(26, 112, 126, 0.16);
+  border: 2px dashed #1a707e;
+  border-radius: 0.75rem;
+  opacity: 1;
+}
+.studio-grid.posicao-invalida .react-grid-item.react-grid-placeholder {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: #ef4444;
+}
+.studio-grid .react-grid-item.react-draggable-dragging {
+  z-index: 40;
+  opacity: 0.92;
+}
+.alca-arraste {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Durante o arraste nada no documento fica selecionado (seleção azul do navegador). */
+body.arrastando-visual,
+body.arrastando-visual * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+/* Página fixa (estilo Power BI, CanvasPaginaFixa.tsx): o card em movimento fica
+   levemente translúcido para mostrar o que está por baixo. */
+[data-canvas-pagina-fixa] .react-draggable-dragging {
+  opacity: 0.92;
+}
+
+/* Card de número baixo (alturaDoCard.ts): antes de o número encolher, saem selo de
+   período e "Atualizado há" (no componente) e, no "minimo", o card perde respiro e o
+   título diminui. Preenchimento e fonte definidos à mão (inline) continuam valendo. */
+[data-tile-id][data-kpi-altura="minimo"],
+[data-card-painel][data-kpi-altura="minimo"] {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+[data-kpi-altura="minimo"] h3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+[data-kpi-altura="minimo"] > div:first-child {
+  margin-bottom: 2px !important;
+}
+[data-kpi-altura] [data-selos-card] {
+  display: none;
+}

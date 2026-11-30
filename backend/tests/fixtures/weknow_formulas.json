@@ -1,0 +1,6855 @@
+[
+ {
+  "metadado": "6-1",
+  "colunas": {
+   "celular": "string",
+   "diamesano": "date",
+   "email": "string",
+   "grupo": "string",
+   "horaacesso": "string",
+   "usuario": "string"
+  },
+  "derivadas": {
+   "diamesano_ano": [
+    "diamesano",
+    4
+   ],
+   "diamesano_dia": [
+    "diamesano",
+    9
+   ],
+   "diamesano_diaSemana": [
+    "diamesano",
+    10
+   ],
+   "diamesano_hour": [
+    "diamesano",
+    14
+   ],
+   "diamesano_mes": [
+    "diamesano",
+    5
+   ],
+   "diamesano_yearMonth": [
+    "diamesano",
+    33
+   ]
+  },
+  "calculados": {
+   "diames_diasemana": "GetVar(\"diamesano_dia\")_\"/\"_GetVar(\"diamesano_mes\")_\"\"_\"-\"_GetVar(\"DiaSemana_formatado\")",
+   "DiaSemana_formatado": "If(GetVar(\"diamesano_diaSemana\")=1;\"SEG\";If(GetVar(\"diamesano_diaSemana\")=2;\"TER\";If(GetVar(\"diamesano_diaSemana\")=3;\"QUA\";If(GetVar(\"diamesano_diaSemana\")=4;\"QUI\";If(GetVar(\"diamesano_diaSemana\")=5;\"SEX\";If(GetVar(\"diamesano_diaSemana\")=6;\"SAB\";If(GetVar(\"diamesano_diaSemana\")=7;\"DOM\";\"Não informado\")))))))"
+  }
+ },
+ {
+  "metadado": "6-4",
+  "colunas": {
+   "aba_descricao": "string",
+   "aba_id": "string",
+   "areaconhecimento_descricao": "string",
+   "componente_descricao": "string",
+   "componente_id": "number",
+   "componente_tipo": "string",
+   "dashboard_caminho": "string",
+   "dashboard_caminho_aba": "string",
+   "dashboard_descricao": "string",
+   "dashboard_id": "number",
+   "documentacao": "string",
+   "sn_metadado": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "IE_CONSIDERAR_CONTAGEM_OFICIAL": "CASE\r\n\r\n WHEN upper(%componente_descricao%)\r\n  like 'NÃO CONSID%' THEN 'N'\r\n WHEN upper(%componente_descricao%)\r\n  like 'NAO CONSID%' THEN 'N'\r\n\r\n  WHEN %sn_metadado% = 'NÃO' THEN 'N'\r\n\r\n  ELSE 'S'\r\n\r\nEND"
+  }
+ },
+ {
+  "metadado": "6-5",
+  "colunas": {
+   "CD_UNID_INT": "integer",
+   "CHV": "string",
+   "DS_UNID_INT": "string",
+   "DT_REFERENCIA": "datetime",
+   "QT_ENT_INTERNADOS": "number",
+   "QT_ENT_TRANSF": "number",
+   "QT_HOSP_DIA": "number",
+   "QT_LEITO_HOSP": "number",
+   "QT_OBITO_DIA": "number",
+   "QT_PAC_DIA": "number",
+   "QT_PAC_INT_00H": "number",
+   "QT_SAI_ALTAS": "number",
+   "QT_SAI_OBITOS": "number",
+   "QT_SAI_OBITOS24": "number",
+   "QT_SAI_OBITOS48": "number",
+   "QT_SAI_TRANSF": "number",
+   "SN_ATIVO": "string",
+   "SN_HOSPITAL_DIA": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_CONVENIO": "string",
+   "TP_UNID_INT": "string"
+  },
+  "derivadas": {
+   "DT_REFERENCIA_date": [
+    "DT_REFERENCIA",
+    34
+   ],
+   "DT_REFERENCIA_day": [
+    "DT_REFERENCIA",
+    9
+   ],
+   "DT_REFERENCIA_hour": [
+    "DT_REFERENCIA",
+    14
+   ],
+   "DT_REFERENCIA_minute": [
+    "DT_REFERENCIA",
+    19
+   ],
+   "DT_REFERENCIA_month": [
+    "DT_REFERENCIA",
+    5
+   ],
+   "DT_REFERENCIA_year": [
+    "DT_REFERENCIA",
+    4
+   ],
+   "DT_REFERENCIA_yearMonth": [
+    "DT_REFERENCIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_PAC_DIA": "aggSum(\"QT_PAC_DIA\")",
+   "MD_LEITO_HOSP": "aggDSum(\"QT_LEITO_HOSP\",\"CHV\")",
+   "MD_OCUP_HOSP": "div(\"MD_PAC_DIA\", \"MD_LEITO_HOSP\") * 100"
+  }
+ },
+ {
+  "metadado": "6-6",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CONTA": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DIAS": "number",
+   "DS_CON_PLA": "string",
+   "DS_DIA_COM_SEM_FECH": "string",
+   "DS_DIA_DA_SEM_FECH": "string",
+   "DS_FAIXA_HR_FECHAMENTO": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_TURNO_ATENDIMENTO": "string",
+   "DT_FECHAMENTO": "datetime",
+   "DT_FINAL": "datetime",
+   "DT_INICIO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_USUARIO": "string",
+   "QT_FATURISTAS_DISTINTOS": "number",
+   "TIPO_FATURAMENTO": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_CONVENIO": "string",
+   "VL_TOTAL_CONTA": "integer"
+  },
+  "derivadas": {
+   "DT_FECHAMENTO_day": [
+    "DT_FECHAMENTO",
+    9
+   ],
+   "DT_FECHAMENTO_hierarquia": [
+    "DT_FECHAMENTO",
+    34
+   ],
+   "DT_FECHAMENTO_month": [
+    "DT_FECHAMENTO",
+    5
+   ],
+   "DT_FECHAMENTO_year": [
+    "DT_FECHAMENTO",
+    4
+   ],
+   "DT_FECHAMENTO_yearMonth": [
+    "DT_FECHAMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CONTA": "AggDCnt(\"CONTA\")",
+   "MD_QT_MEDIA_DIAS": "AggAvg(\"DIAS\")"
+  }
+ },
+ {
+  "metadado": "6-10",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO_CHAMADA": "datetime",
+   "DH_ATENDIMENTO_FINAL": "datetime",
+   "DH_ATENDIMENTO_INICIAL": "datetime",
+   "DH_CLASSIFICACAO_CHAMADA": "datetime",
+   "DH_CLASSIFICACAO_FINAL": "datetime",
+   "DH_CLASSIFICACAO_INICIAL": "datetime",
+   "DH_MEDICO_ALTA": "datetime",
+   "DH_MEDICO_CHAMADA": "datetime",
+   "DH_MEDICO_FINAL": "datetime",
+   "DH_MEDICO_INICIAL": "datetime",
+   "DH_RETIRADA_SENHA": "datetime",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "FAIXA_HR_CLASSIFICACAO_FINAL": "string",
+   "FAIXA_HR_MEDICO_CHAMADA": "string",
+   "META_COR": "string",
+   "META_TEMPO_COR": "number",
+   "META_TEMPO_HOSP": "number",
+   "NM_CONVENIO": "string",
+   "NM_COR": "string",
+   "NM_PACIENTE": "string",
+   "QT_ATE_COR": "number",
+   "QT_ATE_PROTOCOLO": "number",
+   "QT_ATE_PROTOCOLO_EMTEMPO_COR": "number",
+   "QT_ATE_PROTOCOLO_EMTEMPO_HOSP": "number",
+   "QT_ATE_TOTAL": "number",
+   "ST_PROCESSO_CONFORMIDADE": "string",
+   "TEMP_ESPERA_MEDICO": "number",
+   "TEMP_ESPERA_PROTOCOLO": "number",
+   "TEMP_ESPERA_RECEPCAO": "number",
+   "TEMP_ESPERA_TOTAL": "number",
+   "TEMP_ESPERA_TRIAGEM": "number",
+   "TEMP_REAL_ATENDIMENTO": "number",
+   "TEMP_REAL_CLASSIFICACAO": "number",
+   "TEMP_REAL_MEDICO": "number",
+   "TEMP_REAL_RECEPCAO": "number"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "perc_atendimento_cor": "if(aggSum(\"QT_ATE_COR\")>0,aggSum(\"QT_ATE_PROTOCOLO_EMTEMPO_COR\")/aggSum(\"QT_ATE_COR\")*100,0)",
+   "perc_atendimento_hospital": "if(aggsum(\"QT_ATE_COR\") > 0 ; aggsum(\"QT_ATE_PROTOCOLO_EMTEMPO_HOSP\") / aggsum(\"QT_ATE_COR\") * 100 ;  0 )"
+  }
+ },
+ {
+  "metadado": "6-12",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATIVIDADE_PRESTADOR": "string",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CENTRO_CIRURGICO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_MOTIVO_ATRASO": "integer",
+   "CD_MOV_INT_DESTINO": "number",
+   "CD_MOV_INT_ORIGEM": "number",
+   "CD_PACIENTE": "integer",
+   "CD_PORTE_ANESTESICO": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PROCEDIMENTO": "integer",
+   "CD_SALA_CIRURGICA": "integer",
+   "CD_SGRUPO_PROCEDIMENTO": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_CIRURGIA": "datetime",
+   "DH_ENTRADA": "datetime",
+   "DH_FIM_ANESTESIA": "datetime",
+   "DH_FIM_CIRURGIA": "datetime",
+   "DH_FIM_LIMPEZA": "datetime",
+   "DH_INICIO_ANESTESIA": "datetime",
+   "DH_INICIO_CIRURGIA": "datetime",
+   "DH_INICIO_LIMPEZA": "datetime",
+   "DS_ATIVIDADE_PRESTADOR": "string",
+   "DS_BIMESTRE_CIRURGIA": "number",
+   "DS_DIA_DSEMANA_CIRURGIA": "string",
+   "DS_DIA_SEMANA_CIRURGIA": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_GRAU_CONTAMINACAO": "string",
+   "DS_GRUPO_TEMPO_PROC_CIRURGICO": "string",
+   "DS_LEITO_DEST": "string",
+   "DS_LEITO_ORIGEM": "string",
+   "DS_MOTIVO_ATRASO": "string",
+   "DS_ORI_ATE": "string",
+   "DS_PORTE_ANESTESICO": "string",
+   "DS_PORTE_CIRURGIA": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DS_QUADRIMESTRE_CIRURGIA": "number",
+   "DS_SEMESTRE_CIRURGIA": "number",
+   "DS_SGRUPO_PROCEDIMENTO": "string",
+   "DS_SN_AGENDAMENTO": "string",
+   "DS_SN_ATRASO": "string",
+   "DS_SN_OBITO_TRANSOPERATORIO": "string",
+   "DS_SN_PROC_PRINCIPAL": "string",
+   "DS_TIPO_ANESTESIA": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_CIRURGIA": "number",
+   "DS_UNIDADE_DEST": "string",
+   "DS_UNIDADE_ORIGEM": "string",
+   "DT_ALTA": "datetime",
+   "DT_MOVTO_DEST": "datetime",
+   "DT_MOVTO_ORIGEM": "datetime",
+   "DT_SAIDA_SAL_CIR": "datetime",
+   "FAIXA_HR_FIM_ULT_CIR": "string",
+   "FAIXA_HR_INI_PRIM_CIR": "string",
+   "NM_CENTRO_CIRURGICO": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "QT_ATRASO_NAO": "number",
+   "QT_ATRASO_SIM": "number",
+   "QT_OBITO_TRANSOPERATORIO": "number",
+   "QT_REOP_NAO": "number",
+   "QT_REOP_SIM": "number",
+   "QT_SEG_ENT_SAL_FIM_LIM": "number",
+   "QT_SEG_ENT_SAL_INI_ANE": "number",
+   "QT_SEG_ENT_SAL_INI_CIR": "number",
+   "QT_SEG_ENT_SAL_SAI_SAL": "number",
+   "QT_SEG_FIM_ANE_SAI_SAL": "number",
+   "QT_SEG_FIM_CIR_FIM_ANE": "number",
+   "QT_SEG_FIM_CIR_SAI_SAL": "number",
+   "QT_SEG_INI_ANE_FIM_ANE": "number",
+   "QT_SEG_INI_ANE_INI_CIR": "number",
+   "QT_SEG_INI_CIR_FIM_CIR": "number",
+   "QT_SEG_INI_CIR_FIM_LIM": "number",
+   "QT_SEG_INI_LIM_FIM_LIM": "number",
+   "QT_SEG_SAI_SAL_INI_LIM": "number",
+   "QT_TOTAL_OBITOS": "number",
+   "QT_TOTAL_REGISTRO": "number",
+   "RANK_HR_FIM_ULT_CIR": "number",
+   "RANK_HR_INI_PRIM_CIR": "number",
+   "TP_ATENDIMENTO": "string",
+   "TP_PORTE_CIRURGIA": "string"
+  },
+  "derivadas": {
+   "DH_CIRURGIA_DH_CIRURGIA_hierarchy1": [
+    "DH_CIRURGIA",
+    34
+   ],
+   "DH_CIRURGIA_DT_CIRURGIA": [
+    "DH_CIRURGIA",
+    3
+   ],
+   "DH_CIRURGIA_day": [
+    "DH_CIRURGIA",
+    9
+   ],
+   "DH_CIRURGIA_month": [
+    "DH_CIRURGIA",
+    5
+   ],
+   "DH_CIRURGIA_year": [
+    "DH_CIRURGIA",
+    4
+   ],
+   "DH_CIRURGIA_yearMonth": [
+    "DH_CIRURGIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CIRURGIA": "aggCnt(\"CD_AVISO_CIRURGIA\")",
+   "MD_TEMPO_MEDIO_LIMPEZA": "aggAvg(\"QT_TEMPO_LIMPEZA_SALA\")",
+   "MD_TEMPO_MEDIO_PROCEDIMENTO": "aggAvg(\"QT_TEMPO_PROCEDIMENTO\")",
+   "MD_TEMPO_MEDIO_SALA_OCUPADA": "aggAvg(\"QT_TEMPO_SALA_OCUPADA\")",
+   "calc_tx_obito_transoperatorio": "(aggSum(\"QT_OBITO_TRANSOPERATORIO\")/aggSum(\"QT_TOTAL_REGISTRO\"))*100",
+   "calc_media_cirurgias": "aggSum(\"QT_TOTAL_REGISTRO\")/aggDCnt(\"DH_CIRURGIA_yearMonth\")",
+   "IndicadorTempo": "case(getVar(\"pEntradaIndicador\")=\"Entrada Sala x Início Anestesia\",getVar(\"QT_SEG_ENT_SAL_INI_ANE\"),getVar(\"pEntradaIndicador\")=\"Início Anestesia x Início Cirurgia\",getVar(\"QT_SEG_INI_ANE_INI_CIR\"),getVar(\"pEntradaIndicador\")=\"Início Cirurgia x Fim Cirurgia\",getVar(\"QT_SEG_INI_CIR_FIM_CIR\"),getVar(\"pEntradaIndicador\")=\"Fim Cirurgia x Fim Anestesia\",getVar(\"QT_SEG_FIM_CIR_FIM_ANE\"),getVar(\"pEntradaIndicador\")=\"Fim Anestesia x Saída Sala\",getVar(\"QT_SEG_FIM_ANE_SAI_SAL\"),getVar(\"pEntradaIndicador\")=\"Saída Sala x Início Limpeza\",getVar(\"QT_SEG_SAI_SAL_INI_LIM\"),getVar(\"pEntradaIndicador\")=\"Início Limpeza x Fim Limpeza\",getVar(\"QT_SEG_INI_LIM_FIM_LIM\"),getVar(\"pEntradaIndicador\")=\"Total Ocupação x (Entrada Sala até Fim Limpeza)\",getVar(\"QT_SEG_ENT_SAL_FIM_LIM\"),getVar(\"pEntradaIndicador\")=\"Entrada Sala x Saída Sala\",getVar(\"QT_SEG_ENT_SAL_SAI_SAL\"),getVar(\"pEntradaIndicador\")=\"Entrada Sala x Início Cirurgia\",getVar(\"QT_SEG_ENT_SAL_INI_CIR\"),getVar(\"pEntradaIndicador\")=\"Início Anestesia x Fim Anestesia\",getVar(\"QT_SEG_INI_ANE_FIM_ANE\"),getVar(\"pEntradaIndicador\")=\"Fim Cirurgia x Saída Sala\",getVar(\"QT_SEG_FIM_CIR_SAI_SAL\"),getVar(\"pEntradaIndicador\")=\"Saída Sala x Término Limpeza\",getVar(\"QT_SEG_INI_CIR_FIM_LIM\"))",
+   "MD_PERC_REOP": "aggsum(\"QT_REOP_SIM\") /  aggsum(\"MD_QT_CIRURGIA\") * 100"
+  }
+ },
+ {
+  "metadado": "6-16",
+  "colunas": {
+   "CD_UNID_INT": "integer",
+   "CHV": "string",
+   "DS_UNID_INT": "string",
+   "DT_REFERENCIA": "datetime",
+   "QT_ENT_INTERNADOS": "number",
+   "QT_ENT_TRANSF": "number",
+   "QT_HOSP_DIA": "number",
+   "QT_LEITO_BLOQ": "number",
+   "QT_LEITO_INST": "number",
+   "QT_LEITO_OPER": "number",
+   "QT_PAC_DIA": "number",
+   "QT_PAC_INT_00H": "number",
+   "QT_SAI_ALTAS": "number",
+   "QT_SAI_OBITOS": "number",
+   "QT_SAI_OBITOS_SUP24": "number",
+   "QT_SAI_TRANSF": "number",
+   "SN_ATIVO": "string",
+   "SN_HOSPITAL_DIA": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_CONVENIO": "string",
+   "TP_UNID_INT": "string"
+  },
+  "derivadas": {
+   "DT_REFERENCIA_day": [
+    "DT_REFERENCIA",
+    9
+   ],
+   "DT_REFERENCIA_month": [
+    "DT_REFERENCIA",
+    5
+   ],
+   "DT_REFERENCIA_year": [
+    "DT_REFERENCIA",
+    4
+   ],
+   "DT_REFERENCIA_yearMonth": [
+    "DT_REFERENCIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_PAC_DIA": "aggSum(\"QT_PAC_DIA\")",
+   "MD_LEITO_INST": "aggDSum(\"QT_LEITO_INST\",\"CHV\")",
+   "MD_OCUP_HOSP": "div(getVar(\"MD_PAC_DIA\"),getVar(\"MD_LEITO_INST\"))*100",
+   "MD_TX_MORT_INST_GERAL": "div(aggSum(\"QT_SAI_OBITOS48\"),getVar(\"MD_QT_SAIDA_HOSP\"))*100",
+   "MD_TX_MORT_INST_UNIDADE": "// div(aggSum(\"QT_SAI_OBITOS48\"),getVar(\"MD_QT_SAIDA_UNIDADE\"))*100\r\n(aggSum(\"QT_SAI_OBITOS48\")/getVar(\"MD_QT_SAIDA_UNIDADE\"))*100",
+   "MD_TX_MORT_HOSP_GERAL": "div(aggSum(\"QT_SAI_OBITOS\"),getVar(\"MD_QT_SAIDA_HOSP\"))*100",
+   "MD_TX_MORT_HOSP_UNIDADE": "div(aggSum(\"QT_SAI_OBITOS\"),getVar(\"MD_QT_SAIDA_UNIDADE\"))*100",
+   "MD_QT_SAIDA_HOSP": "aggSum(\"QT_SAI_ALTAS\")+aggSum(\"QT_SAI_OBITOS\")",
+   "MD_QT_SAIDA_UNIDADE": "aggSum(\"QT_SAI_ALTAS\")+aggSum(\"QT_SAI_TRANSF\")+aggSum(\"QT_SAI_OBITOS\")",
+   "MD_MEDIA_PERM_HOSP_GERAL": "getVar(\"MD_PAC_DIA\")/getVar(\"MD_QT_SAIDA_HOSP\")",
+   "MD_MEDIA_PERM_HOSP_UNIDADE": "getVar(\"MD_PAC_DIA\")/getVar(\"MD_QT_SAIDA_UNIDADE\")",
+   "MD_OCUP_OPER": "div(getVar(\"MD_PAC_DIA\"),getVar(\"MD_LEITO_OPER\"))*100",
+   "MD_LEITO_OPER": "aggDSum(\"QT_LEITO_OPER\",\"CHV\")",
+   "MD_TAXA_DIARIA": "getVar(\"MD_PAC_DIA\")+getVar(\"QT_HOSP_DIA\")",
+   "MD_PAC_RESIDENTE": "(aggSum(\"QT_ENT_INTERNADOS\")/aggSum(\"MD_LEITO_OPER\"))*100//case(aggSum(\"QT_LEITO_OPER\")=0,0,aggSum(\"QT_LEITO_OPER\"))\r\n",
+   "MD_GIRO_LEITO": "(aggSum(\"QT_SAI_ALTAS\")+aggSum(\"QT_SAI_OBITOS\")+aggSum(\"QT_SAI_TRANSF\"))/aggSum(\"QT_LEITO_OPER\")",
+   "MD_SUBSTITUCAO": "(aggsum(\"QT_SAI_ALTAS\")+aggsum(\"QT_SAI_OBITOS\"))/aggsum(\"QT_LEITO_OPER\")"
+  }
+ },
+ {
+  "metadado": "6-18",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_ESPECIALID": "integer",
+   "CD_GRU_FAT": "integer",
+   "CD_GRU_PRO": "integer",
+   "CD_ITEM": "string",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PRO_FAT": "string",
+   "CD_SERVICO": "integer",
+   "CD_SETOR": "integer",
+   "CONTA": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_COMPETENCIA": "string",
+   "DS_CON_PLA": "string",
+   "DS_ESPECIALID": "string",
+   "DS_GRU_FAT": "string",
+   "DS_GRU_PRO": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRO_FAT": "string",
+   "DS_QUADRIMESTRE_COMPETENCIA": "string",
+   "DS_SEMESTRE_COMPETENCIA": "string",
+   "DS_SERVICO": "string",
+   "DS_TRIMESTRE_COMPETENCIA": "string",
+   "DT_COMPETENCIA": "datetime",
+   "DT_FECHAMENTO_CONTA": "datetime",
+   "DT_FINAL_CONTA": "datetime",
+   "DT_INICIO_CONTA": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR": "string",
+   "QT_LANCAMENTO": "integer",
+   "TIPO_FATURAMENTO": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_CONVENIO": "string",
+   "VALOR": "number"
+  },
+  "derivadas": {
+   "DT_COMPETENCIA_hierarquia": [
+    "DT_COMPETENCIA",
+    34
+   ],
+   "DT_COMPETENCIA_month": [
+    "DT_COMPETENCIA",
+    5
+   ],
+   "DT_COMPETENCIA_year": [
+    "DT_COMPETENCIA",
+    4
+   ],
+   "DT_COMPETENCIA_yearMonth": [
+    "DT_COMPETENCIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_VL_TOTAL_ITEM": "AggSum(\"VALOR\")",
+   "MD_QT_CONTA": "AggDCnt(\"CONTA\")",
+   "MD_VL_PENDENTE": "AggMax(\"VENT_META\")-AggSum(\"VALOR\")",
+   "MD_PERC_META_FATURAMENTO": "AggSum(\"VALOR\")/AggMax(\"VENT_META\")*100",
+   "MD_VL_TOTAL_CONTA": "AggDSum(\"VALOR\";\"CONTA\")",
+   "MD_QT_ITEM": "AggCnt(\"CD_ITEM\")",
+   "MD_QT_PROCEDIMENTO": "AggSum(\"QT_LANCAMENTO\")",
+   "MD_TICKET_MEDIO": "AggSum(\"VALOR\")/AggSum(\"CONTA\")",
+   "MD_QT_MEDIA_MENSAL": "Aggsum(\"VALOR\") / aggDcnt(\"DT_COMPETENCIA_yearMonth\")"
+  }
+ },
+ {
+  "metadado": "6-19",
+  "colunas": {
+   "ANOMES": "string",
+   "CD_AVISO_CIRURGIA": "number",
+   "CD_CEN_CIR": "integer",
+   "CD_CIRURGIA": "number",
+   "CD_SAL_CIR": "integer",
+   "DATA": "datetime",
+   "DATA_SALA": "string",
+   "DIA": "string",
+   "DS_CEN_CIR": "string",
+   "DS_SAL_CIR": "string",
+   "DT_FIM_ANESTESIA": "datetime",
+   "DT_FIM_CIRURGIA": "datetime",
+   "DT_FIM_LIMPEZA": "datetime",
+   "DT_INICIO_ANESTESIA": "datetime",
+   "DT_INICIO_CIRURGIA": "datetime",
+   "DT_INICIO_LIMPEZA": "datetime",
+   "DT_PREPARO": "datetime",
+   "DT_REALIZACAO": "datetime",
+   "DT_SAIDA_SAL_CIR": "datetime",
+   "HR_DISPONIVEL": "number",
+   "HR_INTERDITADA": "number",
+   "HR_OCUPADA": "number",
+   "INTERVALO": "number"
+  },
+  "derivadas": {
+   "DATA_dayOfWeek": [
+    "DATA",
+    10
+   ]
+  },
+  "calculados": {
+   "calc_perc_ociosidade": "(aggSum(\"HR_DISPONIVEL\")-aggSum(\"HR_OCUPADA\"))/aggSum(\"HR_DISPONIVEL\")*100",
+   "calc_perc_ocupada": "aggSum(\"HR_OCUPADA\")/aggSum(\"HR_DISPONIVEL\")*100",
+   "calc_hr_ociosa": "aggSum(\"HR_DISPONIVEL\")-aggSum(\"HR_OCUPADA\")",
+   "calc_hr_ocupada": "aggSum(\"HR_OCUPADA\")",
+   "calc_hr_disponivel": "AggSum(\"HR_DISPONIVEL\")"
+  }
+ },
+ {
+  "metadado": "6-20",
+  "colunas": {
+   "CD_ATENDIMENTO": "string",
+   "CD_CONVENIO": "string",
+   "CD_PACIENTE": "string",
+   "CD_PLANO": "string",
+   "CD_PROCEDIMENTO": "string",
+   "CD_REG_FAT": "string",
+   "CD_REMESSA": "integer",
+   "DIAS": "string",
+   "DS_ESPECIALID": "string",
+   "DS_ORGANIZA_GRUPO_PROCEDIMENTO": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DT_FINAL": "string",
+   "DT_INICIO": "string",
+   "MES": "string",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NR_GUIA": "integer",
+   "PLANO": "string",
+   "QT_AIH": "number",
+   "TP_COMPLEXIDADE": "string",
+   "TP_FINANCIAMENTO": "string",
+   "VALOR": "number"
+  },
+  "derivadas": {},
+  "calculados": {
+   "ticket_medio": "AggSum(\"VALOR\")/AggSum(\"QT_AIH\")",
+   "Qt_media": "If(GetVar(\"TP_COMPLEXIDADE\")=\"Média Complexidade\";GetVar(\"QT_AIH\");0)",
+   "Qt_alta": "If(GetVar(\"TP_COMPLEXIDADE\")=\"Alta Complexidade\";GetVar(\"QT_AIH\");0)",
+   "valor_alta": "If(GetVar(\"TP_COMPLEXIDADE\")=\"Alta Complexidade\";GetVar(\"VALOR\");0)",
+   "valor_media": "If(GetVar(\"TP_COMPLEXIDADE\")=\"Média Complexidade\";GetVar(\"VALOR\");0)"
+  }
+ },
+ {
+  "metadado": "6-23",
+  "colunas": {
+   "CARATER": "string",
+   "CD_ATENDIMENTO": "integer",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CENTRO_CIRURGICO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PROCEDIMENTO": "integer",
+   "CD_PRODUTO": "number",
+   "CD_SALA_CIRURGICA": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_CIRURGIA": "datetime",
+   "DH_MVTO_ESTOQUE": "datetime",
+   "DS_GRAU_CONTAMINACAO": "string",
+   "DS_PORTE_CIRURGIA": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DS_PRODUTO": "string",
+   "DS_SN_PROC_PRINCIPAL": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TP_MVTO_ESTOQUE": "string",
+   "DT_ALTA": "datetime",
+   "NM_CENTRO_CIRURGICO": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "QT_CONSUMO": "number",
+   "QT_MOVIMENTACAO": "number",
+   "SN_DESCR_CIRURGIA": "string",
+   "TP_MVTO_ESTOQUE": "string",
+   "UNIDADE": "string",
+   "VL_CONSUMO": "number",
+   "VL_CUSTO_MEDIO": "number",
+   "VL_TOTAL": "number"
+  },
+  "derivadas": {
+   "DH_CIRURGIA_DH_CIRURGIA_hierarchy1": [
+    "DH_CIRURGIA",
+    34
+   ],
+   "DH_CIRURGIA_DT_CIRURGIA": [
+    "DH_CIRURGIA",
+    3
+   ],
+   "DH_CIRURGIA_day": [
+    "DH_CIRURGIA",
+    9
+   ],
+   "DH_CIRURGIA_month": [
+    "DH_CIRURGIA",
+    5
+   ],
+   "DH_CIRURGIA_year": [
+    "DH_CIRURGIA",
+    4
+   ],
+   "DH_CIRURGIA_yearMonth": [
+    "DH_CIRURGIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CIRURGIA": "aggCnt(\"CD_AVISO_CIRURGIA\")",
+   "MD_QT_CONSUMO_PRODUTO": "aggSum(\"QT_CONSUMO\")",
+   "MD_VL_CONSUMO_PRODUTO": "aggSum(\"VL_CONSUMO\")",
+   "MD_QT_MEDIA_MENSAL_CIR": "aggSum(\"MD_QT_CIRURGIA\")/aggCnt(\"DH_CIRURGIA_yearMonth\")",
+   "MD_VLCONS_MEDIA_MENSAL_CIR": "AggSum(\"MD_VL_CONSUMO_PRODUTO\")/AggCnt(\"DH_CIRURGIA_yearMonth\")"
+  }
+ },
+ {
+  "metadado": "6-24",
+  "colunas": {
+   "CD_CONTA": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_GLOSAS": "integer",
+   "CD_ITFAT_NF": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRO_FAT": "string",
+   "CD_SETOR": "integer",
+   "DS_JUSTIFICA_GLOSA": "string",
+   "DS_MOTIVO_GLOSA": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRO_FAT": "string",
+   "DT_GLOSA": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_SETOR": "string",
+   "TIPO_FATURAMENTO": "string",
+   "VL_GLOSA": "integer"
+  },
+  "derivadas": {
+   "DT_GLOSA_day": [
+    "DT_GLOSA",
+    9
+   ],
+   "DT_GLOSA_hierarchy1": [
+    "DT_GLOSA",
+    34
+   ],
+   "DT_GLOSA_month": [
+    "DT_GLOSA",
+    5
+   ],
+   "DT_GLOSA_year": [
+    "DT_GLOSA",
+    4
+   ],
+   "DT_GLOSA_yearMonth": [
+    "DT_GLOSA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_VL_TOTAL_GLOSA": "AggSum(\"VL_GLOSA\")"
+  }
+ },
+ {
+  "metadado": "6-37",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PLANO": "integer",
+   "CD_PROCEDIMENTO": "string",
+   "CD_REG_FAT": "integer",
+   "CD_REMESSA": "integer",
+   "DIAS": "number",
+   "DS_ESPECIALID": "string",
+   "DS_ORGANIZA_GRUPO_PROCEDIMENTO": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DT_FINAL": "datetime",
+   "DT_INICIO": "datetime",
+   "MES": "string",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NR_GUIA": "string",
+   "PLANO": "string",
+   "QT_AIH": "number",
+   "TP_COMPLEXIDADE": "string",
+   "TP_FINANCIAMENTO": "string",
+   "VALOR": "number"
+  },
+  "derivadas": {},
+  "calculados": {
+   "ticket_medio": "AggSum(\"VALOR\")/AggSum(\"QT_AIH\")",
+   "qt_media": "if(GetVar(\"TP_COMPLEXIDADE\")=\"Média Complexidade\";GetVar(\"QT_AIH\");0)",
+   "qt_alta": "if(GetVar(\"TP_COMPLEXIDADE\")=\"Alta Complexidade\";GetVar(\"QT_AIH\");0)",
+   "valor_media": "if(GetVar(\"TP_COMPLEXIDADE\")=\"Média Complexidade\";GetVar(\"VALOR\");0)",
+   "valor_alta": "if(GetVar(\"TP_COMPLEXIDADE\")=\"Alta Complexidade\";GetVar(\"VALOR\");0)"
+  }
+ },
+ {
+  "metadado": "6-38",
+  "colunas": {
+   "CD_AGENDA": "integer",
+   "CD_AGENDAMENTO": "number",
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "DH_CADASTRO_AGENDAMENTO": "datetime",
+   "DH_HORARIO_AGENDADO": "datetime",
+   "DIA_MES_DSEMANA_AGENDA": "string",
+   "DS_AGENDA": "string",
+   "DS_BIMESTRE_AGENDA": "number",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_OBSERVACAO": "string",
+   "DS_QUADRIMESTRE_AGENDA": "number",
+   "DS_SEMESTRE_AGENDA": "number",
+   "DS_STATUS_HORARIO": "string",
+   "DS_TELA": "string",
+   "DS_TRIMESTRE_AGENDA": "number",
+   "DT_AGENDA": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "QT_DIAS_INTERVALO_CAD_AGE": "number",
+   "TP_STATUS_HORARIO": "string"
+  },
+  "derivadas": {
+   "DH_CADASTRO_AGENDAMENTO_day": [
+    "DH_CADASTRO_AGENDAMENTO",
+    9
+   ],
+   "DH_CADASTRO_AGENDAMENTO_hierarquia": [
+    "DH_CADASTRO_AGENDAMENTO",
+    34
+   ],
+   "DH_CADASTRO_AGENDAMENTO_month": [
+    "DH_CADASTRO_AGENDAMENTO",
+    5
+   ],
+   "DH_CADASTRO_AGENDAMENTO_year": [
+    "DH_CADASTRO_AGENDAMENTO",
+    4
+   ],
+   "DH_CADASTRO_AGENDAMENTO_yearMonth": [
+    "DH_CADASTRO_AGENDAMENTO",
+    33
+   ],
+   "DT_AGENDA_day": [
+    "DT_AGENDA",
+    9
+   ],
+   "DT_AGENDA_hierarquia": [
+    "DT_AGENDA",
+    34
+   ],
+   "DT_AGENDA_month": [
+    "DT_AGENDA",
+    5
+   ],
+   "DT_AGENDA_year": [
+    "DT_AGENDA",
+    4
+   ],
+   "DT_AGENDA_yearMonth": [
+    "DT_AGENDA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_HORARIO": "AggCnt(\"DH_HORARIO_AGENDADO\")",
+   "QT_AGENDAMENTO": "Case(GetVar(\"DS_STATUS_HORARIO\")=\"ATENDIDO\";1;GetVar(\"DS_STATUS_HORARIO\")=\"AUSENTE\";1;0)",
+   "QT_AGENDAMENTO_AUSENTE": "Case(GetVar(\"DS_STATUS_HORARIO\")=\"AUSENTE\";1;0)",
+   "MD_PERC_ABSENTEISMO": "AggSum(\"QT_AGENDAMENTO_AUSENTE\")/AggSum(\"QT_AGENDAMENTO\")*100",
+   "QT_AGENDAMENTO_ATENDIDO": "Case(GetVar(\"DS_STATUS_HORARIO\")=\"ATENDIDO\";1;0)",
+   "MD_QT_HORARIO_OCUPADO": "Case(GetVar(\"DS_STATUS_HORARIO\")=\"ATENDIDO\";1;GetVar(\"DS_STATUS_HORARIO\")=\"AGENDADO\";1;GetVar(\"DS_STATUS_HORARIO\")=\"AUSENTE\";1;0)",
+   "MD_PERC_OCUPACAO": "AggSum(\"MD_QT_HORARIO_OCUPADO\")/AggSum(\"MD_QT_HORARIO\")*100",
+   "MD_QT_MEDIA_DIAS_AGEND": "aggavg(\"QT_DIAS_INTERVALO_CAD_AGE\")"
+  }
+ },
+ {
+  "metadado": "6-40",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATIVIDADE_PRESTADOR": "string",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CENTRO_CIRURGICO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_MOTIVO_ATRASO": "integer",
+   "CD_MOV_INT_DESTINO": "number",
+   "CD_MOV_INT_ORIGEM": "number",
+   "CD_PACIENTE": "integer",
+   "CD_PORTE_ANESTESICO": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PROCEDIMENTO": "integer",
+   "CD_SALA_CIRURGICA": "integer",
+   "CD_SGRUPO_PROCEDIMENTO": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_CIRURGIA": "datetime",
+   "DH_ENTRADA": "datetime",
+   "DH_FIM_ANESTESIA": "datetime",
+   "DH_FIM_CIRURGIA": "datetime",
+   "DH_FIM_LIMPEZA": "datetime",
+   "DH_INICIO_ANESTESIA": "datetime",
+   "DH_INICIO_CIRURGIA": "datetime",
+   "DH_INICIO_LIMPEZA": "datetime",
+   "DS_ATIVIDADE_PRESTADOR": "string",
+   "DS_BIMESTRE_CIRURGIA": "number",
+   "DS_DIA_DSEMANA_CIRURGIA": "string",
+   "DS_DIA_SEMANA_CIRURGIA": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_GRAU_CONTAMINACAO": "string",
+   "DS_GRUPO_TEMPO_PROC_CIRURGICO": "string",
+   "DS_LEITO_DEST": "string",
+   "DS_LEITO_ORIGEM": "string",
+   "DS_MOTIVO_ATRASO": "string",
+   "DS_ORI_ATE": "string",
+   "DS_PORTE_ANESTESICO": "string",
+   "DS_PORTE_CIRURGIA": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DS_QUADRIMESTRE_CIRURGIA": "number",
+   "DS_SEMESTRE_CIRURGIA": "number",
+   "DS_SGRUPO_PROCEDIMENTO": "string",
+   "DS_SN_AGENDAMENTO": "string",
+   "DS_SN_ATRASO": "string",
+   "DS_SN_OBITO_TRANSOPERATORIO": "string",
+   "DS_SN_PROC_PRINCIPAL": "string",
+   "DS_TIPO_ANESTESIA": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_CIRURGIA": "number",
+   "DS_UNIDADE_DEST": "string",
+   "DS_UNIDADE_ORIGEM": "string",
+   "DT_ALTA": "datetime",
+   "DT_MOVTO_DEST": "datetime",
+   "DT_MOVTO_ORIGEM": "datetime",
+   "DT_SAIDA_SAL_CIR": "datetime",
+   "FAIXA_HR_FIM_ULT_CIR": "string",
+   "FAIXA_HR_INI_PRIM_CIR": "string",
+   "NM_CENTRO_CIRURGICO": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "QT_ATRASO_NAO": "number",
+   "QT_ATRASO_SIM": "number",
+   "QT_OBITO_TRANSOPERATORIO": "number",
+   "QT_REOP_NAO": "number",
+   "QT_REOP_SIM": "number",
+   "QT_SEG_ENT_SAL_FIM_LIM": "number",
+   "QT_SEG_ENT_SAL_INI_ANE": "number",
+   "QT_SEG_ENT_SAL_INI_CIR": "number",
+   "QT_SEG_ENT_SAL_SAI_SAL": "number",
+   "QT_SEG_FIM_ANE_SAI_SAL": "number",
+   "QT_SEG_FIM_CIR_FIM_ANE": "number",
+   "QT_SEG_FIM_CIR_SAI_SAL": "number",
+   "QT_SEG_INI_ANE_FIM_ANE": "number",
+   "QT_SEG_INI_ANE_INI_CIR": "number",
+   "QT_SEG_INI_CIR_FIM_CIR": "number",
+   "QT_SEG_INI_CIR_FIM_LIM": "number",
+   "QT_SEG_INI_LIM_FIM_LIM": "number",
+   "QT_SEG_SAI_SAL_INI_LIM": "number",
+   "QT_TOTAL_OBITOS": "number",
+   "QT_TOTAL_REGISTRO": "number",
+   "RANK_HR_FIM_ULT_CIR": "number",
+   "RANK_HR_INI_PRIM_CIR": "number",
+   "TP_ATENDIMENTO": "string",
+   "TP_PORTE_CIRURGIA": "string"
+  },
+  "derivadas": {
+   "DH_CIRURGIA_DH_CIRURGIA_hierarchy1": [
+    "DH_CIRURGIA",
+    34
+   ],
+   "DH_CIRURGIA_DT_CIRURGIA": [
+    "DH_CIRURGIA",
+    3
+   ],
+   "DH_CIRURGIA_day": [
+    "DH_CIRURGIA",
+    9
+   ],
+   "DH_CIRURGIA_month": [
+    "DH_CIRURGIA",
+    5
+   ],
+   "DH_CIRURGIA_year": [
+    "DH_CIRURGIA",
+    4
+   ],
+   "DH_CIRURGIA_yearMonth": [
+    "DH_CIRURGIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CIRURGIA": "aggCnt(\"CD_AVISO_CIRURGIA\")",
+   "MD_TEMPO_MEDIO_LIMPEZA": "aggAvg(\"QT_TEMPO_LIMPEZA_SALA\")",
+   "MD_TEMPO_MEDIO_PROCEDIMENTO": "aggAvg(\"QT_TEMPO_PROCEDIMENTO\")",
+   "MD_TEMPO_MEDIO_SALA_OCUPADA": "aggAvg(\"QT_TEMPO_SALA_OCUPADA\")",
+   "calc_tx_obito_transoperatorio": "(aggSum(\"QT_OBITO_TRANSOPERATORIO\")/aggSum(\"QT_TOTAL_REGISTRO\"))*100",
+   "calc_media_cirurgias": "aggSum(\"QT_TOTAL_REGISTRO\")/aggDCnt(\"DH_CIRURGIA_yearMonth\")",
+   "IndicadorTempo": "case(getVar(\"pEntradaIndicador\")=\"Entrada Sala x Início Anestesia\",getVar(\"QT_SEG_ENT_SAL_INI_ANE\"),getVar(\"pEntradaIndicador\")=\"Início Anestesia x Início Cirurgia\",getVar(\"QT_SEG_INI_ANE_INI_CIR\"),getVar(\"pEntradaIndicador\")=\"Início Cirurgia x Fim Cirurgia\",getVar(\"QT_SEG_INI_CIR_FIM_CIR\"),getVar(\"pEntradaIndicador\")=\"Fim Cirurgia x Fim Anestesia\",getVar(\"QT_SEG_FIM_CIR_FIM_ANE\"),getVar(\"pEntradaIndicador\")=\"Fim Anestesia x Saída Sala\",getVar(\"QT_SEG_FIM_ANE_SAI_SAL\"),getVar(\"pEntradaIndicador\")=\"Saída Sala x Início Limpeza\",getVar(\"SEG_SAI_SAL_INI_LIM\"),getVar(\"pEntradaIndicador\")=\"Início Limpeza x Fim Limpeza\",getVar(\"QT_SEG_INI_LIM_FIM_LIM\"),getVar(\"pEntradaIndicador\")=\"Total Ocupação x (Entrada Sala até Fim Limpeza)\",getVar(\"QT_SEG_ENT_SAL_FIM_LIM\"),getVar(\"pEntradaIndicador\")=\"Entrada Sala x Saída Sala\",getVar(\"QT_SEG_ENT_SAL_SAI_SAL\"),getVar(\"pEntradaIndicador\")=\"Entrada Sala x Início Cirurgia\",getVar(\"QT_SEG_ENT_SAL_INI_CIR\"),getVar(\"pEntradaIndicador\")=\"Início Anestesia x Fim Anestesia\",getVar(\"QT_SEG_INI_ANE_FIM_ANE\"),getVar(\"pEntradaIndicador\")=\"Fim Cirurgia x Saída Sala\",getVar(\"QT_SEG_FIM_CIR_SAI_SAL\"),getVar(\"pEntradaIndicador\")=\"Saída Sala x Término Limpeza\",getVar(\"QT_SEG_INI_CIR_FIM_LIM\"))",
+   "MD_PERC_REOP": "aggSum(\"QT_REOP_SIM\")/aggSum(\"MD_QT_CIRURGIA\")*100",
+   "MDAN_QT_TEMP_OCUP_SALA": " MEDIAN(%QT_TEMPO_SALA_OCUPADA%)",
+   "MDAN_QT_TEMP_LIMP_SALA": "median(%QT_TEMPO_LIMPEZA_SALA%)",
+   "MDAN_QT_TEMP_PROCEDIMENTO": "median(%QT_TEMPO_PROCEDIMENTO%)",
+   "MDAN_QT_SEG_ENT_SAL_INI_ANE": "  MEDIAN (%QT_SEG_ENT_SAL_INI_ANE%)",
+   "MDAN_QT_SEG_INI_ANE_INI_CIR": "median (%QT_SEG_INI_ANE_INI_CIR%)",
+   "MDAN_QT_SEG_INI_CIR_FIM_CIR": "median (%QT_SEG_INI_CIR_FIM_CIR%)",
+   "MDAN_QT_SEG_FIM_CIR_FIM_ANE": "median (%QT_SEG_FIM_CIR_FIM_ANE%)",
+   "MDAN_QT_SEG_FIM_ANE_SAI_SAL": "median(%QT_SEG_FIM_ANE_SAI_SAL%)",
+   "MDAN_QT_SEG_SAI_SAL_INI_LIM": "median (%QT_SEG_SAI_SAL_INI_LIM%)",
+   "MDAN_QT_SEG_ENT_SAL_SAI_SAL": " median(%QT_SEG_ENT_SAL_SAI_SAL%)",
+   "MDAN_QT_SEG_ENT_SAL_INI_CIR": "median (%QT_SEG_ENT_SAL_INI_CIR%)",
+   "MDAN_QT_SEG_INI_ANE_FIM_ANE": "median (%QT_SEG_INI_ANE_FIM_ANE%)",
+   "MDAN_QT_SEG_FIM_CIR_SAI_SAL": "median(%QT_SEG_FIM_CIR_SAI_SAL%)",
+   "MDAN_QT_SEG_INI_CIR_FIM_LIM": "median (%QT_SEG_INI_CIR_FIM_LIM%)",
+   "MDANQT_SEG_SAI_SAL_INI_LIM": "median (%QT_SEG_SAI_SAL_INI_LIM%)",
+   "MDAN_QT_SEG_ENT_SAL_FIM_LIM": "median(%QT_SEG_ENT_SAL_FIM_LIM%)",
+   "MDAN_INDICADOR_TEMPO": "case(aggMax(\"pEntradaIndicador\")=\"Entrada Sala x Início Anestesia\",getVar(\"MDAN_QT_SEG_ENT_SAL_INI_ANE\"),aggMax(\"pEntradaIndicador\")=\"Início Anestesia x Início Cirurgia\",getVar(\"MDAN_QT_SEG_INI_ANE_INI_CIR\"),aggMax(\"pEntradaIndicador\")=\"Início Cirurgia x Fim Cirurgia\",getVar(\"MDAN_QT_SEG_INI_CIR_FIM_CIR\"),aggMax(\"pEntradaIndicador\")=\"Fim Cirurgia x Fim Anestesia\",getVar(\"MDAN_QT_SEG_FIM_CIR_FIM_ANE\"),aggMax(\"pEntradaIndicador\")=\"Fim Anestesia x Saída Sala\",getVar(\"MDAN_QT_SEG_FIM_ANE_SAI_SAL\"),aggMax(\"pEntradaIndicador\")=\"Saída Sala x Início Limpeza\",getVar(\"MDAN_QT_SEG_SAI_SAL_INI_LIM\"),aggMax(\"pEntradaIndicador\")=\"Início Limpeza x Fim Limpeza\",getVar(\"MDAN_QT_SEG_INI_LIM_FIM_LIM\"),aggMax(\"pEntradaIndicador\")=\"Total Ocupação x (Entrada Sala até Fim Limpeza)\",getVar(\"MDAN_QT_SEG_ENT_SAL_FIM_LIM\"),aggMax(\"pEntradaIndicador\")=\"Entrada Sala x Saída Sala\",getVar(\"MDAN_QT_SEG_ENT_SAL_SAI_SAL\"),aggMax(\"pEntradaIndicador\")=\"Entrada Sala x Início Cirurgia\",getVar(\"MDAN_QT_SEG_ENT_SAL_INI_CIR\"),aggMax(\"pEntradaIndicador\")=\"Início Anestesia x Fim Anestesia\",getVar(\"MDAN_QT_SEG_INI_ANE_FIM_ANE\"),aggMax(\"pEntradaIndicador\")=\"Fim Cirurgia x Saída Sala\",getVar(\"MDAN_QT_SEG_FIM_CIR_SAI_SAL\"),aggMax(\"pEntradaIndicador\")=\"Saída Sala x Término Limpeza\",getVar(\"MDAN_QT_SEG_INI_CIR_FIM_LIM\"))",
+   "QT_HORA_INICIAL": "((%DH_ATENDIMENTO% ) - trunc(%DH_ATENDIMENTO%)) * 86400\r\n\r\n\r\n\r\n",
+   "MDAN_HORA_INICIAL": "median(%QT_HORA_INICIAL%)"
+  }
+ },
+ {
+  "metadado": "6-43",
+  "colunas": {
+   "CD_ESTABELECIMENTO": "integer",
+   "CD_SETOR_ATENDIMENTO": "integer",
+   "DH_ENTRADA": "datetime",
+   "DIA_MES": "string",
+   "DS_CID": "string",
+   "DS_CLASS_COR_MANCHESTER": "string",
+   "DS_FAIXA_ETARIA": "string",
+   "DS_NIVEL_URGENCIA": "string",
+   "DS_QUEIXA_MANCHESTER": "string",
+   "DS_SETOR_ATENDIMENTO": "string",
+   "DS_SEXO": "string",
+   "DS_SINTOMA_GRIPAL": "string",
+   "DT_ENTRADA": "datetime",
+   "IDADE": "string",
+   "IE_TEM_EXAME_IMAGEM": "number",
+   "IE_TEM_EXAME_LAB": "number",
+   "IE_TIPO_ATENDIMENTO": "string",
+   "NR_ATENDIMENTO": "integer",
+   "QT_ATEND_EXAME_IMAGEM": "number",
+   "QT_ATEND_EXAME_LAB": "number",
+   "QT_ATEND_INTERNOU_PS": "number",
+   "QT_MAIOR_60ANOS": "number",
+   "QT_MUITO_URGENTE": "number",
+   "QT_PRIMEIRA_CONSULTA": "number",
+   "QT_RESULTADO_POSITIVO": "number",
+   "QT_RETORNO_7DIAS": "number",
+   "QT_SINDROME_GRIPAL_CID": "number",
+   "QT_SINTOMA_GRIPAL": "number",
+   "QT_SUSPEITO_COVID": "number",
+   "QT_TEM_PRESCRICAO": "number",
+   "QT_TRIADO_MANCHESTER": "number",
+   "QT_URGENTE": "number"
+  },
+  "derivadas": {
+   "DT_ENTRADA_day": [
+    "DT_ENTRADA",
+    9
+   ],
+   "DT_ENTRADA_month": [
+    "DT_ENTRADA",
+    5
+   ],
+   "DT_ENTRADA_year": [
+    "DT_ENTRADA",
+    4
+   ],
+   "DT_ENTRADA_yearMonth": [
+    "DT_ENTRADA",
+    33
+   ]
+  },
+  "calculados": {
+   "calc_pr_sem_prescr": "100-((AggSum(\"QT_TEM_PRESCRICAO\")/AggDCnt(\"NR_ATENDIMENTO\"))*100)",
+   "calc_pr_com_exame_img": "(AggSum(\"QT_ATEND_EXAME_IMAGEM\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_pac_com_lab": "(AggSum(\"QT_ATEND_EXAME_LAB\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_interno_ps": "(AggSum(\"QT_ATEND_INTERNOU_PS\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_retorno_7dias": "(AggSum(\"QT_RETORNO_7DIAS\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_urgente": "(AggSum(\"QT_URGENTE\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_PR_MUITO_URGENTE": "(AggSum(\"QT_MUITO_URGENTE\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_maior_60": "(AggSum(\"QT_MAIOR_60ANOS\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_suspeitos_covid": "(AggSum(\"QT_SUSPEITO_COVID\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_confirmado_covid": "(AggSum(\"QT_RESULTADO_POSITIVO\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_sintoma_gripal": "(AggSum(\"QT_SINTOMA_GRIPAL\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_sindrome_gripal_cid": "(AggSum(\"QT_SINDROME_GRIPAL_CID\")/AggDCnt(\"NR_ATENDIMENTO\"))*100",
+   "calc_pr_primeira_consulta": "(AggSum(\"QT_PRIMEIRA_CONSULTA\")/AggDCnt(\"NR_ATENDIMENTO\"))*100"
+  }
+ },
+ {
+  "metadado": "6-44",
+  "colunas": {
+   "CD_CLASSE": "integer",
+   "CD_ESPECIE": "integer",
+   "CD_ESTOQUE": "number",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRODUTO": "number",
+   "CD_SUB_CLA": "integer",
+   "DIAS_SEM_MOV": "number",
+   "DS_CLASSE": "string",
+   "DS_ESPECIE": "string",
+   "DS_ESTOQUE": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRODUTO": "string",
+   "DS_SUB_CLA": "string",
+   "DS_UNIDADE": "string",
+   "DT_ULTIMA_ENTRADA": "datetime",
+   "DT_ULTIMA_MOVIMENTACAO": "datetime",
+   "DT_ULT_MOV_ENT": "datetime",
+   "GRUPO_DIAS": "string",
+   "QT_ESTOQUE": "number",
+   "VL_CUSTO_MEDIO": "number",
+   "VL_TOTAL": "number"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_TOTAL_ESTOQUE": "AggSum(\"QT_ESTOQUE\")",
+   "MD_VL_TOTAL_ESTOQUE": "AggSum(\"VL_TOTAL\")"
+  }
+ },
+ {
+  "metadado": "6-50",
+  "colunas": {
+   "CD_CONTA": "number",
+   "CD_CONVENIO": "integer",
+   "CD_CON_REC": "integer",
+   "CD_MOV_GLOSAS": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_NOTA_FISCAL": "integer",
+   "CD_PRO_FAT": "string",
+   "CD_SETOR": "integer",
+   "DS_JUSTIFICA_GLOSA": "string",
+   "DS_MOTIVO_GLOSA": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRO_FAT": "string",
+   "DT_GLOSA": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_SETOR": "string",
+   "TIPO_FATURAMENTO": "string",
+   "VL_GLOSA_ACEITA": "number"
+  },
+  "derivadas": {
+   "DT_GLOSA_day": [
+    "DT_GLOSA",
+    9
+   ],
+   "DT_GLOSA_hierarchy1": [
+    "DT_GLOSA",
+    34
+   ],
+   "DT_GLOSA_month": [
+    "DT_GLOSA",
+    5
+   ],
+   "DT_GLOSA_year": [
+    "DT_GLOSA",
+    4
+   ],
+   "DT_GLOSA_yearMonth": [
+    "DT_GLOSA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_VL_TOTAL_GLOSA": "AggSum(\"VL_GLOSA_ACEITA\")"
+  }
+ },
+ {
+  "metadado": "6-52",
+  "colunas": {
+   "ACOMODACAO": "string",
+   "CD_ATENDIMENTO": "integer",
+   "CD_LEITO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_UNID_INT": "integer",
+   "DIAS_INTERNADO": "number",
+   "DS_ESP_ATENDIMENTO": "string",
+   "DS_ESP_MEDICO": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_RESUMO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TIPO_UNIDADE": "string",
+   "DS_UNID_INT": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "GRUPO_DIAS": "string",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "SN_DISPONIVEL": "number",
+   "SN_EXTRA": "string",
+   "SN_INDISPONIVEL": "number",
+   "SN_INTERDICAO": "number",
+   "SN_INTERDITADO_INFECCAO": "number",
+   "SN_INTERDITADO_TEMP": "number",
+   "SN_LIMPEZA": "number",
+   "SN_MANUTENCAO": "number",
+   "SN_OCUPADO_ACOMPANHANTE": "number",
+   "SN_OCUPADO_EXTRA": "number",
+   "SN_OCUPADO_INFECCAO": "number",
+   "SN_OCUPADO_PACIENTE": "number",
+   "SN_OCUPADO_RESERVA": "number",
+   "SN_REFORMA": "number",
+   "SN_TOTAL_INSTALADO": "number",
+   "SN_TOTAL_OCUPADO": "number",
+   "SN_TOTAL_OPERACIONAL": "number",
+   "SN_TOTAL_OP_OCUPADO": "number",
+   "SN_VAGO": "number",
+   "TIPO_OCUPACAO": "string",
+   "TP_ACOMODACAO": "string",
+   "TP_OCUPACAO": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_OCUP_PACIENTE": "aggSum(\"SN_OCUPADO_PACIENTE\")",
+   "MD_QT_VAGO": "aggSum(\"SN_VAGO\")",
+   "MD_QT_LIMPEZA": "aggSum(\"SN_LIMPEZA\")",
+   "MD_QT_OCUP_INFECCAO": "aggSum(\"SN_OCUPADO_INFECCAO\")",
+   "MD_QT_OCUP_RESERVA": "aggSum(\"SN_OCUPADO_RESERVA\")",
+   "MD_QT_OCUP_ACOMP": "aggSum(\"SN_OCUPADO_ACOMPANHANTE\")",
+   "MD_QT_MANUTENCAO": "aggSum(\"SN_MANUTENCAO\")",
+   "MD_QT_INTERDICAO": "aggSum(\"SN_INTERDICAO\")",
+   "MD_QT_INTERDITADO_INFEC": "aggSum(\"SN_INTERDITADO_INFECCAO\")",
+   "MD_QT_INTERDITADO_TEMP": "aggSum(\"SN_INTERDITADO_TEMP\")",
+   "MD_QT_OCUP_EXTRA": "aggSum(\"SN_OCUPADO_EXTRA\")",
+   "MD_QT_TOTAL_INSTALADO": "aggSum(\"SN_TOTAL_INSTALADO\")",
+   "MD_QT_TOTAL_OPERACIONAL": "aggSum(\"SN_TOTAL_OPERACIONAL\")",
+   "MD_QT_TOTAL_OCUPADO": "aggSum(\"SN_TOTAL_OCUPADO\")",
+   "MD_QT_REFORMA": "aggSum(\"SN_REFORMA\")",
+   "MD_PERC_OCUP_OPERACIONAL": "getVar(\"MD_QT_OP_TOTAL_OCUPADO\")/getVar(\"MD_QT_TOTAL_OPERACIONAL\")*100",
+   "MD_PERC_OCUP_INSTALADO": "getVar(\"MD_QT_OP_TOTAL_OCUPADO\")/getVar(\"MD_QT_TOTAL_INSTALADO\")*100",
+   "MD_QT_DIAS_MEDIA_PERMC": "aggAvg(\"DIAS_INTERNADO\")",
+   "MD_QT_PACIENTE_INTERNADO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_QT_DISPONIVEL": "aggSum(\"SN_DISPONIVEL\")",
+   "MD_QT_INDISPONIVEL": "aggSum(\"SN_INDISPONIVEL\")",
+   "MD_PERC_INDISPONIVEL": "getVar(\"MD_QT_INDISPONIVEL\")/getVar(\"MD_QT_TOTAL_INSTALADO\")*100",
+   "MD_PERC_DISPONIVEL": "getVar(\"MD_QT_DISPONIVEL\")/getVar(\"MD_QT_TOTAL_INSTALADO\")*100",
+   "MD_QT_OP_TOTAL_OCUPADO": "aggSum(\"SN_TOTAL_OP_OCUPADO\")"
+  }
+ },
+ {
+  "metadado": "6-55",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATENDIMENTO_CONVERTIDO_INT": "number",
+   "CD_ATEND_ANTERIOR": "number",
+   "CD_CID": "string",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_GRUPO_CID": "integer",
+   "CD_MOTIVO_ALTA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "CD_SGRUPO_CID": "string",
+   "CD_TIPO_INTERNACAO": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "string",
+   "DS_CID": "string",
+   "DS_DIA_COM_SEM_ATEND": "string",
+   "DS_DIA_DA_SEM_ATEND": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_FAIXA_ETARIA_ANS": "string",
+   "DS_FAIXA_HR_ATENDIMENTO": "string",
+   "DS_GRUPO_CID": "string",
+   "DS_MOTIVO_ALTA": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "string",
+   "DS_SEMESTRE_ATENDIMENTO": "string",
+   "DS_SEXO": "string",
+   "DS_SGRUPO_CID": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "string",
+   "DS_TURNO_ATENDIMENTO": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "NM_USUARIO_CADASTRO": "string",
+   "QT_ANO_IDADE": "number",
+   "SN_ALTA": "string",
+   "SN_ANAMNESE": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_DT_ATENDIMENTO_hierarchy": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_ATENDIMENTO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_QT_ATE_CONVERSAO_INT": "aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")",
+   "MD_PERC_CONVERSAO_INT": "aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")/aggCnt(\"CD_ATENDIMENTO\")*100",
+   "MD_QT_ATE_ANTERIOR": "aggCnt(\"CD_ATEND_ANTERIOR\")",
+   "MD_PERC_RETORNO": "//(\"MD_QT_ATE_ANTERIOR\")/(\"MD_QT_ATENDIMENTO\")*100\r\naggCnt(\"CD_ATEND_ANTERIOR\")/aggCnt(\"CD_ATENDIMENTO\")*100//aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")/aggCnt(\"CD_ATENDIMENTO\")*100\r\n",
+   "MD_QT_ATENDIMENTO_SEM_ALTA": "(\"MD_QT_ATENDIMENTO\")-(\"DT_ALTA\")",
+   "MD_PERC_ATEND_SEM_ALTA": "(\"MD_QT_ATENDIMENTO_SEM_ALTA\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_COM_ALTA": "aggCnt(\"DT_ALTA\")",
+   "MD_PERC_ATEND_COM_ALTA": "(\"MD_QT_ATENDIMENTO_COM_ALTA\")/(\"CD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_SEM_ANAMNESE": "(\"MD_QT_ATENDIMENTO\")-(\"SN_ANAMNESE\")",
+   "MD_QT_ATENDIMENTO_COM_ANAMNESE": "aggSum(\"SN_ANAMNESE\")",
+   "MD_PERC_ATEND_SEM_ANAMNESE": "(\"MD_QT_ATENDIMENTO_SEM_ANAMNESE\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_MEDIA_IDADE": "aggAvg(\"QT_ANO_IDADE\")",
+   "MD_PERC_CONVENIO_ORIGEM": "(\"CD_CONVENIO\")/(\"CD_ATENDIMENTO\")*100",
+   "MD_TX_CONV_UA": "(\"MD_QT_ATE_CONVERSAO_INT\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "TESTEINTER": "(\"MD_PERC_CONVERSAO_INT\")*100"
+  }
+ },
+ {
+  "metadado": "6-62",
+  "colunas": {
+   "CD_CON_PAG": "integer",
+   "CD_CON_PAG_PRAZO": "number",
+   "CD_FORNECEDOR": "integer",
+   "CD_GRU_RES": "integer",
+   "CD_ITEM_RES": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "DS_GRU_RES": "string",
+   "DS_HISTORICO_PADRAO": "string",
+   "DS_ITEM_RES": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_PAGAMENTO": "datetime",
+   "DT_PREVISTA_PAG": "datetime",
+   "NM_BANCO": "string",
+   "NM_FORNECEDOR": "string",
+   "NR_CONTA": "string",
+   "VL_ACRESCIMO": "integer",
+   "VL_PAGO": "number"
+  },
+  "derivadas": {
+   "DT_PAGAMENTO_day": [
+    "DT_PAGAMENTO",
+    9
+   ],
+   "DT_PAGAMENTO_hierarchy1": [
+    "DT_PAGAMENTO",
+    34
+   ],
+   "DT_PAGAMENTO_month": [
+    "DT_PAGAMENTO",
+    5
+   ],
+   "DT_PAGAMENTO_year": [
+    "DT_PAGAMENTO",
+    4
+   ],
+   "DT_PAGAMENTO_yearMonth": [
+    "DT_PAGAMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_VL_TOTAL_PAGO": "AggSum(\"VL_PAGO\")",
+   "MD_VL_TOTAL_ACRESCIMO": "AggSum(\"VL_ACRESCIMO\")",
+   "MD_PERC_ACRESCIMO": "GetVar(\"MD_VL_TOTAL_ACRESCIMO\")/GetVar(\"MD_VL_TOTAL_PAGO\")*100",
+   "MD_QT_TOTAL_CONTA": "AggDCnt(\"CD_CON_PAG\")",
+   "MD_QT_TOTAL_CONTA_PG_PRAZO": "AggDCnt(\"CD_CON_PAG_PRAZO\")"
+  }
+ },
+ {
+  "metadado": "6-63",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_ORI_ATE": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PAR_MED": "integer",
+   "CD_PRESTADOR_RESPOSTA": "integer",
+   "CD_PRESTADOR_SOLICITANTE": "integer",
+   "DS_CANCELAMENTO": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_ORI_ATE": "string",
+   "DS_SITUACAO": "string",
+   "DS_SOLICITACAO": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "DT_PARECER": "datetime",
+   "DT_SOLICITACAO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR_RESPOSTA": "string",
+   "NM_PRESTADOR_SOLICITANTE": "string"
+  },
+  "derivadas": {
+   "DT_PARECER_DT_PARECER_hierarchy": [
+    "DT_PARECER",
+    34
+   ],
+   "DT_PARECER_day": [
+    "DT_PARECER",
+    9
+   ],
+   "DT_PARECER_month": [
+    "DT_PARECER",
+    5
+   ],
+   "DT_PARECER_year": [
+    "DT_PARECER",
+    4
+   ],
+   "DT_PARECER_yearMonth": [
+    "DT_PARECER",
+    33
+   ],
+   "DT_SOLICITACAO_DT_SOLICITACAO_hierarchy": [
+    "DT_SOLICITACAO",
+    34
+   ],
+   "DT_SOLICITACAO_day": [
+    "DT_SOLICITACAO",
+    9
+   ],
+   "DT_SOLICITACAO_month": [
+    "DT_SOLICITACAO",
+    5
+   ],
+   "DT_SOLICITACAO_year": [
+    "DT_SOLICITACAO",
+    4
+   ],
+   "DT_SOLICITACAO_yearMonth": [
+    "DT_SOLICITACAO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_SOLICITADO": "aggcnt(\"CD_PAR_MED\")"
+  }
+ },
+ {
+  "metadado": "6-66",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_AUDITORIA_CONTA": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MOTIVO_AUDITORIA": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRO_FAT": "string",
+   "CD_SETOR": "integer",
+   "CONTA": "number",
+   "DS_CON_PLA": "string",
+   "DS_DIFERENCA": "string",
+   "DS_GRU_FAT": "string",
+   "DS_MOTIVO_AUDITORIA": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_OBSERVACAO": "string",
+   "DS_PRO_FAT": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DT_AUDITORIA": "datetime",
+   "DT_LANCAMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_SETOR": "string",
+   "NM_USUARIO": "string",
+   "QT_LANCAMENTO": "integer",
+   "QT_LANCAMENTO_ANT": "integer",
+   "TIPO_FATURAMENTO": "string",
+   "TP_ATENDIMENTO": "string",
+   "VL_DIFERENCA": "number",
+   "VL_TOTAL": "number",
+   "VL_TOTAL_ANT": "number",
+   "VL_UNITARIO": "integer",
+   "VL_UNITARIO_ANT": "integer"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_TOTAL_VALOR_DIF": "aggsum(\"VL_DIFERENCA\")"
+  }
+ },
+ {
+  "metadado": "6-79",
+  "colunas": {
+   "ACOMODACAO": "string",
+   "CD_ATENDIMENTO": "integer",
+   "CD_LEITO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_UNID_INT": "integer",
+   "DIAS_INTERNADO": "number",
+   "DS_ESP_ATENDIMENTO": "string",
+   "DS_ESP_MEDICO": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_RESUMO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_UNID_INT": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "GRUPO_DIAS": "string",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "SN_DISPONIVEL": "number",
+   "SN_EXTRA": "string",
+   "SN_INDISPONIVEL": "number",
+   "SN_INTERDICAO": "number",
+   "SN_INTERDITADO_INFECCAO": "number",
+   "SN_INTERDITADO_TEMP": "number",
+   "SN_LIMPEZA": "number",
+   "SN_MANUTENCAO": "number",
+   "SN_OCUPADO_ACOMPANHANTE": "number",
+   "SN_OCUPADO_EXTRA": "number",
+   "SN_OCUPADO_INFECCAO": "number",
+   "SN_OCUPADO_PACIENTE": "number",
+   "SN_OCUPADO_RESERVA": "number",
+   "SN_REFORMA": "number",
+   "SN_TOTAL_INSTALADO": "number",
+   "SN_TOTAL_OCUPADO": "number",
+   "SN_TOTAL_OPERACIONAL": "number",
+   "SN_VAGO": "number",
+   "TIPO_OCUPACAO": "string",
+   "TP_ACOMODACAO": "string",
+   "TP_OCUPACAO": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_OCUP_PACIENTE": "aggSum(\"SN_OCUPADO_PACIENTE\")",
+   "MD_QT_VAGO": "aggSum(\"SN_VAGO\")",
+   "MD_QT_LIMPEZA": "aggSum(\"SN_LIMPEZA\")",
+   "MD_QT_OCUP_INFECCAO": "aggSum(\"SN_OCUPADO_INFECCAO\")",
+   "MD_QT_OCUP_RESERVA": "aggSum(\"SN_OCUPADO_RESERVA\")",
+   "MD_QT_OCUP_ACOMP": "aggSum(\"SN_OCUPADO_ACOMPANHANTE\")",
+   "MD_QT_MANUTENCAO": "aggSum(\"SN_MANUTENCAO\")",
+   "MD_QT_INTERDICAO": "aggSum(\"SN_INTERDICAO\")",
+   "MD_QT_INTERDITADO_INFEC": "aggSum(\"SN_INTERDITADO_INFECCAO\")",
+   "MD_QT_INTERDITADO_TEMP": "aggSum(\"SN_INTERDITADO_TEMP\")",
+   "MD_QT_OCUP_EXTRA": "aggSum(\"SN_OCUPADO_EXTRA\")",
+   "MD_QT_TOTAL_INSTALADO": "aggSum(\"SN_TOTAL_INSTALADO\")",
+   "MD_QT_TOTAL_OPERACIONAL": "aggSum(\"SN_TOTAL_OPERACIONAL\")",
+   "MD_QT_TOTAL_OCUPADO": "aggSum(\"SN_TOTAL_OCUPADO\")",
+   "MD_QT_REFORMA": "aggSum(\"SN_REFORMA\")",
+   "MD_PERC_OCUP_OPERACIONAL": "aggSum(\"MD_QT_TOTAL_OCUPADO\")/aggSum(\"MD_QT_TOTAL_OPERACIONAL\")*100",
+   "MD_PERC_OCUP_INSTALADO": "aggSum(\"MD_QT_TOTAL_OCUPADO\")/aggSum(\"MD_QT_TOTAL_INSTALADO\")*100",
+   "MD_QT_DIAS_MEDIA_PERMC": "aggAvg(\"DIAS_INTERNADO\")",
+   "MD_QT_PACIENTE_INTERNADO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_QT_DISPONIVEL": "aggSum(\"SN_DISPONIVEL\")",
+   "MD_QT_INDISPONIVEL": "aggSum(\"SN_INDISPONIVEL\")",
+   "MD_PERC_INDISPONIVEL": "aggSum(\"MD_QT_INDISPONIVEL\")/aggSum(\"MD_QT_TOTAL_INSTALADO\")*100",
+   "MD_PERC_DISPONIVEL": "AggSum(\"MD_QT_DISPONIVEL\")/AggSum(\"MD_QT_TOTAL_INSTALADO\")*100"
+  }
+ },
+ {
+  "metadado": "6-81",
+  "colunas": {
+   "ANOMES_ATENDIMENTO": "string",
+   "CD_ATENDIMENTO": "integer",
+   "CD_IBGE": "string",
+   "CD_ORIGEM_ATEND": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DIA_SEMANA": "string",
+   "DIA_SEMANA_CONCAT": "string",
+   "DS_CID": "string",
+   "DS_COLABORADOR": "string",
+   "DS_ESPECIALID": "string",
+   "DS_IDADE": "number",
+   "DS_ORIGEM_ATEND": "string",
+   "DS_SEXO": "string",
+   "DS_TIPO_ATENDIMENTO": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "DT_NASCIMENTO": "datetime",
+   "ESTADO": "string",
+   "FAIXA_ETARIA": "string",
+   "NM_BAIRRO": "string",
+   "NM_CIDADE": "string",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "PASSAGEM_UTI": "string",
+   "QT_NEGATIVO": "number",
+   "QT_OBITO": "number",
+   "QT_PEDIDO_EXAME": "number",
+   "QT_POSITIVO": "number",
+   "QT_POSITIVO_OBITO": "number",
+   "QT_POSITIVO_RECUPERADO": "number",
+   "QT_SUSPEITO": "number",
+   "QT_SUSPEITO_OBITO": "number",
+   "TOTAL": "number",
+   "TP_ATENDIMENTO": "string",
+   "UF": "string"
+  },
+  "derivadas": {
+   "DH_ALTA_day": [
+    "DH_ALTA",
+    9
+   ],
+   "DH_ALTA_month": [
+    "DH_ALTA",
+    5
+   ],
+   "DH_ALTA_year": [
+    "DH_ALTA",
+    4
+   ],
+   "DH_ALTA_yearMonth": [
+    "DH_ALTA",
+    33
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_dayOfWeek": [
+    "DT_ATENDIMENTO",
+    10
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_week": [
+    "DT_ATENDIMENTO",
+    6
+   ],
+   "DT_ATENDIMENTO_weekOfMonth": [
+    "DT_ATENDIMENTO",
+    7
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "calc_perc_susp_positivo": "Case(AggSum(\"QT_SUSPEITO\")>0;(AggSum(\"QT_POSITIVO\")/AggSum(\"QT_SUSPEITO\"))*100;0)",
+   "calc_perc_susp_negativo": "Case(AggSum(\"QT_SUSPEITO\")>0;(AggSum(\"QT_NEGATIVO\")/AggSum(\"QT_SUSPEITO\"))*100;0)",
+   "calc_perc_susp": "Case(AggSum(\"TOTAL\")>0;(AggSum(\"QT_SUSPEITO\")/AggSum(\"TOTAL\"))*100;0)",
+   "calc_perc_susp_obito": "Case(AggSum(\"QT_SUSPEITO\")>0;(AggSum(\"QT_SUSPEITO_OBITO\")/AggSum(\"QT_SUSPEITO\"))*100;0)",
+   "calc_perc_positivo_obito": "Case(AggSum(\"QT_POSITIVO\")>0;(AggSum(\"QT_POSITIVO_OBITO\")/AggSum(\"QT_POSITIVO\"))*100;0)",
+   "calc_perc_positivo_recup": "Case(AggSum(\"QT_POSITIVO\")>0;(AggSum(\"QT_POSITIVO_RECUPERADO\")/AggSum(\"QT_POSITIVO\"))*100;0)"
+  }
+ },
+ {
+  "metadado": "6-84",
+  "colunas": {
+   "CD_AREA_ATUACAO": "integer",
+   "CD_ATENDIMENTO": "integer",
+   "CD_ESPECIALID": "integer",
+   "CD_ITEM": "number",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "DS_AREA_ATUACAO": "string",
+   "DS_ESPECIALID": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_ORI_ATE": "string",
+   "DT_PRODUCAO": "datetime",
+   "ITEM": "string",
+   "NM_CONVENIO": "string",
+   "NM_PRESTADOR": "string",
+   "PRODUCAO": "string",
+   "QTD_AMB": "number",
+   "QTD_CIRURGIA": "number",
+   "QTD_EXA_CDI": "number",
+   "QTD_EXA_LAB": "number",
+   "QTD_INT": "number",
+   "QTD_PRODUCAO": "number",
+   "QTD_PS": "number",
+   "TP_ORIGEM": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_SOL_CDI": "AggSum(\"QTD_EXA_CDI\")",
+   "MD_QT_SOL_LAB": "AggSum(\"QTD_EXA_LAB\")",
+   "MD_QT_INTERNACAO": "AggSum(\"QTD_INT\")",
+   "MD_QT_AMBULATORIO": "AggSum(\"QTD_AMB\")",
+   "MD_QT_PRONTO_SOCORRO": "AggSum(\"QTD_PS\")",
+   "MD_QT_CIRURGIA": "AggSum(\"QTD_CIRURGIA\")",
+   "MD_QT_PRODUCAO": "aggsum(\"QTD_PRODUCAO\")",
+   "tx_cirurgia": "AggSum(\"QTD_CIRURGIA\")/AggSum(\"QTD_AMB\")*100"
+  }
+ },
+ {
+  "metadado": "6-89",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_GRU_FAT": "integer",
+   "CD_GRU_PRO": "integer",
+   "CD_GUIA": "integer",
+   "CD_IT_GUIA": "integer",
+   "CD_LEITO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PRO_FAT": "string",
+   "CONTA_FECHADA": "string",
+   "DIAS": "number",
+   "DIAS_VENDIMENTO": "number",
+   "DS_GRU_FAT": "string",
+   "DS_GRU_PRO": "string",
+   "DS_LEITO": "string",
+   "DS_OBSERVACAO_ITEM": "string",
+   "DS_PRO_FAT": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "DT_AUTORIZACAO": "datetime",
+   "DT_GERACAO": "datetime",
+   "DT_NEGACAO": "datetime",
+   "DT_SOLICITACAO": "datetime",
+   "DT_SUSPENSAO": "datetime",
+   "DT_VAL_GUIA": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NR_GUIA": "string",
+   "QT_AUTORIZADA_CONVENIO": "integer",
+   "QT_AUTORIZADO": "integer",
+   "SITUACAO_DA_GUIA": "string",
+   "TIPO_DA_GUIA": "string",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_TOTAL_GUIA": "aggDCnt(\"CD_GUIA\")",
+   "MD_QT_TOTAL_ITEM": "aggcnt(\"CD_IT_GUIA\")"
+  }
+ },
+ {
+  "metadado": "6-98",
+  "colunas": {
+   "CANCELADO_INFERIOR_48H": "string",
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATIVIDADE_PRESTADOR": "string",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CENTRO_CIRURGICO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PORTE_ANESTESICO": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PROCEDIMENTO": "integer",
+   "CD_SALA_CIRURGICA": "integer",
+   "CD_SGRUPO_PROCEDIMENTO": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_CIRURGIA": "datetime",
+   "DH_ENTRADA": "datetime",
+   "DH_FIM_ANESTESIA": "datetime",
+   "DH_FIM_CIRURGIA": "datetime",
+   "DH_FIM_LIMPEZA": "datetime",
+   "DH_INICIO_ANESTESIA": "datetime",
+   "DH_INICIO_CIRURGIA": "datetime",
+   "DH_INICIO_LIMPEZA": "datetime",
+   "DS_ATIVIDADE_PRESTADOR": "string",
+   "DS_BIMESTRE_CIRURGIA": "number",
+   "DS_DIA_DSEMANA_CIRURGIA": "string",
+   "DS_DIA_SEMANA_CIRURGIA": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_GRAU_CONTAMINACAO": "string",
+   "DS_GRUPO_TEMPO_PROC_CIRURGICO": "string",
+   "DS_MOTIVO_CANCELAMENTO": "string",
+   "DS_PORTE_ANESTESICO": "string",
+   "DS_PORTE_CIRURGIA": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DS_QUADRIMESTRE_CIRURGIA": "number",
+   "DS_SEMESTRE_CIRURGIA": "number",
+   "DS_SGRUPO_PROCEDIMENTO": "string",
+   "DS_SN_AGENDAMENTO": "string",
+   "DS_SN_OBITO_TRANSOPERATORIO": "string",
+   "DS_SN_PROC_PRINCIPAL": "string",
+   "DS_TIPO_ANESTESIA": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_CIRURGIA": "number",
+   "DT_ALTA": "datetime",
+   "DT_CANCELAMENTO": "datetime",
+   "DT_SAIDA_SAL_CIR": "datetime",
+   "NM_CENTRO_CIRURGICO": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "QT_OBITO_TRANSOPERATORIO": "number",
+   "QT_SEG_ENTRADA_INICIO": "number",
+   "QT_SEG_ENTRADA_SAIDA_SALA": "number",
+   "QT_SEG_FIM_ANEST_FIM_CIRG": "number",
+   "QT_SEG_FIM_ANEST_LIMPEZA": "number",
+   "QT_SEG_INICIO_CIR_ANEST": "number",
+   "QT_SEG_INICIO_FIM_ANEST": "number",
+   "QT_SEG_INICIO_TERMINO": "number",
+   "QT_SEG_SAIDA_LIMPEZA": "number",
+   "QT_SEG_TERMINO_SAIDA": "number",
+   "QT_TEMPO_LIMPEZA_SALA": "number",
+   "QT_TEMPO_PROCEDIMENTO": "number",
+   "QT_TEMPO_SALA_OCUPADA": "number",
+   "QT_TOTAL_OBITOS": "number",
+   "QT_TOTAL_REGISTRO": "number",
+   "TIPO_MOTIVO": "string",
+   "TP_PORTE_CIRURGIA": "string"
+  },
+  "derivadas": {
+   "DH_CIRURGIA_DT_CIRURGIA": [
+    "DH_CIRURGIA",
+    3
+   ],
+   "DH_CIRURGIA_day": [
+    "DH_CIRURGIA",
+    9
+   ],
+   "DH_CIRURGIA_month": [
+    "DH_CIRURGIA",
+    5
+   ],
+   "DH_CIRURGIA_year": [
+    "DH_CIRURGIA",
+    4
+   ],
+   "DH_CIRURGIA_yearMonth": [
+    "DH_CIRURGIA",
+    33
+   ],
+   "DT_CANCELAMENTO_day": [
+    "DT_CANCELAMENTO",
+    9
+   ],
+   "DT_CANCELAMENTO_month": [
+    "DT_CANCELAMENTO",
+    5
+   ],
+   "DT_CANCELAMENTO_year": [
+    "DT_CANCELAMENTO",
+    4
+   ],
+   "DT_CANCELAMENTO_yearMonth": [
+    "DT_CANCELAMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CIRURGIA": "AggCnt(\"CD_AVISO_CIRURGIA\")",
+   "MD_TEMPO_MEDIO_LIMPEZA": "AggAvg(\"QT_TEMPO_LIMPEZA_SALA\")",
+   "MD_TEMPO_MEDIO_PROCEDIMENTO": "AggAvg(\"QT_TEMPO_PROCEDIMENTO\")",
+   "MD_TEMPO_MEDIO_SALA_OCUPADA": "AggAvg(\"QT_TEMPO_SALA_OCUPADA\")",
+   "calc_tx_obito_transoperatorio": "(AggSum(\"QT_OBITO_TRANSOPERATORIO\")/AggSum(\"QT_TOTAL_REGISTRO\"))*100",
+   "calc_media_cirurgias": "AggSum(\"QT_TOTAL_REGISTRO\")/AggDCnt(\"DT_CANCELAMENTO_yearMonth\")"
+  }
+ },
+ {
+  "metadado": "6-99",
+  "colunas": {
+   "CD_CLASSE": "integer",
+   "CD_ESPECIE": "integer",
+   "CD_ESTOQUE": "number",
+   "CD_ESTOQUE_PRODUTO": "string",
+   "CD_LOTE_VALIDADE": "string",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRODUTO": "number",
+   "CD_SUB_CLA": "integer",
+   "DIAS_A_VENCER": "number",
+   "DS_CLASSE": "string",
+   "DS_ESPECIE": "string",
+   "DS_ESTOQUE": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRODUTO": "string",
+   "DS_SUB_CLA": "string",
+   "DS_UNIDADE": "string",
+   "DT_VALIDADE": "datetime",
+   "GRUPO_VALIDADE": "string",
+   "QT_ESTOQUE": "number",
+   "QT_ESTOQUE_LOTE": "number",
+   "VL_CUSTO_MEDIO": "number",
+   "VL_TOTAL": "number",
+   "VL_TOTAL_LOTE": "number"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_TOTAL_ESTOQUE": "aggDSum(\"QT_ESTOQUE\",\"CD_ESTOQUE_PRODUTO\")",
+   "MD_VL_TOTAL_ESTOQUE": "aggDSum(\"VL_TOTAL\",\"CD_ESTOQUE_PRODUTO\")",
+   "MD_QT_TOTAL_ESTOQUE_LOTE": "aggSum(\"QT_ESTOQUE_LOTE\")",
+   "MD_VL_TOTAL_ESTOQUE_LOTE": "AggSum(\"VL_TOTAL_LOTE\")"
+  }
+ },
+ {
+  "metadado": "6-105",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_REG_FAT": "integer",
+   "CD_REMESSA": "integer",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_SITUACAO": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "DT_FINAL": "datetime",
+   "DT_INICIO": "datetime",
+   "NM_CONVENIO": "string",
+   "PERIODO": "string",
+   "SN_CONTA_FECHADA": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_CONVENIO": "string",
+   "VALOR": "number"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_TOTAL_CONTA": "aggCnt(\"CD_REG_FAT\")",
+   "MD_VL_TOTAL_CONTA": "Aggsum(\"VALOR\")"
+  }
+ },
+ {
+  "metadado": "6-110",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CID": "string",
+   "CD_CONVENIO": "integer",
+   "CD_DS_CID": "string",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_ESPECIALID_PRESTADOR": "integer",
+   "CD_ESPECIALID_SAIDA": "integer",
+   "CD_LEITO": "integer",
+   "CD_MOTIVO_ALTA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "CD_TIPO_INTERNACAO": "integer",
+   "CD_UNIDADE": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "number",
+   "DS_ESPECIALIDADE": "string",
+   "DS_ESPECIALID_PRESTADOR": "string",
+   "DS_ESPECIALID_SAIDA": "string",
+   "DS_FAIXA_ETARIA_ANS": "string",
+   "DS_FAIXA_HR_ALTA": "string",
+   "DS_FAIXA_HR_ATENDIMENTO": "string",
+   "DS_GRUPO_PAC_RESIDENTE": "string",
+   "DS_LEITO": "string",
+   "DS_MOTIVO_ALTA": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "number",
+   "DS_SEMESTRE_ATENDIMENTO": "number",
+   "DS_SEXO": "string",
+   "DS_SN_ALTA": "string",
+   "DS_SN_OBITO": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "number",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "EMAIL_RESPONSAVEL": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "NM_UNIDADE": "string",
+   "NM_USUARIO_CADASTRO": "string",
+   "QT_ANO_IDADE": "number",
+   "QT_DIAS_PERMANENCIA": "number"
+  },
+  "derivadas": {
+   "DT_ALTA_day": [
+    "DT_ALTA",
+    9
+   ],
+   "DT_ALTA_hierarquia": [
+    "DT_ALTA",
+    34
+   ],
+   "DT_ALTA_month": [
+    "DT_ALTA",
+    5
+   ],
+   "DT_ALTA_year": [
+    "DT_ALTA",
+    4
+   ],
+   "DT_ALTA_yearMonth": [
+    "DT_ALTA",
+    33
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_hierarquia": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_ATENDIMENTO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_QT_MEDIA_DIAS_PERMANENCIA": "AggAvg(\"QT_DIAS_PERMANENCIA\")"
+  }
+ },
+ {
+  "metadado": "6-123",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATIVIDADE_PRESTADOR": "string",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CENTRO_CIRURGICO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PORTE_ANESTESICO": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PROCEDIMENTO": "integer",
+   "CD_SALA_CIRURGICA": "integer",
+   "CD_SGRUPO_PROCEDIMENTO": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_CIRURGIA": "datetime",
+   "DH_ENTRADA": "datetime",
+   "DH_FIM_ANESTESIA": "datetime",
+   "DH_FIM_CIRURGIA": "datetime",
+   "DH_FIM_LIMPEZA": "datetime",
+   "DH_INICIO_ANESTESIA": "datetime",
+   "DH_INICIO_CIRURGIA": "datetime",
+   "DH_INICIO_LIMPEZA": "datetime",
+   "DS_ATIVIDADE_PRESTADOR": "string",
+   "DS_BIMESTRE_CIRURGIA": "number",
+   "DS_DIA_DSEMANA_CIRURGIA": "string",
+   "DS_DIA_SEMANA_CIRURGIA": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_GRAU_CONTAMINACAO": "string",
+   "DS_GRUPO_TEMPO_PROC_CIRURGICO": "string",
+   "DS_MOT_TRANSFERENCIA": "string",
+   "DS_PORTE_ANESTESICO": "string",
+   "DS_PORTE_CIRURGIA": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DS_QUADRIMESTRE_CIRURGIA": "number",
+   "DS_SEMESTRE_CIRURGIA": "number",
+   "DS_SGRUPO_PROCEDIMENTO": "string",
+   "DS_SN_AGENDAMENTO": "string",
+   "DS_SN_OBITO_TRANSOPERATORIO": "string",
+   "DS_SN_PROC_PRINCIPAL": "string",
+   "DS_TIPO_ANESTESIA": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_CIRURGIA": "number",
+   "DT_ALTA": "datetime",
+   "DT_SAIDA_SAL_CIR": "datetime",
+   "DT_TRANSFERENCIA": "datetime",
+   "NM_CENTRO_CIRURGICO": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "QT_SEG_ENTRADA_INICIO": "number",
+   "QT_SEG_ENTRADA_SAIDA_SALA": "number",
+   "QT_SEG_FIM_ANEST_FIM_CIRG": "number",
+   "QT_SEG_FIM_ANEST_LIMPEZA": "number",
+   "QT_SEG_INICIO_CIR_ANEST": "number",
+   "QT_SEG_INICIO_FIM_ANEST": "number",
+   "QT_SEG_INICIO_TERMINO": "number",
+   "QT_SEG_SAIDA_LIMPEZA": "number",
+   "QT_SEG_TERMINO_SAIDA": "number",
+   "QT_TEMPO_LIMPEZA_SALA": "number",
+   "QT_TEMPO_PROCEDIMENTO": "number",
+   "QT_TEMPO_SALA_OCUPADA": "number",
+   "QT_TOTAL_REGISTRO": "number",
+   "TP_PORTE_CIRURGIA": "string",
+   "TRANSFERENCIA_INFERIOR_48H": "string"
+  },
+  "derivadas": {
+   "DH_CIRURGIA_DH_CIRURGIA_hierarchy1": [
+    "DH_CIRURGIA",
+    34
+   ],
+   "DH_CIRURGIA_DT_CIRURGIA": [
+    "DH_CIRURGIA",
+    3
+   ],
+   "DH_CIRURGIA_day": [
+    "DH_CIRURGIA",
+    9
+   ],
+   "DH_CIRURGIA_month": [
+    "DH_CIRURGIA",
+    5
+   ],
+   "DH_CIRURGIA_year": [
+    "DH_CIRURGIA",
+    4
+   ],
+   "DH_CIRURGIA_yearMonth": [
+    "DH_CIRURGIA",
+    33
+   ],
+   "DT_TRANSFERENCIA_day": [
+    "DT_TRANSFERENCIA",
+    9
+   ],
+   "DT_TRANSFERENCIA_month": [
+    "DT_TRANSFERENCIA",
+    5
+   ],
+   "DT_TRANSFERENCIA_year": [
+    "DT_TRANSFERENCIA",
+    4
+   ],
+   "DT_TRANSFERENCIA_yearMonth": [
+    "DT_TRANSFERENCIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CIRURGIA": "AggCnt(\"CD_AVISO_CIRURGIA\")",
+   "calc_media_cirurgias": "AggSum(\"QT_TOTAL_REGISTRO\")/AggDCnt(\"DT_TRANSFERENCIA_yearMonth\")"
+  }
+ },
+ {
+  "metadado": "6-143",
+  "colunas": {
+   "CO_ATENDIMENTO": "integer",
+   "CO_CARATER_ATENDIMENTO": "integer",
+   "CO_CID": "string",
+   "CO_CIDADE": "integer",
+   "CO_CONVENIO": "integer",
+   "CO_EMPRESA": "integer",
+   "CO_GRUPO_CID": "integer",
+   "CO_IBGE_CIDADE": "integer",
+   "CO_IBGE_UF": "string",
+   "CO_PACIENTE": "integer",
+   "CO_PAIS": "integer",
+   "CO_PRESTADOR": "integer",
+   "CO_SETOR_ORIGEM": "integer",
+   "CO_SGRUPO_CID": "string",
+   "DH_ALTA": "datetime",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "number",
+   "DS_CARATER_ATENDIMENTO": "string",
+   "DS_CID": "string",
+   "DS_COR": "string",
+   "DS_ESTADO_CIVIL": "string",
+   "DS_FAIXA_ETARIA_ANS": "string",
+   "DS_GRUPO_CID": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "number",
+   "DS_SEMESTRE_ATENDIMENTO": "number",
+   "DS_SEXO": "string",
+   "DS_SGRUPO_CID": "string",
+   "DS_SN_ALTA": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "number",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "DT_NASCIMENTO": "datetime",
+   "NO_BAIRRO": "string",
+   "NO_CIDADE": "string",
+   "NO_CONVENIO": "string",
+   "NO_EMPRESA": "string",
+   "NO_PACIENTE": "string",
+   "NO_PAIS": "string",
+   "NO_PRESTADOR": "string",
+   "NO_SETOR_ORIGEM": "string",
+   "NO_UF": "string",
+   "NR_CEP": "string",
+   "QT_ANO_IDADE": "number",
+   "QT_ATENDIMENTO": "number",
+   "QT_DIAS_PERMANENCIA": "number",
+   "QT_SEG_PERMANENCIA": "number",
+   "SG_UF": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_COR": "string",
+   "TP_ESTADO_CIVIL": "string",
+   "TP_SEXO": "string"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_DT_ATENDIMENTO_hierarchy": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_ATENDIMENTO": "aggSum(\"QT_ATENDIMENTO\")",
+   "MD_QT_IDADE_MEDIA": "aggAvg(\"QT_ANO_IDADE\")",
+   "MD_QT_MEDIA_DIAS_PERMANENCIA": "aggAvg(\"QT_DIAS_PERMANENCIA\")",
+   "MD_QT_MEDIA_TEMPO_PERMANENCIA": "aggAvg(\"QT_SEG_PERMANENCIA\")",
+   "MD_QT_PACIENTE": "aggDCnt(\"CO_PACIENTE\")"
+  }
+ },
+ {
+  "metadado": "6-151",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_EXAME": "integer",
+   "CD_GRUPO_EXAME": "integer",
+   "CD_ITPED_RX": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PEDIDO": "integer",
+   "CD_SETOR_EXECUTANTE": "number",
+   "CD_SETOR_ORIGEM_ATEND": "integer",
+   "CD_SETOR_SOLICITANTE": "integer",
+   "COMPETENCIA": "string",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_EXAME_REALIZADO": "datetime",
+   "DH_PEDIDO": "datetime",
+   "DS_EXAME": "string",
+   "DS_GRUPO_EXAME": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DT_PEDIDO": "datetime",
+   "DT_PRODUCAO": "datetime",
+   "MES_ORDEM": "number",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SETOR_EXECUTANTE": "string",
+   "NM_SETOR_ORIGEM_ATEND": "string",
+   "NM_SETOR_SOLICITANTE": "string",
+   "QT_TOTAL_EXAME": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DH_EXAME_REALIZADO_DH_EXAME_REALIZADO_HIERARQUIA": [
+    "DH_EXAME_REALIZADO",
+    34
+   ],
+   "DH_EXAME_REALIZADO_day": [
+    "DH_EXAME_REALIZADO",
+    9
+   ],
+   "DH_EXAME_REALIZADO_month": [
+    "DH_EXAME_REALIZADO",
+    5
+   ],
+   "DH_EXAME_REALIZADO_year": [
+    "DH_EXAME_REALIZADO",
+    4
+   ],
+   "DH_EXAME_REALIZADO_yearMonth": [
+    "DH_EXAME_REALIZADO",
+    33
+   ],
+   "DT_PRODUCAO_date": [
+    "DT_PRODUCAO",
+    34
+   ],
+   "DT_PRODUCAO_day": [
+    "DT_PRODUCAO",
+    9
+   ],
+   "DT_PRODUCAO_hour": [
+    "DT_PRODUCAO",
+    14
+   ],
+   "DT_PRODUCAO_minute": [
+    "DT_PRODUCAO",
+    19
+   ],
+   "DT_PRODUCAO_month": [
+    "DT_PRODUCAO",
+    5
+   ],
+   "DT_PRODUCAO_year": [
+    "DT_PRODUCAO",
+    4
+   ],
+   "DT_PRODUCAO_yearMonth": [
+    "DT_PRODUCAO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_EXAME": "AggCnt(\"CD_PEDIDO\")"
+  }
+ },
+ {
+  "metadado": "6-152",
+  "colunas": {
+   "CD_MULTI_EMPRESA": "integer",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_OPERACAO": "string",
+   "DT_OPERA_AGENDA": "datetime",
+   "NM_USUARIO": "string"
+  },
+  "derivadas": {
+   "DT_OPERA_AGENDA_day": [
+    "DT_OPERA_AGENDA",
+    9
+   ],
+   "DT_OPERA_AGENDA_hierarquia": [
+    "DT_OPERA_AGENDA",
+    34
+   ],
+   "DT_OPERA_AGENDA_month": [
+    "DT_OPERA_AGENDA",
+    5
+   ],
+   "DT_OPERA_AGENDA_year": [
+    "DT_OPERA_AGENDA",
+    4
+   ],
+   "DT_OPERA_AGENDA_yearMonth": [
+    "DT_OPERA_AGENDA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_OPERACAO": "AggCnt(\"CD_MULTI_EMPRESA\")"
+  }
+ },
+ {
+  "metadado": "6-158",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CEN_CIR": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_MOT_CANC": "integer",
+   "CD_SALA_CIRURGICA": "integer",
+   "DS_CEN_CIR": "string",
+   "DS_CIRURGIA": "string",
+   "DS_DIA_DSEMANA_AVISO": "string",
+   "DS_MOTIVO_CANCELAMENTO": "string",
+   "DS_MOT_CANC": "string",
+   "DS_OBS_AVISO": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_MOTIVO_CANCELAMENTO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DT_AVISO_CIRURGIA": "datetime",
+   "DT_CANCELAMENTO": "datetime",
+   "DT_INICIO_AGE_CIR": "datetime",
+   "DT_REALIZACAO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "SITUACAO": "string",
+   "SN_AGENDADA": "string",
+   "TP_SITUACAO": "string"
+  },
+  "derivadas": {
+   "DT_AVISO_CIRURGIA_yearMonth": [
+    "DT_AVISO_CIRURGIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CIRURGIA": "aggCnt(\"CD_AVISO_CIRURGIA\")",
+   "testeteste": "SELECT\r\n\r\nCOUNT(AVISO_CIRURGIA.tp_situacao) AS total\r\n\r\nFROM\r\nAVISO_CIRURGIA\r\n\r\nWHERE AVISO_CIRURGIA.tp_situacao = 'R'",
+   "calc1": "aggCnt('\"AVISO_CIRURGIA.tp_situacao_')"
+  }
+ },
+ {
+  "metadado": "6-165",
+  "colunas": {
+   "CD_CLASSE": "integer",
+   "CD_ESPECIE": "integer",
+   "CD_ESTOQUE": "number",
+   "CD_ITMVTO_ESTOQUE": "number",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_MVTO_ESTOQUE": "number",
+   "CD_PRODUTO": "number",
+   "CD_SETOR": "integer",
+   "CD_SUB_CLA": "integer",
+   "DH_MVTO_ESTOQUE": "datetime",
+   "DIA_D_SEMANA_MOV": "string",
+   "DS_CLASSE": "string",
+   "DS_ESPECIE": "string",
+   "DS_ESTOQUE": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRODUTO": "string",
+   "DS_SUB_CLA": "string",
+   "DS_TP_MVTO_ESTOQUE": "string",
+   "DT_MVTO_ESTOQUE": "datetime",
+   "NM_SETOR": "string",
+   "NM_USUARIO": "string",
+   "POSSUI_CODIGOBARRAS": "string",
+   "POSSUI_PEDIDO": "string",
+   "QT_COM_CODIGOBARRAS": "number",
+   "QT_CONSUMO": "number",
+   "QT_MOVIMENTACAO": "number",
+   "QT_SEM_CODIGOBARRAS": "number",
+   "TP_MVTO_ESTOQUE": "string",
+   "TURNO": "string",
+   "UNIDADE": "string",
+   "VL_CONSUMO": "number",
+   "VL_CUSTO_MEDIO": "number",
+   "VL_TOTAL": "number"
+  },
+  "derivadas": {
+   "DT_MVTO_ESTOQUE_day": [
+    "DT_MVTO_ESTOQUE",
+    9
+   ],
+   "DT_MVTO_ESTOQUE_hierarquia": [
+    "DT_MVTO_ESTOQUE",
+    34
+   ],
+   "DT_MVTO_ESTOQUE_month": [
+    "DT_MVTO_ESTOQUE",
+    5
+   ],
+   "DT_MVTO_ESTOQUE_year": [
+    "DT_MVTO_ESTOQUE",
+    4
+   ],
+   "DT_MVTO_ESTOQUE_yearMonth": [
+    "DT_MVTO_ESTOQUE",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_SAIDA_DOCUMENTO": "AggDCnt(\"CD_ENT_PRO\")",
+   "MD_QT_ENTRADA_PRODUTO": "AggSum(\"QT_MOVIMENTACAO\")",
+   "MD_QT_PRODUTO_DISTINTO": "AggDCnt(\"CD_PRODUTO\")",
+   "MD_VALOR_TOTAL": "AggSum(\"VL_TOTAL\")",
+   "MD_QT_ITENS_ENTRADA_DOCUMENTO": "AggDCnt(\"CD_ITMVTO_ESTOQUE\")",
+   "MD_QT_TOTAL_CONSUMO": "AggSum(\"QT_CONSUMO\")",
+   "MD_VL_TOTAL_CONSUMO": "AggSum(\"VL_CONSUMO\")"
+  }
+ },
+ {
+  "metadado": "6-174",
+  "colunas": {
+   "CD_MULTI_EMPRESA": "integer",
+   "CONTA": "integer",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_REFERENCIA": "datetime",
+   "NM_FORNECEDOR": "string",
+   "NR_PARCELA": "integer",
+   "TP_CONSULTA": "string",
+   "VALOR_PREVISTO": "number",
+   "VALOR_REALIZADO": "number"
+  },
+  "derivadas": {
+   "DT_REFERENCIA_day": [
+    "DT_REFERENCIA",
+    9
+   ],
+   "DT_REFERENCIA_hierarchy1": [
+    "DT_REFERENCIA",
+    34
+   ],
+   "DT_REFERENCIA_month": [
+    "DT_REFERENCIA",
+    5
+   ],
+   "DT_REFERENCIA_year": [
+    "DT_REFERENCIA",
+    4
+   ],
+   "DT_REFERENCIA_yearMonth": [
+    "DT_REFERENCIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_VL_TOTAL_PREVISTO": "AggSum(\"VALOR_PREVISTO\")",
+   "MD_VL_TOTAL_REALIZADO": "AggSum(\"VALOR_REALIZADO\")"
+  }
+ },
+ {
+  "metadado": "6-179",
+  "colunas": {
+   "CD_PRODUTO": "integer",
+   "DS_ESPECIE": "string",
+   "DS_PRODUTO": "string",
+   "QT_A_RECEBER": "number",
+   "QT_ESTOQUE": "number",
+   "QT_MOVIMENTACAO": "number",
+   "QT_SAIDA_DIA": "number",
+   "SALDO_DIAS": "number",
+   "SUG_REPOSICAO": "number",
+   "UNIDADE": "string",
+   "VL_CUSTO_MEDIO": "number"
+  },
+  "derivadas": {},
+  "calculados": {
+   "calc_vl_compra_reposicao": "AggSum(\"SUG_REPOSICAO\") * AggSum(\"VL_CUSTO_MEDIO\")"
+  }
+ },
+ {
+  "metadado": "6-186",
+  "colunas": {
+   "CD_GRUPO_DE_CUSTO": "integer",
+   "CD_LOCALIDADE": "integer",
+   "CD_MOT_SERV": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_OFICINA": "number",
+   "CD_OS": "integer",
+   "CD_SETOR": "integer",
+   "CD_TIPO_OS": "integer",
+   "COD_ESPECIALIDADE": "integer",
+   "DS_CONCLUIDO": "string",
+   "DS_GRUPO_DE_CUSTO": "string",
+   "DS_LOCALIDADE": "string",
+   "DS_MOT_SERV": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRIORIDADE": "string",
+   "DS_SERVICO": "string",
+   "DS_SERVICO_GERAL": "string",
+   "DS_SITUACAO": "string",
+   "DS_TIPO_OS": "string",
+   "DT_PEDIDO": "datetime",
+   "DT_USUARIO_FECHA_OS": "datetime",
+   "ESPECIALIDADE": "string",
+   "NM_RESPONSAVEL": "string",
+   "NM_SETOR": "string",
+   "NM_USUARIO_ABERTURA": "string",
+   "NM_USUARIO_FECHAMENTO": "string",
+   "NM_USUARIO_SOLICITANTE": "string",
+   "OFICINA": "string",
+   "TP_SITUACAO": "string"
+  },
+  "derivadas": {
+   "DT_PEDIDO_day": [
+    "DT_PEDIDO",
+    9
+   ],
+   "DT_PEDIDO_hierarchy1": [
+    "DT_PEDIDO",
+    34
+   ],
+   "DT_PEDIDO_month": [
+    "DT_PEDIDO",
+    5
+   ],
+   "DT_PEDIDO_year": [
+    "DT_PEDIDO",
+    4
+   ],
+   "DT_PEDIDO_yearMonth": [
+    "DT_PEDIDO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_OS": "aggcnt(\"CD_OS\")"
+  }
+ },
+ {
+  "metadado": "6-191",
+  "colunas": {
+   "CANCELADO_INFERIOR_48H": "string",
+   "CD_ATENDIMENTO": "integer",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CENTRO_CIRURGICO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_PROCEDIMENTO": "integer",
+   "CD_SALA_CIRURGICA": "integer",
+   "CD_SGRUPO_PROCEDIMENTO": "integer",
+   "DH_CIRURGIA": "datetime",
+   "DS_DIA_DSEMANA_CIRURGIA": "string",
+   "DS_DIA_SEMANA_CIRURGIA": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_MOTIVO_CANCELAMENTO": "string",
+   "DS_PORTE_CIRURGIA": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DS_SGRUPO_PROCEDIMENTO": "string",
+   "DS_SITUACAO": "string",
+   "DS_SN_AGENDAMENTO": "string",
+   "DS_SN_PROC_PRINCIPAL": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DT_REFERENCIA": "datetime",
+   "NM_CENTRO_CIRURGICO": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "QT_CANCELADA": "number",
+   "QT_REALIZADA": "number",
+   "TIPO_MOTIVO": "string",
+   "TP_PORTE_CIRURGIA": "string"
+  },
+  "derivadas": {
+   "DH_CIRURGIA_DT_CIRURGIA": [
+    "DH_CIRURGIA",
+    3
+   ],
+   "DH_CIRURGIA_day": [
+    "DH_CIRURGIA",
+    9
+   ],
+   "DH_CIRURGIA_month": [
+    "DH_CIRURGIA",
+    5
+   ],
+   "DH_CIRURGIA_year": [
+    "DH_CIRURGIA",
+    4
+   ],
+   "DH_CIRURGIA_yearMonth": [
+    "DH_CIRURGIA",
+    33
+   ],
+   "DT_REFERENCIA_day": [
+    "DT_REFERENCIA",
+    9
+   ],
+   "DT_REFERENCIA_month": [
+    "DT_REFERENCIA",
+    5
+   ],
+   "DT_REFERENCIA_year": [
+    "DT_REFERENCIA",
+    4
+   ],
+   "DT_REFERENCIA_yearMonth": [
+    "DT_REFERENCIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_CIRURGIA": "aggCnt(\"CD_AVISO_CIRURGIA\")",
+   "PERC_REALIZADA": "aggSum(\"MD_QT_CIRURGIA_REALIZADA\")/aggSum(\"MD_QT_CIRURGIA\")*100",
+   "PERC_CANCELADA": "aggSum(\"MD_QT_CIRURGIA_CANCELADA\")/aggSum(\"MD_QT_CIRURGIA\")*100",
+   "MD_QT_CIRURGIA_REALIZADA": "aggSum(\"QT_REALIZADA\")",
+   "MD_QT_CIRURGIA_CANCELADA": "aggSum(\"QT_CANCELADA\")"
+  }
+ },
+ {
+  "metadado": "6-196",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_EXAME": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PEDIDO": "integer",
+   "CD_SETOR_EXECUTANTE": "number",
+   "CD_SETOR_ORIGEM_ATEND": "integer",
+   "CD_SETOR_SOLICITANTE": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_EXAME_REALIZADO": "datetime",
+   "DH_PEDIDO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "number",
+   "DS_DIA_DSEMANA_EXAME_REALIZ": "string",
+   "DS_DIA_SEMANA_EXAME_REALIZ": "string",
+   "DS_EXAME": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "number",
+   "DS_SEMESTRE_ATENDIMENTO": "number",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "number",
+   "DS_TURNO_ATENDIMENTO": "string",
+   "DT_PEDIDO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SETOR_EXECUTANTE": "string",
+   "NM_SETOR_ORIGEM_ATEND": "string",
+   "NM_SETOR_SOLICITANTE": "string",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DH_EXAME_REALIZADO_day": [
+    "DH_EXAME_REALIZADO",
+    9
+   ],
+   "DH_EXAME_REALIZADO_hierarquia": [
+    "DH_EXAME_REALIZADO",
+    34
+   ],
+   "DH_EXAME_REALIZADO_month": [
+    "DH_EXAME_REALIZADO",
+    5
+   ],
+   "DH_EXAME_REALIZADO_year": [
+    "DH_EXAME_REALIZADO",
+    4
+   ],
+   "DH_EXAME_REALIZADO_yearMonth": [
+    "DH_EXAME_REALIZADO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_EXAME": "aggCnt(\"CD_PEDIDO\")"
+  }
+ },
+ {
+  "metadado": "6-197",
+  "colunas": {
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "DIAS_VENCIDO": "string",
+   "DOC": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_VENCIMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "RPS": "integer",
+   "TP_RECEBIMENTO": "string",
+   "VALOR": "integer"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_VALOR_TOTAL": "aggsum(\"VALOR\")"
+  }
+ },
+ {
+  "metadado": "6-207",
+  "colunas": {
+   "aba_descricao": "string",
+   "aba_id": "string",
+   "caminho": "string",
+   "caminho_ordem": "string",
+   "conta": "number",
+   "dashboard_caminho": "string",
+   "dashboard_descricao": "string",
+   "dashboard_id": "number",
+   "dia_mes": "string",
+   "dt_acesso": "date",
+   "menu_id": "number",
+   "ordem": "string",
+   "pasta_raiz": "string",
+   "permissao_grupos": "string",
+   "sn_pasta_raiz": "string",
+   "tp_acesso": "string",
+   "usuario_id": "number",
+   "usuario_nome": "string",
+   "usuario_papel": "string"
+  },
+  "derivadas": {
+   "dt_acesso_data": [
+    "dt_acesso",
+    3
+   ],
+   "dt_acesso_day": [
+    "dt_acesso",
+    9
+   ],
+   "dt_acesso_dayOfWeek": [
+    "dt_acesso",
+    10
+   ],
+   "dt_acesso_hour": [
+    "dt_acesso",
+    14
+   ],
+   "dt_acesso_month": [
+    "dt_acesso",
+    5
+   ],
+   "dt_acesso_year": [
+    "dt_acesso",
+    4
+   ],
+   "dt_acesso_yearMonth": [
+    "dt_acesso",
+    33
+   ]
+  },
+  "calculados": {
+   "QtDistAcessoDia": "aggDCnt(\"dt_acesso\",\"ordem\")",
+   "QtDistAcessoUsuario": "aggDCnt(\"dt_acesso\",\"usuario_id\")",
+   "QtTotalAcessos": "aggCnt(\"dt_acesso\")",
+   "QtDistAcessoMes": "AggDCnt(\"dt_acesso\";\"dt_acesso_yearMonth\")"
+  }
+ },
+ {
+  "metadado": "6-212",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_LEITO_DESTINO": "integer",
+   "CD_LEITO_ORIGEM": "integer",
+   "CD_MOV_INT": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_TIPO_INTERNACAO": "integer",
+   "CD_UNIDADE_DESTINO": "integer",
+   "CD_UNIDADE_ORIGEM": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_LIB_MOV": "datetime",
+   "DH_MOV_INT": "datetime",
+   "DS_LEITO_DESTINO": "string",
+   "DS_LEITO_ORIGEM": "string",
+   "DS_MOTIVO": "string",
+   "DS_MOTIVO_TRANSF_LEITO": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TP_MOV": "string",
+   "DS_UNIDADE_DESTINO": "string",
+   "DS_UNIDADE_ORIGEM": "string",
+   "DT_LIB_MOV": "datetime",
+   "DT_MOV_INT": "datetime",
+   "DT_REINTERNACAO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_USUARIO": "string",
+   "SN_MOV_UNIDADE": "number",
+   "TP_MOV": "string"
+  },
+  "derivadas": {
+   "DT_LIB_MOV_day": [
+    "DT_LIB_MOV",
+    9
+   ],
+   "DT_LIB_MOV_hierarquia": [
+    "DT_LIB_MOV",
+    34
+   ],
+   "DT_LIB_MOV_month": [
+    "DT_LIB_MOV",
+    5
+   ],
+   "DT_LIB_MOV_year": [
+    "DT_LIB_MOV",
+    4
+   ],
+   "DT_LIB_MOV_yearMonth": [
+    "DT_LIB_MOV",
+    33
+   ],
+   "DT_MOV_INT_day": [
+    "DT_MOV_INT",
+    9
+   ],
+   "DT_MOV_INT_hierarquia": [
+    "DT_MOV_INT",
+    34
+   ],
+   "DT_MOV_INT_month": [
+    "DT_MOV_INT",
+    5
+   ],
+   "DT_MOV_INT_year": [
+    "DT_MOV_INT",
+    4
+   ],
+   "DT_MOV_INT_yearMonth": [
+    "DT_MOV_INT",
+    33
+   ],
+   "DT_REINTERNACAO_date": [
+    "DT_REINTERNACAO",
+    34
+   ],
+   "DT_REINTERNACAO_day": [
+    "DT_REINTERNACAO",
+    9
+   ],
+   "DT_REINTERNACAO_hour": [
+    "DT_REINTERNACAO",
+    14
+   ],
+   "DT_REINTERNACAO_minute": [
+    "DT_REINTERNACAO",
+    19
+   ],
+   "DT_REINTERNACAO_month": [
+    "DT_REINTERNACAO",
+    5
+   ],
+   "DT_REINTERNACAO_year": [
+    "DT_REINTERNACAO",
+    4
+   ],
+   "DT_REINTERNACAO_yearMonth": [
+    "DT_REINTERNACAO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_MOVIMENTACAO": "aggCnt(\"CD_MOV_INT\")",
+   "MD_QT_MOV_UNIDADE": "aggSum(\"SN_MOV_UNIDADE\")",
+   "SN_REINTERNACAO": "if(getVar(\"DT_REINTERNACAO\")>0,1,0)",
+   "MD_QT_REINTERNACAO": "aggSum(\"SN_REINTERNACAO\")"
+  }
+ },
+ {
+  "metadado": "6-220",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_EXAME": "integer",
+   "CD_GRUPO_EXAME": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PEDIDO": "integer",
+   "CD_SETOR_EXECUTANTE": "number",
+   "CD_SETOR_ORIGEM_ATEND": "integer",
+   "CD_SETOR_SOLICITANTE": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_EXAME_REALIZADO": "datetime",
+   "DH_PEDIDO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "number",
+   "DS_DIA_DSEMANA_EXAME_REALIZ": "string",
+   "DS_DIA_SEMANA_EXAME_REALIZ": "string",
+   "DS_EXAME": "string",
+   "DS_GRUPO_EXAME": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "number",
+   "DS_SEMESTRE_ATENDIMENTO": "number",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "number",
+   "DS_TURNO_ATENDIMENTO": "string",
+   "DT_PEDIDO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SETOR_EXECUTANTE": "string",
+   "NM_SETOR_ORIGEM_ATEND": "string",
+   "NM_SETOR_SOLICITANTE": "string",
+   "SITUACAO": "string",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DH_EXAME_REALIZADO_DH_EXAME_REALIZADO_HIERARQUIA": [
+    "DH_EXAME_REALIZADO",
+    34
+   ],
+   "DH_EXAME_REALIZADO_day": [
+    "DH_EXAME_REALIZADO",
+    9
+   ],
+   "DH_EXAME_REALIZADO_month": [
+    "DH_EXAME_REALIZADO",
+    5
+   ],
+   "DH_EXAME_REALIZADO_year": [
+    "DH_EXAME_REALIZADO",
+    4
+   ],
+   "DH_EXAME_REALIZADO_yearMonth": [
+    "DH_EXAME_REALIZADO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_EXAME": "AggCnt(\"CD_PEDIDO\")"
+  }
+ },
+ {
+  "metadado": "6-236",
+  "colunas": {
+   "CD_COTADOR": "integer",
+   "CD_ESTOQUE": "number",
+   "CD_MOT_CANCEL": "integer",
+   "CD_MOT_PED": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRODUTO": "number",
+   "CD_SETOR": "integer",
+   "CD_SOL_COM": "number",
+   "CD_UNI_PRO": "number",
+   "DS_COTADOR": "string",
+   "DS_ESTOQUE": "string",
+   "DS_MOT_CANCEL": "string",
+   "DS_MOT_N_ATEND": "string",
+   "DS_MOT_PED": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRODUTO": "string",
+   "DS_TIPO_SITUACAO": "string",
+   "DS_TIPO_SOLICITACAO": "string",
+   "DS_UNIDADE": "string",
+   "DT_CANCELAMENTO": "datetime",
+   "DT_SOL_COM": "datetime",
+   "NM_SETOR": "string",
+   "OBSERVACAO": "string",
+   "QT_ATENDIDA": "integer",
+   "QT_PENDENTE": "number",
+   "QT_SOLIC": "integer",
+   "SOLICITANTE": "string",
+   "TP_SITUACAO": "string",
+   "TP_SOL_COM": "string",
+   "URGENTE": "string"
+  },
+  "derivadas": {
+   "DT_SOL_COM_day": [
+    "DT_SOL_COM",
+    9
+   ],
+   "DT_SOL_COM_hierarquia": [
+    "DT_SOL_COM",
+    34
+   ],
+   "DT_SOL_COM_month": [
+    "DT_SOL_COM",
+    5
+   ],
+   "DT_SOL_COM_year": [
+    "DT_SOL_COM",
+    4
+   ],
+   "DT_SOL_COM_yearMonth": [
+    "DT_SOL_COM",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_ITEM_SOLICITADO": "AggSum(\"QT_SOLIC\")",
+   "MD_QT_TOTAL_ITEM_ATENDIDO": "AggSum(\"QT_ATENDIDA\")",
+   "MD_QT_TOTAL_ITEM_PENDENTE": "AggSum(\"QT_PENDENTE\")",
+   "MD_QT_TOTAL_SOLICITACAO": "AggDcnt(\"CD_SOL_COM\")"
+  }
+ },
+ {
+  "metadado": "6-249",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRO_FAT": "string",
+   "CD_REG_FAT": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DIAS": "number",
+   "DS_CON_PLA": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_ORI_ATE": "string",
+   "DS_PRO_FAT": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DT_FINAL": "datetime",
+   "DT_INICIO": "datetime",
+   "GUIA_PENDENCIA": "string",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "SETOR_MOV_ATE": "string",
+   "SETOR_MOV_CONTA": "string",
+   "SETOR_PRODUCAO": "string",
+   "SITUACAO_CONTA": "string",
+   "TP_ATENDIMENTO": "string",
+   "VALOR": "number"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_VALOR_TOTAL": "AggSum(\"VALOR\")",
+   "MD_QT_TOTAL_CONTA": "AggDcnt(\"CD_REG_FAT\")"
+  }
+ },
+ {
+  "metadado": "6-252",
+  "colunas": {
+   "CD_AGENDA_CENTRAL": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_RECURSO_CENTRAL": "integer",
+   "CD_UNIDADE_ATENDIMENTO": "integer",
+   "DATA_PRESTADOR": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_RECURSO_CENTRAL": "string",
+   "DS_UNIDADE_ATENDIMENTO": "string",
+   "DT_AGENDA": "datetime",
+   "HR_FIM": "datetime",
+   "HR_INICIO": "datetime",
+   "MOTIVO": "string",
+   "NM_PRESTADOR": "string",
+   "QT_HORARIOS": "number"
+  },
+  "derivadas": {
+   "DT_AGENDA_day": [
+    "DT_AGENDA",
+    9
+   ],
+   "DT_AGENDA_month": [
+    "DT_AGENDA",
+    5
+   ],
+   "DT_AGENDA_year": [
+    "DT_AGENDA",
+    4
+   ],
+   "DT_AGENDA_yearMonth": [
+    "DT_AGENDA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_DIA_BLOQUEIO": "aggDCnt(\"DATA_PRESTADOR\")",
+   "MD_QT_TOTAL_HORARIO_BLOQUEIO": "aggSum(\"QT_HORARIOS\")"
+  }
+ },
+ {
+  "metadado": "6-264",
+  "colunas": {
+   "caminho": "string",
+   "caminho_ordem": "string",
+   "componente_descricao": "string",
+   "componente_id": "string",
+   "componente_tipo": "string",
+   "dashboard": "string",
+   "menu": "string",
+   "pasta_raiz_descricao": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_TOTAL_DASHBOARD": "aggDCnt(\"caminho\")",
+   "MD_TOTAL_INDICADOR": " AggCnt(\"caminho\")"
+  }
+ },
+ {
+  "metadado": "6-266",
+  "colunas": {
+   "CD_ENT_PRO": "number",
+   "CD_ESTOQUE": "number",
+   "CD_FORNECEDOR": "integer",
+   "CD_ITENT_PRO": "number",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRODUTO": "number",
+   "CD_TIP_DOC": "integer",
+   "DH_ENTRADA": "datetime",
+   "DIA_D_SEMANA_ENT": "string",
+   "DS_ESTOQUE": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_PRODUTO": "string",
+   "DS_TIP_DOC": "string",
+   "DS_UNIDADE": "string",
+   "DT_ENTRADA": "datetime",
+   "NM_FORNECEDOR": "string",
+   "NM_USUARIO": "string",
+   "NR_DOCUMENTO": "string",
+   "QT_ENTRADA": "integer",
+   "VL_TOTAL": "integer",
+   "VL_UNITARIO": "number"
+  },
+  "derivadas": {
+   "DT_ENTRADA_day": [
+    "DT_ENTRADA",
+    9
+   ],
+   "DT_ENTRADA_hierarquia": [
+    "DT_ENTRADA",
+    34
+   ],
+   "DT_ENTRADA_month": [
+    "DT_ENTRADA",
+    5
+   ],
+   "DT_ENTRADA_year": [
+    "DT_ENTRADA",
+    4
+   ],
+   "DT_ENTRADA_yearMonth": [
+    "DT_ENTRADA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_ENTRADA_DOCUMENTO": "AggDCnt(\"CD_ENT_PRO\")",
+   "MD_QT_ENTRADA_PRODUTO": "AggSum(\"QT_ENTRADA\")",
+   "MD_QT_PRODUTO_DISTINTO": "AggDCnt(\"CD_PRODUTO\")",
+   "MD_VALOR_TOTAL": "AggSum(\"VL_TOTAL\")",
+   "MD_QT_ITENS_ENTRADA_DOCUMENTO": "AggDcnt(\"CD_ITENT_PRO\")"
+  }
+ },
+ {
+  "metadado": "6-267",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "number",
+   "DS_DIA_COM_SEM_ATEND": "string",
+   "DS_DIA_DA_SEM_ATEND": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_FAIXA_HR_ATENDIMENTO": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "number",
+   "DS_SEMESTRE_ATENDIMENTO": "number",
+   "DS_SN_RETORNO": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "number",
+   "DT_ATENDIMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "NM_USUARIO_CADASTRO": "string"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_hierarquia": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_ATENDIMENTO": "AggCnt(\"CD_ATENDIMENTO\")"
+  }
+ },
+ {
+  "metadado": "6-284",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_LEITO_DESTINO": "integer",
+   "CD_LEITO_ORIGEM": "integer",
+   "CD_MOV_INT": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_TIPO_INTERNACAO": "integer",
+   "CD_UNIDADE_DESTINO": "integer",
+   "CD_UNIDADE_ORIGEM": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_LIB_MOV": "datetime",
+   "DH_MOV_INT": "datetime",
+   "DS_LEITO_DESTINO": "string",
+   "DS_LEITO_ORIGEM": "string",
+   "DS_MOTIVO": "string",
+   "DS_MOTIVO_TRANSF_LEITO": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TP_MOV": "string",
+   "DS_UNIDADE_DESTINO": "string",
+   "DS_UNIDADE_ORIGEM": "string",
+   "DT_LIB_MOV": "datetime",
+   "DT_MOV_INT": "datetime",
+   "DT_REINTERNACAO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_USUARIO": "string",
+   "SN_MOV_UNIDADE": "number",
+   "TP_MOV": "string"
+  },
+  "derivadas": {
+   "DT_LIB_MOV_day": [
+    "DT_LIB_MOV",
+    9
+   ],
+   "DT_LIB_MOV_hierarquia": [
+    "DT_LIB_MOV",
+    34
+   ],
+   "DT_LIB_MOV_month": [
+    "DT_LIB_MOV",
+    5
+   ],
+   "DT_LIB_MOV_year": [
+    "DT_LIB_MOV",
+    4
+   ],
+   "DT_LIB_MOV_yearMonth": [
+    "DT_LIB_MOV",
+    33
+   ],
+   "DT_MOV_INT_day": [
+    "DT_MOV_INT",
+    9
+   ],
+   "DT_MOV_INT_hierarquia": [
+    "DT_MOV_INT",
+    34
+   ],
+   "DT_MOV_INT_month": [
+    "DT_MOV_INT",
+    5
+   ],
+   "DT_MOV_INT_year": [
+    "DT_MOV_INT",
+    4
+   ],
+   "DT_MOV_INT_yearMonth": [
+    "DT_MOV_INT",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_MOVIMENTACAO": "AggCnt(\"CD_MOV_INT\")",
+   "MD_QT_MOV_UNIDADE": "AggSum(\"SN_MOV_UNIDADE\")",
+   "SN_REINTERNACAO": "If(GetVar(\"DT_REINTERNACAO\")>0;1;0)",
+   "MD_QT_REINTERNACAO": "AggSum(\"SN_REINTERNACAO\")"
+  }
+ },
+ {
+  "metadado": "6-291",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ESPECIALID": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_ORI_ATE": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_ATENDIMENTO_MEDICO": "datetime",
+   "DH_TRIAGEM": "datetime",
+   "DS_ESPECIALID": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_ORI_ATE": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "IDADE": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "SITUACAO": "string",
+   "SN_PEDIDO_CDI": "number",
+   "SN_PEDIDO_LAB": "number",
+   "SN_PRESC_PROD": "number",
+   "TEMPO_ATENDIMENTO": "number",
+   "TP_SEXO": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_QT_ATENDIMENTO": "AggCnt(\"CD_ATENDIMENTO\")"
+  }
+ },
+ {
+  "metadado": "6-294",
+  "colunas": {
+   "CD_CON_PAG": "integer",
+   "CD_DESC_ACRES": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "DS_DESC_ACRES": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_PAGAMENTO": "datetime",
+   "NM_FORNECEDOR": "string",
+   "TP_DESC_ACRES": "string",
+   "VL_RATPAG_DESC_ACRES": "integer"
+  },
+  "derivadas": {
+   "DT_PAGAMENTO_day": [
+    "DT_PAGAMENTO",
+    9
+   ],
+   "DT_PAGAMENTO_hierarchy1": [
+    "DT_PAGAMENTO",
+    34
+   ],
+   "DT_PAGAMENTO_month": [
+    "DT_PAGAMENTO",
+    5
+   ],
+   "DT_PAGAMENTO_year": [
+    "DT_PAGAMENTO",
+    4
+   ],
+   "DT_PAGAMENTO_yearMonth": [
+    "DT_PAGAMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_VL_TOTAL_ACRESCIMO": "AggSum(\"VL_RATPAG_DESC_ACRES\")"
+  }
+ },
+ {
+  "metadado": "6-359",
+  "colunas": {
+   "CD_CLIENTE": "integer",
+   "CD_CON_REC": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_RECCON_REC": "integer",
+   "DS_CON_REC": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_TIPO_RECEBIMENTO": "string",
+   "DS_TP_CON_REC": "string",
+   "DT_EMISSAO": "datetime",
+   "DT_PREVISTA_RECEBIMENTO": "datetime",
+   "DT_RECEBIMENTO": "datetime",
+   "DT_VENCIMENTO": "datetime",
+   "NM_CLIENTE": "string",
+   "NR_DOCUMENTO": "string",
+   "TP_CON_REC": "string",
+   "TP_RECEBIMENTO": "string",
+   "VL_ACRESCIMO": "integer",
+   "VL_DESCONTO": "integer",
+   "VL_DUPLICATA": "integer",
+   "VL_RECEBIDO": "integer"
+  },
+  "derivadas": {
+   "DT_RECEBIMENTO_day": [
+    "DT_RECEBIMENTO",
+    9
+   ],
+   "DT_RECEBIMENTO_hierarchy1": [
+    "DT_RECEBIMENTO",
+    34
+   ],
+   "DT_RECEBIMENTO_month": [
+    "DT_RECEBIMENTO",
+    5
+   ],
+   "DT_RECEBIMENTO_year": [
+    "DT_RECEBIMENTO",
+    4
+   ],
+   "DT_RECEBIMENTO_yearMonth": [
+    "DT_RECEBIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_VALOR_TOTAL_RECEBIMENTO": "Aggsum(\"VL_RECEBIDO\")"
+  }
+ },
+ {
+  "metadado": "6-702",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATENDIMENTO_CONVERTIDO_INT": "number",
+   "CD_ATEND_ANTERIOR": "number",
+   "CD_CID": "string",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_GRUPO_CID": "integer",
+   "CD_MOTIVO_ALTA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "CD_SGRUPO_CID": "string",
+   "CD_TIPO_INTERNACAO": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "string",
+   "DS_CID": "string",
+   "DS_DIA_COM_SEM_ATEND": "string",
+   "DS_DIA_DA_SEM_ATEND": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_FAIXA_ETARIA_ANS": "string",
+   "DS_FAIXA_HR_ATENDIMENTO": "string",
+   "DS_GRUPO_CID": "string",
+   "DS_MOTIVO_ALTA": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "string",
+   "DS_SEMESTRE_ATENDIMENTO": "string",
+   "DS_SEXO": "string",
+   "DS_SGRUPO_CID": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "string",
+   "DS_TURNO_ATENDIMENTO": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "NM_USUARIO_CADASTRO": "string",
+   "QT_ANO_IDADE": "number",
+   "SN_ALTA": "string",
+   "SN_ANAMNESE": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_DT_ATENDIMENTO_hierarchy": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_ATENDIMENTO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_QT_ATE_CONVERSAO_INT": "aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")",
+   "MD_PERC_CONVERSAO_INT": "(\"MD_QT_ATENDIMENTO\")/(\"MD_QT_ATE_CONVERSAO_INT\")*100",
+   "MD_QT_ATE_ANTERIOR": "aggCnt(\"CD_ATEND_ANTERIOR\")",
+   "MD_PERC_RETORNO": "(\"MD_QT_ATE_ANTERIOR\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_SEM_ALTA": "(\"MD_QT_ATENDIMENTO\")-(\"DT_ALTA\")",
+   "MD_PERC_ATEND_SEM_ALTA": "(\"MD_QT_ATENDIMENTO_SEM_ALTA\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_COM_ALTA": "aggCnt(\"DT_ALTA\")",
+   "MD_PERC_ATEND_COM_ALTA": "(\"MD_QT_ATENDIMENTO_COM_ALTA\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_SEM_ANAMNESE": "(\"MD_QT_ATENDIMENTO\")-(\"SN_ANAMNESE\")",
+   "MD_QT_ATENDIMENTO_COM_ANAMNESE": "aggSum(\"SN_ANAMNESE\")",
+   "MD_PERC_ATEND_SEM_ANAMNESE": "(\"MD_QT_ATENDIMENTO_SEM_ANAMNESE\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_MEDIA_IDADE": "aggAvg(\"QT_ANO_IDADE\")"
+  }
+ },
+ {
+  "metadado": "6-704",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO_CHAMADA": "datetime",
+   "DH_ATENDIMENTO_FINAL": "datetime",
+   "DH_ATENDIMENTO_INICIAL": "datetime",
+   "DH_CLASSIFICACAO_CHAMADA": "datetime",
+   "DH_CLASSIFICACAO_FINAL": "datetime",
+   "DH_CLASSIFICACAO_INICIAL": "datetime",
+   "DH_MEDICO_ALTA": "datetime",
+   "DH_MEDICO_CHAMADA": "datetime",
+   "DH_MEDICO_FINAL": "datetime",
+   "DH_MEDICO_INICIAL": "datetime",
+   "DH_RETIRADA_SENHA": "datetime",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "FAIXA_HR_CLASSIFICACAO_FINAL": "string",
+   "FAIXA_HR_MEDICO_CHAMADA": "string",
+   "META_COR": "string",
+   "META_TEMPO_COR": "number",
+   "META_TEMPO_HOSP": "number",
+   "NM_CONVENIO": "string",
+   "NM_COR": "string",
+   "NM_PACIENTE": "string",
+   "QT_ATE_COR": "number",
+   "QT_ATE_PROTOCOLO": "number",
+   "QT_ATE_PROTOCOLO_EMTEMPO_COR": "number",
+   "QT_ATE_PROTOCOLO_EMTEMPO_HOSP": "number",
+   "QT_ATE_TOTAL": "number",
+   "ST_PROCESSO_CONFORMIDADE": "string",
+   "TEMP_ESPERA_MEDICO": "number",
+   "TEMP_ESPERA_PROTOCOLO": "number",
+   "TEMP_ESPERA_RECEPCAO": "number",
+   "TEMP_ESPERA_TOTAL": "number",
+   "TEMP_ESPERA_TRIAGEM": "number",
+   "TEMP_REAL_ATENDIMENTO": "number",
+   "TEMP_REAL_CLASSIFICACAO": "number",
+   "TEMP_REAL_MEDICO": "number",
+   "TEMP_REAL_RECEPCAO": "number"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "perc_atendimento_cor": "if(aggSum(\"QT_ATE_COR\")>0,aggSum(\"QT_ATE_PROTOCOLO_EMTEMPO_COR\")/aggSum(\"QT_ATE_COR\")*100,0)",
+   "perc_atendimento_hospital": "if(aggsum(\"QT_ATE_COR\") > 0 ; aggsum(\"QT_ATE_PROTOCOLO_EMTEMPO_HOSP\")/ aggsum (\"QT_ATE_COR\") * 100 ;  0 )",
+   "TEMPO_TOTAL_ATE_COR": "AVG((TEMP_ESPERA_TRIAGEM + TEMP_REAL_CLASSIFICACAO) / 60)",
+   "TEMPO_MAXIMO_DIA": "MAX((TEMP_ESPERA_TRIAGEM + TEMP_REAL_CLASSIFICACAO) / 60)",
+   "QT_CASOS_ACIMA_15MIN": " SUM(CASE WHEN (TEMP_ESPERA_TRIAGEM + TEMP_REAL_CLASSIFICACAO) / 60 > 15 THEN 1 ELSE 0 END)",
+   "QT_TOTAL_HOJE": "COUNT(*)",
+   "TEMPO_ESPERA_CLASSIFICACAO": "AVG(TEMP_ESPERA_TRIAGEM / 60)",
+   "TEMPO_PROCESSO_CLASSIFICACAO": "AVG(TEMP_REAL_CLASSIFICACAO / 60)"
+  }
+ },
+ {
+  "metadado": "6-705",
+  "colunas": {
+   "ATENDIMENTO": "integer",
+   "DATA_CIRURGIA": "datetime",
+   "ESPECIALIDADE": "string",
+   "SITUACAO_CIRURGIA": "string"
+  },
+  "derivadas": {
+   "DATA_CIRURGIA_date": [
+    "DATA_CIRURGIA",
+    34
+   ],
+   "DATA_CIRURGIA_day": [
+    "DATA_CIRURGIA",
+    9
+   ],
+   "DATA_CIRURGIA_hour": [
+    "DATA_CIRURGIA",
+    14
+   ],
+   "DATA_CIRURGIA_minute": [
+    "DATA_CIRURGIA",
+    19
+   ],
+   "DATA_CIRURGIA_month": [
+    "DATA_CIRURGIA",
+    5
+   ],
+   "DATA_CIRURGIA_year": [
+    "DATA_CIRURGIA",
+    4
+   ],
+   "DATA_CIRURGIA_yearMonth": [
+    "DATA_CIRURGIA",
+    33
+   ]
+  },
+  "calculados": {
+   "TOTALDECIRURGIA": "aggCnt('CD_ATENDIMENTO')"
+  }
+ },
+ {
+  "metadado": "6-706",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_AVISO_CIRURGIA": "integer",
+   "CD_CEN_CIR": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_MOT_CANC": "integer",
+   "CD_MOT_CANC_ATRASO": "integer",
+   "CD_SALA_CIRURGICA": "integer",
+   "DS_CEN_CIR": "string",
+   "DS_CIRURGIA": "string",
+   "DS_DIA_DSEMANA_AVISO": "string",
+   "DS_ESPECIALID": "string",
+   "DS_MOTIVO_CANCELAMENTO": "string",
+   "DS_MOT_CANC": "string",
+   "DS_OBS_AVISO": "string",
+   "DS_TIPO_CIRURGIA": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_URGENCIA": "string",
+   "DT_AVISO_CIRURGIA": "datetime",
+   "DT_CANCELAMENTO": "datetime",
+   "DT_FIM_CIRURGIA": "datetime",
+   "DT_INICIO_AGE_CIR": "datetime",
+   "DT_INICIO_CIRURGIA": "datetime",
+   "DT_REALIZACAO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SALA_CIRURGICA": "string",
+   "SITUACAO": "string",
+   "SN_AGENDADA": "string",
+   "TP_SITUACAO": "string"
+  },
+  "derivadas": {
+   "DT_AVISO_CIRURGIA_date": [
+    "DT_AVISO_CIRURGIA",
+    34
+   ],
+   "DT_AVISO_CIRURGIA_day": [
+    "DT_AVISO_CIRURGIA",
+    9
+   ],
+   "DT_AVISO_CIRURGIA_hour": [
+    "DT_AVISO_CIRURGIA",
+    14
+   ],
+   "DT_AVISO_CIRURGIA_minute": [
+    "DT_AVISO_CIRURGIA",
+    19
+   ],
+   "DT_AVISO_CIRURGIA_month": [
+    "DT_AVISO_CIRURGIA",
+    5
+   ],
+   "DT_AVISO_CIRURGIA_year": [
+    "DT_AVISO_CIRURGIA",
+    4
+   ],
+   "DT_AVISO_CIRURGIA_yearMonth": [
+    "DT_AVISO_CIRURGIA",
+    33
+   ],
+   "DT_CANCELAMENTO_date": [
+    "DT_CANCELAMENTO",
+    34
+   ],
+   "DT_CANCELAMENTO_day": [
+    "DT_CANCELAMENTO",
+    9
+   ],
+   "DT_CANCELAMENTO_hour": [
+    "DT_CANCELAMENTO",
+    14
+   ],
+   "DT_CANCELAMENTO_minute": [
+    "DT_CANCELAMENTO",
+    19
+   ],
+   "DT_CANCELAMENTO_month": [
+    "DT_CANCELAMENTO",
+    5
+   ],
+   "DT_CANCELAMENTO_year": [
+    "DT_CANCELAMENTO",
+    4
+   ],
+   "DT_CANCELAMENTO_yearMonth": [
+    "DT_CANCELAMENTO",
+    33
+   ],
+   "DT_FIM_CIRURGIA_date": [
+    "DT_FIM_CIRURGIA",
+    34
+   ],
+   "DT_FIM_CIRURGIA_day": [
+    "DT_FIM_CIRURGIA",
+    9
+   ],
+   "DT_FIM_CIRURGIA_hour": [
+    "DT_FIM_CIRURGIA",
+    14
+   ],
+   "DT_FIM_CIRURGIA_minute": [
+    "DT_FIM_CIRURGIA",
+    19
+   ],
+   "DT_FIM_CIRURGIA_month": [
+    "DT_FIM_CIRURGIA",
+    5
+   ],
+   "DT_FIM_CIRURGIA_year": [
+    "DT_FIM_CIRURGIA",
+    4
+   ],
+   "DT_FIM_CIRURGIA_yearMonth": [
+    "DT_FIM_CIRURGIA",
+    33
+   ],
+   "DT_INICIO_AGE_CIR_date": [
+    "DT_INICIO_AGE_CIR",
+    34
+   ],
+   "DT_INICIO_AGE_CIR_day": [
+    "DT_INICIO_AGE_CIR",
+    9
+   ],
+   "DT_INICIO_AGE_CIR_hour": [
+    "DT_INICIO_AGE_CIR",
+    14
+   ],
+   "DT_INICIO_AGE_CIR_minute": [
+    "DT_INICIO_AGE_CIR",
+    19
+   ],
+   "DT_INICIO_AGE_CIR_month": [
+    "DT_INICIO_AGE_CIR",
+    5
+   ],
+   "DT_INICIO_AGE_CIR_year": [
+    "DT_INICIO_AGE_CIR",
+    4
+   ],
+   "DT_INICIO_AGE_CIR_yearMonth": [
+    "DT_INICIO_AGE_CIR",
+    33
+   ],
+   "DT_INICIO_CIRURGIA_date": [
+    "DT_INICIO_CIRURGIA",
+    34
+   ],
+   "DT_INICIO_CIRURGIA_day": [
+    "DT_INICIO_CIRURGIA",
+    9
+   ],
+   "DT_INICIO_CIRURGIA_hour": [
+    "DT_INICIO_CIRURGIA",
+    14
+   ],
+   "DT_INICIO_CIRURGIA_minute": [
+    "DT_INICIO_CIRURGIA",
+    19
+   ],
+   "DT_INICIO_CIRURGIA_month": [
+    "DT_INICIO_CIRURGIA",
+    5
+   ],
+   "DT_INICIO_CIRURGIA_year": [
+    "DT_INICIO_CIRURGIA",
+    4
+   ],
+   "DT_INICIO_CIRURGIA_yearMonth": [
+    "DT_INICIO_CIRURGIA",
+    33
+   ],
+   "DT_REALIZACAO_date": [
+    "DT_REALIZACAO",
+    34
+   ],
+   "DT_REALIZACAO_day": [
+    "DT_REALIZACAO",
+    9
+   ],
+   "DT_REALIZACAO_hour": [
+    "DT_REALIZACAO",
+    14
+   ],
+   "DT_REALIZACAO_minute": [
+    "DT_REALIZACAO",
+    19
+   ],
+   "DT_REALIZACAO_month": [
+    "DT_REALIZACAO",
+    5
+   ],
+   "DT_REALIZACAO_year": [
+    "DT_REALIZACAO",
+    4
+   ],
+   "DT_REALIZACAO_yearMonth": [
+    "DT_REALIZACAO",
+    33
+   ]
+  },
+  "calculados": {
+   "TESTE": "aggCnt('CD_AVISO_CIRURGIA')",
+   "TAXA1": "\"CIRURGIA_REALIZADA\"/\"CIRURGIA_AGENDADA\"",
+   "CIRURGIA_REALIZADA": "   SELECT\r\nAVISO_CIRURGIA.CD_AVISO_CIRURGIA\r\n\r\nFROM\r\n  AVISO_CIRURGIA\r\n\r\nWHERE\r\n  AVISO_CIRURGIA.tp_situacao = 'R'",
+   "CIRURGIA_AGENDADA": "   SELECT\r\nCOUNT (AVISO_CIRURGIA.CD_AVISO_CIRURGIA)\r\n\r\nFROM\r\n  AVISO_CIRURGIA\r\n\r\nWHERE\r\n  AVISO_CIRURGIA.tp_situacao = 'G'",
+   "calc_hr_de_duracao": "aggSum(\"DT_FIM_CIRURGIA.Minuto (da hora)\")-aggSum(\"DT_INICIO_CIRURGIA.Minuto (da hora)\")"
+  }
+ },
+ {
+  "metadado": "6-712",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_LEITO": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_UNID_INT": "integer",
+   "DS_LEITO": "string",
+   "DS_UNID_INT": "string",
+   "DT_ALTA": "datetime",
+   "DT_ALTA_MEDICA": "datetime",
+   "DT_PREVISTA_ALTA": "datetime",
+   "HR_ALTA": "datetime",
+   "HR_ALTA_MEDICA": "datetime",
+   "NM_PACIENTE": "string",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DT_ALTA_MEDICA_date": [
+    "DT_ALTA_MEDICA",
+    34
+   ],
+   "DT_ALTA_MEDICA_day": [
+    "DT_ALTA_MEDICA",
+    9
+   ],
+   "DT_ALTA_MEDICA_hour": [
+    "DT_ALTA_MEDICA",
+    14
+   ],
+   "DT_ALTA_MEDICA_minute": [
+    "DT_ALTA_MEDICA",
+    19
+   ],
+   "DT_ALTA_MEDICA_month": [
+    "DT_ALTA_MEDICA",
+    5
+   ],
+   "DT_ALTA_MEDICA_year": [
+    "DT_ALTA_MEDICA",
+    4
+   ],
+   "DT_ALTA_MEDICA_yearMonth": [
+    "DT_ALTA_MEDICA",
+    33
+   ],
+   "DT_ALTA_date": [
+    "DT_ALTA",
+    34
+   ],
+   "DT_ALTA_day": [
+    "DT_ALTA",
+    9
+   ],
+   "DT_ALTA_hour": [
+    "DT_ALTA",
+    14
+   ],
+   "DT_ALTA_minute": [
+    "DT_ALTA",
+    19
+   ],
+   "DT_ALTA_month": [
+    "DT_ALTA",
+    5
+   ],
+   "DT_ALTA_year": [
+    "DT_ALTA",
+    4
+   ],
+   "DT_ALTA_yearMonth": [
+    "DT_ALTA",
+    33
+   ],
+   "DT_PREVISTA_ALTA_date": [
+    "DT_PREVISTA_ALTA",
+    34
+   ],
+   "DT_PREVISTA_ALTA_day": [
+    "DT_PREVISTA_ALTA",
+    9
+   ],
+   "DT_PREVISTA_ALTA_hour": [
+    "DT_PREVISTA_ALTA",
+    14
+   ],
+   "DT_PREVISTA_ALTA_minute": [
+    "DT_PREVISTA_ALTA",
+    19
+   ],
+   "DT_PREVISTA_ALTA_month": [
+    "DT_PREVISTA_ALTA",
+    5
+   ],
+   "DT_PREVISTA_ALTA_year": [
+    "DT_PREVISTA_ALTA",
+    4
+   ],
+   "DT_PREVISTA_ALTA_yearMonth": [
+    "DT_PREVISTA_ALTA",
+    33
+   ],
+   "HR_ALTA_MEDICA_date": [
+    "HR_ALTA_MEDICA",
+    34
+   ],
+   "HR_ALTA_MEDICA_day": [
+    "HR_ALTA_MEDICA",
+    9
+   ],
+   "HR_ALTA_MEDICA_hour": [
+    "HR_ALTA_MEDICA",
+    14
+   ],
+   "HR_ALTA_MEDICA_minute": [
+    "HR_ALTA_MEDICA",
+    19
+   ],
+   "HR_ALTA_MEDICA_month": [
+    "HR_ALTA_MEDICA",
+    5
+   ],
+   "HR_ALTA_MEDICA_year": [
+    "HR_ALTA_MEDICA",
+    4
+   ],
+   "HR_ALTA_MEDICA_yearMonth": [
+    "HR_ALTA_MEDICA",
+    33
+   ],
+   "HR_ALTA_date": [
+    "HR_ALTA",
+    34
+   ],
+   "HR_ALTA_day": [
+    "HR_ALTA",
+    9
+   ],
+   "HR_ALTA_hour": [
+    "HR_ALTA",
+    14
+   ],
+   "HR_ALTA_minute": [
+    "HR_ALTA",
+    19
+   ],
+   "HR_ALTA_month": [
+    "HR_ALTA",
+    5
+   ],
+   "HR_ALTA_year": [
+    "HR_ALTA",
+    4
+   ],
+   "HR_ALTA_yearMonth": [
+    "HR_ALTA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_TEMPALTAHOSP": "'HR_ALTA' + 'HR_ALTA_MEDICA'"
+  }
+ },
+ {
+  "metadado": "6-716",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATENDIMENTO_CONVERTIDO_INT": "number",
+   "CD_ATEND_ANTERIOR": "number",
+   "CD_CID": "string",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_GRUPO_CID": "integer",
+   "CD_MOTIVO_ALTA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "CD_SGRUPO_CID": "string",
+   "CD_TIPO_INTERNACAO": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "string",
+   "DS_CID": "string",
+   "DS_DIA_COM_SEM_ATEND": "string",
+   "DS_DIA_DA_SEM_ATEND": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_FAIXA_ETARIA_ANS": "string",
+   "DS_FAIXA_HR_ATENDIMENTO": "string",
+   "DS_GRUPO_CID": "string",
+   "DS_MOTIVO_ALTA": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "string",
+   "DS_SEMESTRE_ATENDIMENTO": "string",
+   "DS_SEXO": "string",
+   "DS_SGRUPO_CID": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "string",
+   "DS_TURNO_ATENDIMENTO": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "NM_USUARIO_CADASTRO": "string",
+   "QT_ANO_IDADE": "number",
+   "SN_ALTA": "string",
+   "SN_ANAMNESE": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DH_ALTA_MEDICA_date": [
+    "DH_ALTA_MEDICA",
+    34
+   ],
+   "DH_ALTA_MEDICA_day": [
+    "DH_ALTA_MEDICA",
+    9
+   ],
+   "DH_ALTA_MEDICA_hour": [
+    "DH_ALTA_MEDICA",
+    14
+   ],
+   "DH_ALTA_MEDICA_minute": [
+    "DH_ALTA_MEDICA",
+    19
+   ],
+   "DH_ALTA_MEDICA_month": [
+    "DH_ALTA_MEDICA",
+    5
+   ],
+   "DH_ALTA_MEDICA_year": [
+    "DH_ALTA_MEDICA",
+    4
+   ],
+   "DH_ALTA_MEDICA_yearMonth": [
+    "DH_ALTA_MEDICA",
+    33
+   ],
+   "DH_ALTA_date": [
+    "DH_ALTA",
+    34
+   ],
+   "DH_ALTA_day": [
+    "DH_ALTA",
+    9
+   ],
+   "DH_ALTA_hour": [
+    "DH_ALTA",
+    14
+   ],
+   "DH_ALTA_minute": [
+    "DH_ALTA",
+    19
+   ],
+   "DH_ALTA_month": [
+    "DH_ALTA",
+    5
+   ],
+   "DH_ALTA_year": [
+    "DH_ALTA",
+    4
+   ],
+   "DH_ALTA_yearMonth": [
+    "DH_ALTA",
+    33
+   ],
+   "DH_ATENDIMENTO_date": [
+    "DH_ATENDIMENTO",
+    34
+   ],
+   "DH_ATENDIMENTO_day": [
+    "DH_ATENDIMENTO",
+    9
+   ],
+   "DH_ATENDIMENTO_hour": [
+    "DH_ATENDIMENTO",
+    14
+   ],
+   "DH_ATENDIMENTO_minute": [
+    "DH_ATENDIMENTO",
+    19
+   ],
+   "DH_ATENDIMENTO_month": [
+    "DH_ATENDIMENTO",
+    5
+   ],
+   "DH_ATENDIMENTO_year": [
+    "DH_ATENDIMENTO",
+    4
+   ],
+   "DH_ATENDIMENTO_yearMonth": [
+    "DH_ATENDIMENTO",
+    33
+   ],
+   "DT_ALTA_date": [
+    "DT_ALTA",
+    34
+   ],
+   "DT_ALTA_day": [
+    "DT_ALTA",
+    9
+   ],
+   "DT_ALTA_hour": [
+    "DT_ALTA",
+    14
+   ],
+   "DT_ALTA_minute": [
+    "DT_ALTA",
+    19
+   ],
+   "DT_ALTA_month": [
+    "DT_ALTA",
+    5
+   ],
+   "DT_ALTA_year": [
+    "DT_ALTA",
+    4
+   ],
+   "DT_ALTA_yearMonth": [
+    "DT_ALTA",
+    33
+   ],
+   "DT_ATENDIMENTO_date": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_hour": [
+    "DT_ATENDIMENTO",
+    14
+   ],
+   "DT_ATENDIMENTO_minute": [
+    "DT_ATENDIMENTO",
+    19
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_ATENDIMENTO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_PERC_CONVERSAO_INT": "aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")/aggCnt(\"CD_ATENDIMENTO\")*100",
+   "MD_QT_ATE_CONVERSAO_INT": "aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")"
+  }
+ },
+ {
+  "metadado": "6-717",
+  "colunas": {
+   "CD_CONVENIO": "integer",
+   "CD_ESPECIALID": "integer",
+   "CD_LEITO": "integer",
+   "CD_UNID_INT": "integer",
+   "CHV": "string",
+   "DS_ESPECIALID": "string",
+   "DS_LEITO": "string",
+   "DS_UNID_INT": "string",
+   "DT_REFERENCIA": "datetime",
+   "NM_CONVENIO": "string",
+   "QT_ENT_INTERNADOS": "number",
+   "QT_ENT_TRANSF": "number",
+   "QT_HOSP_DIA": "number",
+   "QT_LEITO_HOSP": "number",
+   "QT_OBITO_DIA": "number",
+   "QT_PAC_DIA": "number",
+   "QT_PAC_INT_00H": "number",
+   "QT_SAI_ALTAS": "number",
+   "QT_SAI_OBITOS": "number",
+   "QT_SAI_OBITOS24": "number",
+   "QT_SAI_OBITOS48": "number",
+   "QT_SAI_TRANSF": "number",
+   "TP_ATENDIMENTO": "string",
+   "TP_CONVENIO": "string"
+  },
+  "derivadas": {
+   "DT_REFERENCIA_date": [
+    "DT_REFERENCIA",
+    34
+   ],
+   "DT_REFERENCIA_day": [
+    "DT_REFERENCIA",
+    9
+   ],
+   "DT_REFERENCIA_hour": [
+    "DT_REFERENCIA",
+    14
+   ],
+   "DT_REFERENCIA_minute": [
+    "DT_REFERENCIA",
+    19
+   ],
+   "DT_REFERENCIA_month": [
+    "DT_REFERENCIA",
+    5
+   ],
+   "DT_REFERENCIA_year": [
+    "DT_REFERENCIA",
+    4
+   ],
+   "DT_REFERENCIA_yearMonth": [
+    "DT_REFERENCIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_PAC_DIA": "aggSum(\"QT_PAC_DIA\")",
+   "MD_LEITO_HOSP": "aggDSum(\"QT_LEITO_HOSP\",\"CHV\")",
+   "MD_OCUP_HOSP": "//(getVar(\"MD_PAC_DIA\")*100)/aggSum(\"MD_LEITO_HOSP\")\r\n(aggSum(\"QT_PAC_DIA\")/aggSum(\"QT_LEITO_HOSP\"))*100",
+   "MD_MEDIA_PERMANENCIA": "case(aggSum(\"QT_SAI_ALTAS\")+aggSum(\"QT_SAI_OBITOS\")+getVar(\"QT_SAI_TRANSF\")=0,0,aggSum(\"QT_PAC_DIA\")/(getVar(\"QT_SAI_ALTAS\")+aggSum(\"QT_SAI_OBITOS\")+getVar(\"QT_SAI_TRANSF\")))",
+   "MD_TX_MORTALIDADE_INS": "div(aggSum(\"QT_SAI_OBITOS48\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_SAIDAS": "aggSum(\"QT_SAI_ALTAS\")+aggSum(\"QT_SAI_OBITOS\")+aggSum(\"QT_SAI_TRANSF\")",
+   "MD_TX_MORTALIDADE_HSP": "div(aggSum(\"QT_SAI_OBITOS\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_IND_RENOVACAO": "case(aggSum(\"MD_LEITO_HOSP\")=0,0,getVar(\"MD_SAIDAS\")/aggSum(\"MD_LEITO_HOSP\"))",
+   "MD_OBITOS": "aggSum(\"QT_SAI_OBITOS\")",
+   "testando": "(\"QT_LEITO_HOSP\")-(\"QT_SAI_ALTAS\")",
+   "MD_LEITO_DIS": "AGGSUM(\"QT_LEITO_HOSP\")"
+  }
+ },
+ {
+  "metadado": "6-718",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_ATENDIMENTO_CONVERTIDO_INT": "number",
+   "CD_ATEND_ANTERIOR": "number",
+   "CD_CID": "string",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_ESPECIALIDADE": "integer",
+   "CD_GRUPO_CID": "integer",
+   "CD_MOTIVO_ALTA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "CD_SGRUPO_CID": "string",
+   "CD_TIPO_INTERNACAO": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "string",
+   "DS_CID": "string",
+   "DS_DIA_COM_SEM_ATEND": "string",
+   "DS_DIA_DA_SEM_ATEND": "string",
+   "DS_ESPECIALIDADE": "string",
+   "DS_FAIXA_ETARIA_ANS": "string",
+   "DS_FAIXA_HR_ATENDIMENTO": "string",
+   "DS_GRUPO_CID": "string",
+   "DS_MOTIVO_ALTA": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "string",
+   "DS_SEMESTRE_ATENDIMENTO": "string",
+   "DS_SEXO": "string",
+   "DS_SGRUPO_CID": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "string",
+   "DS_TURNO_ATENDIMENTO": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "NM_USUARIO_CADASTRO": "string",
+   "QT_ANO_IDADE": "number",
+   "SN_ALTA": "string",
+   "SN_ANAMNESE": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_DT_ATENDIMENTO_hierarchy": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_ATENDIMENTO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_QT_ATE_CONVERSAO_INT": "aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")",
+   "MD_PERC_CONVERSAO_INT": "aggCnt(\"CD_ATENDIMENTO_CONVERTIDO_INT\")/aggCnt(\"CD_ATENDIMENTO\")*100",
+   "MD_QT_ATE_ANTERIOR": "aggCnt(\"CD_ATEND_ANTERIOR\")",
+   "MD_PERC_RETORNO": "(\"MD_QT_ATE_ANTERIOR\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_SEM_ALTA": "(\"MD_QT_ATENDIMENTO\")-(\"DT_ALTA\")",
+   "MD_PERC_ATEND_SEM_ALTA": "(\"MD_QT_ATENDIMENTO_SEM_ALTA\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_COM_ALTA": "aggCnt(\"DT_ALTA\")",
+   "MD_PERC_ATEND_COM_ALTA": "(\"MD_QT_ATENDIMENTO_COM_ALTA\")/(\"CD_QT_ATENDIMENTO\")*100",
+   "MD_QT_ATENDIMENTO_SEM_ANAMNESE": "(\"MD_QT_ATENDIMENTO\")-(\"SN_ANAMNESE\")",
+   "MD_QT_ATENDIMENTO_COM_ANAMNESE": "aggSum(\"SN_ANAMNESE\")",
+   "MD_PERC_ATEND_SEM_ANAMNESE": "(\"MD_QT_ATENDIMENTO_SEM_ANAMNESE\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "MD_QT_MEDIA_IDADE": "aggAvg(\"QT_ANO_IDADE\")",
+   "MD_PERC_CONVENIO_ORIGEM": "(\"CD_CONVENIO\")/(\"CD_ATENDIMENTO\")*100",
+   "MD_TX_CONV_UA": "(\"MD_QT_ATE_CONVERSAO_INT\")/(\"MD_QT_ATENDIMENTO\")*100",
+   "TESTEINTER": "(\"MD_PERC_CONVERSAO_INT\")*100"
+  }
+ },
+ {
+  "metadado": "6-719",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO_CHAMADA": "datetime",
+   "DH_ATENDIMENTO_FINAL": "datetime",
+   "DH_ATENDIMENTO_INICIAL": "datetime",
+   "DH_CLASSIFICACAO_CHAMADA": "datetime",
+   "DH_CLASSIFICACAO_FINAL": "datetime",
+   "DH_CLASSIFICACAO_INICIAL": "datetime",
+   "DH_MEDICO_ALTA": "datetime",
+   "DH_MEDICO_CHAMADA": "datetime",
+   "DH_MEDICO_FINAL": "datetime",
+   "DH_MEDICO_INICIAL": "datetime",
+   "DH_RETIRADA_SENHA": "datetime",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "FAIXA_HR_CLASSIFICACAO_FINAL": "string",
+   "FAIXA_HR_MEDICO_CHAMADA": "string",
+   "META_COR": "string",
+   "META_TEMPO_COR": "number",
+   "META_TEMPO_HOSP": "number",
+   "NM_CONVENIO": "string",
+   "NM_COR": "string",
+   "NM_PACIENTE": "string",
+   "QT_ATE_COR": "number",
+   "QT_ATE_PROTOCOLO": "number",
+   "QT_ATE_PROTOCOLO_EMTEMPO_COR": "number",
+   "QT_ATE_PROTOCOLO_EMTEMPO_HOSP": "number",
+   "QT_ATE_TOTAL": "number",
+   "ST_PROCESSO_CONFORMIDADE": "string",
+   "TEMP_ESPERA_MEDICO": "number",
+   "TEMP_ESPERA_PROTOCOLO": "number",
+   "TEMP_ESPERA_RECEPCAO": "number",
+   "TEMP_ESPERA_TOTAL": "number",
+   "TEMP_ESPERA_TRIAGEM": "number",
+   "TEMP_REAL_ATENDIMENTO": "number",
+   "TEMP_REAL_CLASSIFICACAO": "number",
+   "TEMP_REAL_MEDICO": "number",
+   "TEMP_REAL_RECEPCAO": "number"
+  },
+  "derivadas": {
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "perc_atendimento_cor": "if(aggSum(\"QT_ATE_COR\")>0,aggSum(\"QT_ATE_PROTOCOLO_EMTEMPO_COR\")/aggSum(\"QT_ATE_COR\")*100,0)",
+   "perc_atendimento_hospital": "if(aggsum(\"QT_ATE_COR\") > 0 ; aggsum(\"QT_ATE_PROTOCOLO_EMTEMPO_HOSP\") / aggsum(\"QT_ATE_COR\") * 100 ;  0 )"
+  }
+ },
+ {
+  "metadado": "6-725",
+  "colunas": {
+   "CD_LEITO": "integer",
+   "CD_UNID_INT": "integer",
+   "DATA": "datetime",
+   "DS_LEITO": "string",
+   "DS_UNID_INT": "string",
+   "QT_LEITO_HOSP": "number",
+   "SN_EXTRA": "string"
+  },
+  "derivadas": {
+   "DATA_date": [
+    "DATA",
+    34
+   ],
+   "DATA_day": [
+    "DATA",
+    9
+   ],
+   "DATA_hour": [
+    "DATA",
+    14
+   ],
+   "DATA_minute": [
+    "DATA",
+    19
+   ],
+   "DATA_month": [
+    "DATA",
+    5
+   ],
+   "DATA_year": [
+    "DATA",
+    4
+   ],
+   "DATA_yearMonth": [
+    "DATA",
+    33
+   ]
+  },
+  "calculados": {
+   "calc1": "aggdsum(\"QT_LEITO_HOSP\",\"CD_LEITO\")\r\n"
+  }
+ },
+ {
+  "metadado": "6-726",
+  "colunas": {
+   "ANO": "string",
+   "ANOMES": "string",
+   "CD_UNIDADE": "integer",
+   "CLINICA": "string",
+   "CVU_ENT_INTERNADOS": "number",
+   "CVU_ENT_TRANSF": "number",
+   "CVU_HOSP_DIA": "number",
+   "CVU_OBITO_DIA": "number",
+   "CVU_PAC_DIA": "number",
+   "CVU_PAC_INT_00H": "number",
+   "CVU_SAI_ALTAS": "number",
+   "CVU_SAI_OBITOS": "number",
+   "CVU_SAI_OBITOS24": "number",
+   "CVU_SAI_OBITOS48": "number",
+   "CVU_SAI_TRANSFPARA": "number",
+   "DIA_MES": "string",
+   "DIA_SEMANA": "string",
+   "DS_UNIDADE": "string",
+   "DT": "datetime",
+   "LEITO": "string",
+   "LEITOS_ATIVOS": "number",
+   "LEITOS_DISPONIVEIS": "number",
+   "MES": "string",
+   "MES_EXTENSO": "string",
+   "SN_ATIVO": "string",
+   "SN_EXTRA": "string",
+   "SN_HOSPITAL_DIA": "string",
+   "SN_RESIDENTE_30D": "number",
+   "TIPO_INTERNACAO": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_UNID_INT": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "MD_SAIDAS": "aggSum(\"CVU_SAI_ALTAS\")+aggSum(\"CVU_SAI_OBITOS\")+aggSum(\"CVU_SAI_TRANSFPARA\")",
+   "MD_TX_MORTALIDADE_INS": "div(aggSum(\"CVU_SAI_OBITOS48\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_TX_MORTALIDADE_HSP": "div(aggSum(\"CVU_SAI_OBITOS\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_IND_RENOVACAO": "case(aggSum(\"LEITOS_DISPONIVEIS\")=0,0,getVar(\"MD_SAIDAS\")/aggSum(\"LEITOS_DISPONIVEIS\"))",
+   "MD_OBITOS": "aggSum(\"CVU_SAI_OBITOS\")",
+   "MD_MEDIA_PERMANENCIA": "case(getVar(\"MD_SAIDAS\")=0,0,aggSum(\"CVU_PAC_DIA\")/getVar(\"MD_SAIDAS\"))",
+   "MD_OCUP_HOSP": "div(aggSum(\"CVU_PAC_DIA\"),aggSum(\"LEITOS_ATIVOS\"))*100",
+   "MD_LEITO_HOSP": "aggsum(\"LEITOS_ATIVOS\")"
+  }
+ },
+ {
+  "metadado": "6-731",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_ESPECIALID": "integer",
+   "CD_PACIENTE": "integer",
+   "DIAS_INTERNADO": "number",
+   "DS_ESPECIALID": "string",
+   "DS_UNID_INT": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "NM_PACIENTE": "string",
+   "TIPO_PERMANENCIA": "string",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DT_ALTA_date": [
+    "DT_ALTA",
+    34
+   ],
+   "DT_ALTA_day": [
+    "DT_ALTA",
+    9
+   ],
+   "DT_ALTA_hour": [
+    "DT_ALTA",
+    14
+   ],
+   "DT_ALTA_minute": [
+    "DT_ALTA",
+    19
+   ],
+   "DT_ALTA_month": [
+    "DT_ALTA",
+    5
+   ],
+   "DT_ALTA_year": [
+    "DT_ALTA",
+    4
+   ],
+   "DT_ALTA_yearMonth": [
+    "DT_ALTA",
+    33
+   ],
+   "DT_ATENDIMENTO_date": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_hour": [
+    "DT_ATENDIMENTO",
+    14
+   ],
+   "DT_ATENDIMENTO_minute": [
+    "DT_ATENDIMENTO",
+    19
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "QT_ATENDIMENTO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "QT_ALTA": "aggCnt('DT_ALTA')",
+   "QT_PERMANCIA": "aggCnt(\"TIPO_PERMANENCIA\")",
+   "TX_PERMANENCIA": "aggCnt(\"TIPO_PERMANENCIA\")/aggCnt(\"CD_ATENDIMENTO\")*100"
+  }
+ },
+ {
+  "metadado": "6-739",
+  "colunas": {
+   "cd_atendimento": "number",
+   "cd_categoria": "number",
+   "cd_local": "number",
+   "cd_notificacao": "string",
+   "cd_ocorrencia": "number",
+   "cd_turno": "number",
+   "ds_acaorealizada": "string",
+   "ds_cargo": "string",
+   "ds_categoria": "string",
+   "ds_email": "string",
+   "ds_info_incidente": "string",
+   "ds_investigacao": "string",
+   "ds_justificativa_cancelamento": "string",
+   "ds_local": "string",
+   "ds_ocorrencia": "string",
+   "ds_quemcomunicado": "string",
+   "ds_raca": "string",
+   "ds_status": "string",
+   "ds_turno": "string",
+   "dt_incidente": "date",
+   "dt_nascimento": "date",
+   "dt_notificacao": "datetime",
+   "dt_tratativa": "datetime",
+   "nm_notificador": "string",
+   "nm_pessoa": "string",
+   "nm_responsavel": "string",
+   "porque_1": "string",
+   "porque_2": "string",
+   "porque_3": "string",
+   "porque_4": "string",
+   "porque_5": "string",
+   "sn_comunicacao": "string",
+   "sn_pacientepercebeu": "string",
+   "sn_referente_pessoa": "string",
+   "st_notificacao": "string"
+  },
+  "derivadas": {
+   "dt_incidente_date": [
+    "dt_incidente",
+    34
+   ],
+   "dt_incidente_day": [
+    "dt_incidente",
+    9
+   ],
+   "dt_incidente_month": [
+    "dt_incidente",
+    5
+   ],
+   "dt_incidente_year": [
+    "dt_incidente",
+    4
+   ],
+   "dt_incidente_yearMonth": [
+    "dt_incidente",
+    33
+   ],
+   "dt_nascimento_date": [
+    "dt_nascimento",
+    34
+   ],
+   "dt_nascimento_day": [
+    "dt_nascimento",
+    9
+   ],
+   "dt_nascimento_month": [
+    "dt_nascimento",
+    5
+   ],
+   "dt_nascimento_year": [
+    "dt_nascimento",
+    4
+   ],
+   "dt_nascimento_yearMonth": [
+    "dt_nascimento",
+    33
+   ],
+   "dt_notificacao_date": [
+    "dt_notificacao",
+    34
+   ],
+   "dt_notificacao_day": [
+    "dt_notificacao",
+    9
+   ],
+   "dt_notificacao_month": [
+    "dt_notificacao",
+    5
+   ],
+   "dt_notificacao_year": [
+    "dt_notificacao",
+    4
+   ],
+   "dt_notificacao_yearMonth": [
+    "dt_notificacao",
+    33
+   ],
+   "dt_tratativa_date": [
+    "dt_tratativa",
+    34
+   ],
+   "dt_tratativa_day": [
+    "dt_tratativa",
+    9
+   ],
+   "dt_tratativa_hour": [
+    "dt_tratativa",
+    14
+   ],
+   "dt_tratativa_minute": [
+    "dt_tratativa",
+    19
+   ],
+   "dt_tratativa_month": [
+    "dt_tratativa",
+    5
+   ],
+   "dt_tratativa_year": [
+    "dt_tratativa",
+    4
+   ],
+   "dt_tratativa_yearMonth": [
+    "dt_tratativa",
+    33
+   ]
+  },
+  "calculados": {
+   "qt_notificacoe": "aggCnt('cd_notificacao')"
+  }
+ },
+ {
+  "metadado": "6-747",
+  "colunas": {
+   "CD_AGENDA_CENTRAL": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_GRUPO_AGENDA": "integer",
+   "CD_ITEM_AGENDAMENTO": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR": "integer",
+   "CD_TIP_MAR": "integer",
+   "CD_UNIDADE_ATENDIMENTO": "integer",
+   "CD_USUARIO": "string",
+   "HR_AGENDA": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR": "string",
+   "QTDE_FALTA": "number",
+   "QTDE_PRESENTE": "number",
+   "QT_ATENDIMENTO": "integer",
+   "QT_ENCAIXES": "integer",
+   "SN_ATENDIDO": "string",
+   "SN_ATIVO": "string",
+   "SN_BLOQUEADO": "string",
+   "SN_ENCAIXE": "string",
+   "SN_TIPO_LIVRE": "string",
+   "TP_AGENDA": "string",
+   "TP_PRESENCA_FALTA": "string"
+  },
+  "derivadas": {
+   "HR_AGENDA_date": [
+    "HR_AGENDA",
+    34
+   ],
+   "HR_AGENDA_day": [
+    "HR_AGENDA",
+    9
+   ],
+   "HR_AGENDA_hour": [
+    "HR_AGENDA",
+    14
+   ],
+   "HR_AGENDA_minute": [
+    "HR_AGENDA",
+    19
+   ],
+   "HR_AGENDA_month": [
+    "HR_AGENDA",
+    5
+   ],
+   "HR_AGENDA_year": [
+    "HR_AGENDA",
+    4
+   ],
+   "HR_AGENDA_yearMonth": [
+    "HR_AGENDA",
+    33
+   ]
+  },
+  "calculados": {
+   "QTDE_AGENDAMENTO": "aggCnt('CD_AGENDA_CENTRAL')",
+   "ABSENTEISMO": "AggSum(\"QTDE_FALTA\")/aggCnt('CD_AGENDA_CENTRAL')*100"
+  }
+ },
+ {
+  "metadado": "6-751",
+  "colunas": {
+   "CD_AREA_ATUACAO": "integer",
+   "CD_ATENDIMENTO": "integer",
+   "CD_ESPECIALID": "integer",
+   "CD_ITEM": "number",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PRESTADOR": "integer",
+   "DS_AREA_ATUACAO": "string",
+   "DS_ESPECIALID": "string",
+   "DS_MULTI_EMPRESA": "string",
+   "DS_ORI_ATE": "string",
+   "DT_PRODUCAO": "datetime",
+   "ITEM": "string",
+   "NM_CONVENIO": "string",
+   "NM_PRESTADOR": "string",
+   "PRODUCAO": "string",
+   "QTD_AMB": "number",
+   "QTD_CIRURGIA": "number",
+   "QTD_EXA_CDI": "number",
+   "QTD_EXA_LAB": "number",
+   "QTD_INT": "number",
+   "QTD_PRODUCAO": "number",
+   "QTD_PS": "number",
+   "TP_ORIGEM": "string"
+  },
+  "derivadas": {
+   "DT_PRODUCAO_date": [
+    "DT_PRODUCAO",
+    34
+   ],
+   "DT_PRODUCAO_day": [
+    "DT_PRODUCAO",
+    9
+   ],
+   "DT_PRODUCAO_hour": [
+    "DT_PRODUCAO",
+    14
+   ],
+   "DT_PRODUCAO_minute": [
+    "DT_PRODUCAO",
+    19
+   ],
+   "DT_PRODUCAO_month": [
+    "DT_PRODUCAO",
+    5
+   ],
+   "DT_PRODUCAO_year": [
+    "DT_PRODUCAO",
+    4
+   ],
+   "DT_PRODUCAO_yearMonth": [
+    "DT_PRODUCAO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_AMBULATORIO": "AggSum(\"QTD_AMB\")",
+   "MD_QT_INTERNACAO": "AggSum(\"QTD_INT\")",
+   "MD_QT_SOL_LAB": "AggSum(\"QTD_EXA_LAB\")",
+   "MD_QT_SOL_CDI": "AggSum(\"QTD_EXA_CDI\")",
+   "tx_cirurgia": "AggSum(\"QTD_CIRURGIA\")/AggSum(\"QTD_AMB\")*100",
+   "MD_QT_PRODUCAO": "aggsum(\"QTD_PRODUCAO\")",
+   "MD_QT_PRONTO_SOCORRO": "AggSum(\"QTD_PS\")",
+   "MD_QT_CIRURGIA": "AggSum(\"QTD_CIRURGIA\")"
+  }
+ },
+ {
+  "metadado": "6-761",
+  "colunas": {
+   "CD_ATI_MED": "string",
+   "CD_FATURA": "integer",
+   "CD_GRUPO_PROCEDIMENTO": "string",
+   "CD_JUSTIFICA_GLOSA_SUS": "integer",
+   "CD_LANCAMENTO": "integer",
+   "CD_MOTIVO_GLOSA_SUS": "string",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_PRESTADOR": "number",
+   "CD_PROC": "string",
+   "CD_PROCEDIMENTO": "string",
+   "CD_REG_FAT": "integer",
+   "CD_REMESSA": "integer",
+   "DS_GRUPO_PROCEDIMENTO": "string",
+   "DS_PROCEDIMENTO": "string",
+   "DT_COMPETENCIA": "datetime",
+   "DT_LANCAMENTO": "datetime",
+   "QT_LANCAMENTO": "integer",
+   "QT_PONTOS": "number",
+   "SN_EQUIPE": "string",
+   "SN_GLOSA": "string",
+   "SN_OPM": "string",
+   "SN_PROCED_REALIZADO": "string",
+   "TP_ATENDIMENTO": "string",
+   "VL_LINHA": "number",
+   "VL_PROCEDIMENTO": "number",
+   "VL_SH": "number",
+   "VL_SH_PRINCIPAL": "number",
+   "VL_SH_PROPRIO": "number",
+   "VL_SH_TERCEIRO": "number",
+   "VL_SP": "number",
+   "VL_SP_DIRETO_PROPRIO": "number",
+   "VL_SP_DIRETO_TERCEIRO": "number",
+   "VL_SP_PROPRIO": "number",
+   "VL_SP_RATEIO_PROPRIO": "number",
+   "VL_SP_RATEIO_TERCEIRO": "number",
+   "VL_SP_TERCEIRO": "number"
+  },
+  "derivadas": {
+   "DT_COMPETENCIA_date": [
+    "DT_COMPETENCIA",
+    34
+   ],
+   "DT_COMPETENCIA_day": [
+    "DT_COMPETENCIA",
+    9
+   ],
+   "DT_COMPETENCIA_hour": [
+    "DT_COMPETENCIA",
+    14
+   ],
+   "DT_COMPETENCIA_minute": [
+    "DT_COMPETENCIA",
+    19
+   ],
+   "DT_COMPETENCIA_month": [
+    "DT_COMPETENCIA",
+    5
+   ],
+   "DT_COMPETENCIA_year": [
+    "DT_COMPETENCIA",
+    4
+   ],
+   "DT_COMPETENCIA_yearMonth": [
+    "DT_COMPETENCIA",
+    33
+   ],
+   "DT_LANCAMENTO_date": [
+    "DT_LANCAMENTO",
+    34
+   ],
+   "DT_LANCAMENTO_day": [
+    "DT_LANCAMENTO",
+    9
+   ],
+   "DT_LANCAMENTO_hour": [
+    "DT_LANCAMENTO",
+    14
+   ],
+   "DT_LANCAMENTO_minute": [
+    "DT_LANCAMENTO",
+    19
+   ],
+   "DT_LANCAMENTO_month": [
+    "DT_LANCAMENTO",
+    5
+   ],
+   "DT_LANCAMENTO_year": [
+    "DT_LANCAMENTO",
+    4
+   ],
+   "DT_LANCAMENTO_yearMonth": [
+    "DT_LANCAMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QTD_LANC": "aggdcnt(\"CD_FATURA\",\"CD_LANCAMENTO\")"
+  }
+ },
+ {
+  "metadado": "6-764",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_LEITO": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_UNID_INT": "integer",
+   "CONTA": "integer",
+   "DS_LEITO": "string",
+   "DS_SN_FECHADA": "string",
+   "DS_UNID_INT": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "DT_FINAL": "datetime",
+   "DT_INICIO": "datetime",
+   "DT_LANCAMENTO": "datetime",
+   "HR_LANCAMENTO": "datetime",
+   "MOV_DIAS": "number",
+   "MOV_DT_RECEBIMENTO": "datetime",
+   "NM_CONVENIO": "string",
+   "NM_PACIENTE": "string",
+   "QTD_ABERTA": "number",
+   "QTD_FECHADA": "number",
+   "SITUACAO_CONTA": "string",
+   "TP_ATENDIMENTO": "string",
+   "VL_TOTAL_CONTA": "number"
+  },
+  "derivadas": {
+   "DT_ALTA_date": [
+    "DT_ALTA",
+    34
+   ],
+   "DT_ALTA_day": [
+    "DT_ALTA",
+    9
+   ],
+   "DT_ALTA_hour": [
+    "DT_ALTA",
+    14
+   ],
+   "DT_ALTA_minute": [
+    "DT_ALTA",
+    19
+   ],
+   "DT_ALTA_month": [
+    "DT_ALTA",
+    5
+   ],
+   "DT_ALTA_year": [
+    "DT_ALTA",
+    4
+   ],
+   "DT_ALTA_yearMonth": [
+    "DT_ALTA",
+    33
+   ],
+   "DT_ATENDIMENTO_date": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ],
+   "DT_FINAL_date": [
+    "DT_FINAL",
+    34
+   ],
+   "DT_FINAL_month": [
+    "DT_FINAL",
+    5
+   ],
+   "DT_FINAL_year": [
+    "DT_FINAL",
+    4
+   ],
+   "DT_FINAL_yearMonth": [
+    "DT_FINAL",
+    33
+   ],
+   "DT_INICIO_date": [
+    "DT_INICIO",
+    34
+   ],
+   "DT_INICIO_month": [
+    "DT_INICIO",
+    5
+   ],
+   "DT_INICIO_year": [
+    "DT_INICIO",
+    4
+   ],
+   "DT_INICIO_yearMonth": [
+    "DT_INICIO",
+    33
+   ],
+   "DT_LANCAMENTO_date": [
+    "DT_LANCAMENTO",
+    34
+   ],
+   "DT_LANCAMENTO_day": [
+    "DT_LANCAMENTO",
+    9
+   ],
+   "DT_LANCAMENTO_hour": [
+    "DT_LANCAMENTO",
+    14
+   ],
+   "DT_LANCAMENTO_minute": [
+    "DT_LANCAMENTO",
+    19
+   ],
+   "DT_LANCAMENTO_month": [
+    "DT_LANCAMENTO",
+    5
+   ],
+   "DT_LANCAMENTO_year": [
+    "DT_LANCAMENTO",
+    4
+   ],
+   "DT_LANCAMENTO_yearMonth": [
+    "DT_LANCAMENTO",
+    33
+   ],
+   "HR_LANCAMENTO_date": [
+    "HR_LANCAMENTO",
+    34
+   ],
+   "HR_LANCAMENTO_month": [
+    "HR_LANCAMENTO",
+    5
+   ],
+   "HR_LANCAMENTO_year": [
+    "HR_LANCAMENTO",
+    4
+   ],
+   "HR_LANCAMENTO_yearMonth": [
+    "HR_LANCAMENTO",
+    33
+   ],
+   "MOV_DT_RECEBIMENTO_date": [
+    "MOV_DT_RECEBIMENTO",
+    34
+   ],
+   "MOV_DT_RECEBIMENTO_month": [
+    "MOV_DT_RECEBIMENTO",
+    5
+   ],
+   "MOV_DT_RECEBIMENTO_year": [
+    "MOV_DT_RECEBIMENTO",
+    4
+   ],
+   "MOV_DT_RECEBIMENTO_yearMonth": [
+    "MOV_DT_RECEBIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_PERC_FECHA": "DIV(getVar(\"MD_FECHADA\"),getVar(\"MD_QTD\")) *100",
+   "MD_QTD": "getVar(\"MD_ABERTA\")+getVar(\"MD_FECHADA\")",
+   "MD_FECHADA": "aggCnt(\"QTD_FECHADA\")",
+   "MD_ABERTA": "aggCnt(\"QTD_ABERTA\")"
+  }
+ },
+ {
+  "metadado": "6-768",
+  "colunas": {
+   "CD_FUNC": "integer",
+   "CD_LEITO": "integer",
+   "CD_SETOR": "integer",
+   "CD_SOLIC_LIMPEZA": "integer",
+   "DS_LEITO": "string",
+   "DS_UNID_INT": "string",
+   "DT_FIM_EMHIGIENIZACAO": "datetime",
+   "DT_FIM_PHIGIENIZACAO": "datetime",
+   "DT_FIM_ROUPARIA": "datetime",
+   "DT_INICIO_EMHIGIENIZACAO": "datetime",
+   "DT_INICIO_PHIGIENIZACAO": "datetime",
+   "DT_INICIO_ROUPARIA": "datetime",
+   "MD_INICIAR_LIMPEZA": "number",
+   "MD_TEMPO_HIGIENIZACAO": "number",
+   "MD_TEMPO_ROUPARIA": "number",
+   "MD_TEMPO_TOTAL": "number",
+   "TP_SOLICITACAO": "string"
+  },
+  "derivadas": {
+   "DT_FIM_EMHIGIENIZACAO_date": [
+    "DT_FIM_EMHIGIENIZACAO",
+    34
+   ],
+   "DT_FIM_EMHIGIENIZACAO_day": [
+    "DT_FIM_EMHIGIENIZACAO",
+    9
+   ],
+   "DT_FIM_EMHIGIENIZACAO_hour": [
+    "DT_FIM_EMHIGIENIZACAO",
+    14
+   ],
+   "DT_FIM_EMHIGIENIZACAO_minute": [
+    "DT_FIM_EMHIGIENIZACAO",
+    19
+   ],
+   "DT_FIM_EMHIGIENIZACAO_month": [
+    "DT_FIM_EMHIGIENIZACAO",
+    5
+   ],
+   "DT_FIM_EMHIGIENIZACAO_year": [
+    "DT_FIM_EMHIGIENIZACAO",
+    4
+   ],
+   "DT_FIM_EMHIGIENIZACAO_yearMonth": [
+    "DT_FIM_EMHIGIENIZACAO",
+    33
+   ],
+   "DT_FIM_PHIGIENIZACAO_date": [
+    "DT_FIM_PHIGIENIZACAO",
+    34
+   ],
+   "DT_FIM_PHIGIENIZACAO_day": [
+    "DT_FIM_PHIGIENIZACAO",
+    9
+   ],
+   "DT_FIM_PHIGIENIZACAO_hour": [
+    "DT_FIM_PHIGIENIZACAO",
+    14
+   ],
+   "DT_FIM_PHIGIENIZACAO_minute": [
+    "DT_FIM_PHIGIENIZACAO",
+    19
+   ],
+   "DT_FIM_PHIGIENIZACAO_month": [
+    "DT_FIM_PHIGIENIZACAO",
+    5
+   ],
+   "DT_FIM_PHIGIENIZACAO_year": [
+    "DT_FIM_PHIGIENIZACAO",
+    4
+   ],
+   "DT_FIM_PHIGIENIZACAO_yearMonth": [
+    "DT_FIM_PHIGIENIZACAO",
+    33
+   ],
+   "DT_FIM_ROUPARIA_date": [
+    "DT_FIM_ROUPARIA",
+    34
+   ],
+   "DT_FIM_ROUPARIA_day": [
+    "DT_FIM_ROUPARIA",
+    9
+   ],
+   "DT_FIM_ROUPARIA_hour": [
+    "DT_FIM_ROUPARIA",
+    14
+   ],
+   "DT_FIM_ROUPARIA_minute": [
+    "DT_FIM_ROUPARIA",
+    19
+   ],
+   "DT_FIM_ROUPARIA_month": [
+    "DT_FIM_ROUPARIA",
+    5
+   ],
+   "DT_FIM_ROUPARIA_year": [
+    "DT_FIM_ROUPARIA",
+    4
+   ],
+   "DT_FIM_ROUPARIA_yearMonth": [
+    "DT_FIM_ROUPARIA",
+    33
+   ],
+   "DT_INICIO_EMHIGIENIZACAO_date": [
+    "DT_INICIO_EMHIGIENIZACAO",
+    34
+   ],
+   "DT_INICIO_EMHIGIENIZACAO_day": [
+    "DT_INICIO_EMHIGIENIZACAO",
+    9
+   ],
+   "DT_INICIO_EMHIGIENIZACAO_hour": [
+    "DT_INICIO_EMHIGIENIZACAO",
+    14
+   ],
+   "DT_INICIO_EMHIGIENIZACAO_minute": [
+    "DT_INICIO_EMHIGIENIZACAO",
+    19
+   ],
+   "DT_INICIO_EMHIGIENIZACAO_month": [
+    "DT_INICIO_EMHIGIENIZACAO",
+    5
+   ],
+   "DT_INICIO_EMHIGIENIZACAO_year": [
+    "DT_INICIO_EMHIGIENIZACAO",
+    4
+   ],
+   "DT_INICIO_EMHIGIENIZACAO_yearMonth": [
+    "DT_INICIO_EMHIGIENIZACAO",
+    33
+   ],
+   "DT_INICIO_PHIGIENIZACAO_date": [
+    "DT_INICIO_PHIGIENIZACAO",
+    34
+   ],
+   "DT_INICIO_PHIGIENIZACAO_day": [
+    "DT_INICIO_PHIGIENIZACAO",
+    9
+   ],
+   "DT_INICIO_PHIGIENIZACAO_hour": [
+    "DT_INICIO_PHIGIENIZACAO",
+    14
+   ],
+   "DT_INICIO_PHIGIENIZACAO_minute": [
+    "DT_INICIO_PHIGIENIZACAO",
+    19
+   ],
+   "DT_INICIO_PHIGIENIZACAO_month": [
+    "DT_INICIO_PHIGIENIZACAO",
+    5
+   ],
+   "DT_INICIO_PHIGIENIZACAO_year": [
+    "DT_INICIO_PHIGIENIZACAO",
+    4
+   ],
+   "DT_INICIO_PHIGIENIZACAO_yearMonth": [
+    "DT_INICIO_PHIGIENIZACAO",
+    33
+   ],
+   "DT_INICIO_ROUPARIA_date": [
+    "DT_INICIO_ROUPARIA",
+    34
+   ],
+   "DT_INICIO_ROUPARIA_day": [
+    "DT_INICIO_ROUPARIA",
+    9
+   ],
+   "DT_INICIO_ROUPARIA_hour": [
+    "DT_INICIO_ROUPARIA",
+    14
+   ],
+   "DT_INICIO_ROUPARIA_minute": [
+    "DT_INICIO_ROUPARIA",
+    19
+   ],
+   "DT_INICIO_ROUPARIA_month": [
+    "DT_INICIO_ROUPARIA",
+    5
+   ],
+   "DT_INICIO_ROUPARIA_year": [
+    "DT_INICIO_ROUPARIA",
+    4
+   ],
+   "DT_INICIO_ROUPARIA_yearMonth": [
+    "DT_INICIO_ROUPARIA",
+    33
+   ]
+  },
+  "calculados": {
+   "TESTE": "'HR_INICIO_HIGIENIZA' - 'HR_SOLIC_LIMPEZA'"
+  }
+ },
+ {
+  "metadado": "6-785",
+  "colunas": {
+   "MES": "string",
+   "PACIENTES_DIA": "number",
+   "SAIDAS": "number"
+  },
+  "derivadas": {
+   "MES_date": [
+    "MES",
+    34
+   ],
+   "MES_day": [
+    "MES",
+    9
+   ],
+   "MES_hour": [
+    "MES",
+    14
+   ],
+   "MES_minute": [
+    "MES",
+    19
+   ],
+   "MES_month": [
+    "MES",
+    5
+   ],
+   "MES_year": [
+    "MES",
+    4
+   ],
+   "MES_yearMonth": [
+    "MES",
+    33
+   ]
+  },
+  "calculados": {
+   "calc1": "if SAIDAS == 0:\r\n    return None\r\nelse:\r\n    return PACIENTES_DIA / SAIDAS"
+  }
+ },
+ {
+  "metadado": "6-789",
+  "colunas": {
+   "CD_UNID_INT": "integer",
+   "DATA_DIA": "datetime",
+   "DIA_LABEL": "string",
+   "DS_UNID_INT": "string",
+   "LEITOS_DIA": "number",
+   "LEITOS_DIA_MES": "number",
+   "MEDIA_PACIENTES_DIA_MES": "number",
+   "MES": "string",
+   "META": "number",
+   "NUM_PACIENTES": "number",
+   "NUM_PACIENTES_MES": "number",
+   "ORDEM_DIA": "number",
+   "ORDEM_MES": "number",
+   "QTD_DIAS_MES": "number",
+   "TAXA_DIA_PCT": "number",
+   "TAXA_OCUPACAO_PCT_MES": "number"
+  },
+  "derivadas": {
+   "DATA_DIA_date": [
+    "DATA_DIA",
+    34
+   ],
+   "DATA_DIA_day": [
+    "DATA_DIA",
+    9
+   ],
+   "DATA_DIA_hour": [
+    "DATA_DIA",
+    14
+   ],
+   "DATA_DIA_minute": [
+    "DATA_DIA",
+    19
+   ],
+   "DATA_DIA_month": [
+    "DATA_DIA",
+    5
+   ],
+   "DATA_DIA_year": [
+    "DATA_DIA",
+    4
+   ],
+   "DATA_DIA_yearMonth": [
+    "DATA_DIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MEDIA_PACIENTES_CALC": "AggDSum(\"NUM_PACIENTES_MES\", \"CD_UNID_INT\")/ aggDAvg (\"QTD_DIAS_MES\", \"CD_UNID_INT\")",
+   "MEDIA_LEITOS_CALC": "aggDSum(\"LEITOS_DIA\", \"CD_UNID_INT\")",
+   "TAXA_GERAL_ACUMULADA_CALC": "aggDSum(\"NUM_PACIENTES_MES\", \"CD_UNID_INT\")/ aggDSum (\"LEITOS_DIA_MES\", \"CD_UNID_INT\") * 100",
+   "LEITOS_DIA_MES_CALC": "aggDSum(\"LEITOS_DIA_MES\", \"CD_UNID_INT\")"
+  }
+ },
+ {
+  "metadado": "6-791",
+  "colunas": {
+   "CD_UNID_INT": "integer",
+   "DATA_DIA": "datetime",
+   "DS_UNID_INT": "string",
+   "INDICE_GIRO": "number",
+   "MES": "string",
+   "META_GIRO": "number",
+   "NUM_LEITOS": "number",
+   "ORDEM_MES": "number",
+   "TOTAL_SAIDAS": "number"
+  },
+  "derivadas": {
+   "DATA_DIA_date": [
+    "DATA_DIA",
+    34
+   ],
+   "DATA_DIA_day": [
+    "DATA_DIA",
+    9
+   ],
+   "DATA_DIA_hour": [
+    "DATA_DIA",
+    14
+   ],
+   "DATA_DIA_minute": [
+    "DATA_DIA",
+    19
+   ],
+   "DATA_DIA_month": [
+    "DATA_DIA",
+    5
+   ],
+   "DATA_DIA_year": [
+    "DATA_DIA",
+    4
+   ],
+   "DATA_DIA_yearMonth": [
+    "DATA_DIA",
+    33
+   ]
+  },
+  "calculados": {
+   "MEDIA_INDICE": "aggDSum(\"TOTAL_SAIDAS\", \"CD_UNID_INT\")/ aggDSum (\"NUM_LEITOS\", \"CD_UNID_INT\")",
+   "MEDIA_TOTAL_SAIDAS": "aggDSum(\"TOTAL_SAIDAS\", \"CD_UNID_INT\")",
+   "MEDIA_TOTAL_LEITOS": "aggDSum(\"NUM_LEITOS\", \"CD_UNID_INT\")"
+  }
+ },
+ {
+  "metadado": "6-812",
+  "colunas": {
+   "BANCO": "string",
+   "CONTA": "string",
+   "SALDO": "integer",
+   "STATUS_BANCO": "string"
+  },
+  "derivadas": {},
+  "calculados": {
+   "VALOR_PAGAR_HOJE": "(SELECT SUM(VL_LANCAMENTO)\r\n FROM PAGU_PROCESSO_PGTO\r\n WHERE DT_VENCIMENTO = TRUNC(SYSDATE)\r\n AND SN_PAGO = 'N')",
+   "DISPONIBILIDADE_LIQUIDA": "(\r\n  /* SOMA DOS SALDOS BANCÁRIOS ATUAIS */\r\n  (SELECT SUM(VL_SALDO_ATUAL)\r\n   FROM DBAMV.CON_COR\r\n   WHERE SN_ATIVO = 'S'\r\n     AND SN_FLUXO_CAIXA = 'S')\r\n  +\r\n  /* SOMA DO QUE VENCE HOJE (Vindo da sua Aba 1) */\r\n  (SELECT SUM((IP.VL_DUPLICATA - NVL(IP.VL_SOMA_PAGO, 0)) * -1)\r\n   FROM DBAMV.ITCON_PAG IP\r\n   WHERE TRUNC(IP.DT_VENCIMENTO) = TRUNC(SYSDATE))\r\n)"
+  }
+ },
+ {
+  "metadado": "6-832",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_EXAME": "integer",
+   "CD_GRUPO_EXAME": "integer",
+   "CD_ITPED_RX": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PEDIDO": "integer",
+   "CD_SETOR_EXECUTANTE": "number",
+   "CD_SETOR_ORIGEM_ATEND": "integer",
+   "CD_SETOR_SOLICITANTE": "integer",
+   "COMPETENCIA": "string",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_EXAME_REALIZADO": "datetime",
+   "DH_PEDIDO": "datetime",
+   "DS_EXAME": "string",
+   "DS_GRUPO_EXAME": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DT_PEDIDO": "datetime",
+   "DT_PRODUCAO": "datetime",
+   "MES_ORDEM": "number",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SETOR_EXECUTANTE": "string",
+   "NM_SETOR_ORIGEM_ATEND": "string",
+   "NM_SETOR_SOLICITANTE": "string",
+   "QT_TOTAL_EXAME": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DH_ATENDIMENTO_date": [
+    "DH_ATENDIMENTO",
+    34
+   ],
+   "DH_ATENDIMENTO_day": [
+    "DH_ATENDIMENTO",
+    9
+   ],
+   "DH_ATENDIMENTO_hour": [
+    "DH_ATENDIMENTO",
+    14
+   ],
+   "DH_ATENDIMENTO_minute": [
+    "DH_ATENDIMENTO",
+    19
+   ],
+   "DH_ATENDIMENTO_month": [
+    "DH_ATENDIMENTO",
+    5
+   ],
+   "DH_ATENDIMENTO_year": [
+    "DH_ATENDIMENTO",
+    4
+   ],
+   "DH_ATENDIMENTO_yearMonth": [
+    "DH_ATENDIMENTO",
+    33
+   ],
+   "DH_EXAME_REALIZADO_date": [
+    "DH_EXAME_REALIZADO",
+    34
+   ],
+   "DH_EXAME_REALIZADO_day": [
+    "DH_EXAME_REALIZADO",
+    9
+   ],
+   "DH_EXAME_REALIZADO_hour": [
+    "DH_EXAME_REALIZADO",
+    14
+   ],
+   "DH_EXAME_REALIZADO_minute": [
+    "DH_EXAME_REALIZADO",
+    19
+   ],
+   "DH_EXAME_REALIZADO_month": [
+    "DH_EXAME_REALIZADO",
+    5
+   ],
+   "DH_EXAME_REALIZADO_year": [
+    "DH_EXAME_REALIZADO",
+    4
+   ],
+   "DH_EXAME_REALIZADO_yearMonth": [
+    "DH_EXAME_REALIZADO",
+    33
+   ],
+   "DH_PEDIDO_date": [
+    "DH_PEDIDO",
+    34
+   ],
+   "DH_PEDIDO_day": [
+    "DH_PEDIDO",
+    9
+   ],
+   "DH_PEDIDO_hour": [
+    "DH_PEDIDO",
+    14
+   ],
+   "DH_PEDIDO_minute": [
+    "DH_PEDIDO",
+    19
+   ],
+   "DH_PEDIDO_month": [
+    "DH_PEDIDO",
+    5
+   ],
+   "DH_PEDIDO_year": [
+    "DH_PEDIDO",
+    4
+   ],
+   "DH_PEDIDO_yearMonth": [
+    "DH_PEDIDO",
+    33
+   ],
+   "DT_PEDIDO_date": [
+    "DT_PEDIDO",
+    34
+   ],
+   "DT_PEDIDO_day": [
+    "DT_PEDIDO",
+    9
+   ],
+   "DT_PEDIDO_hour": [
+    "DT_PEDIDO",
+    14
+   ],
+   "DT_PEDIDO_minute": [
+    "DT_PEDIDO",
+    19
+   ],
+   "DT_PEDIDO_month": [
+    "DT_PEDIDO",
+    5
+   ],
+   "DT_PEDIDO_year": [
+    "DT_PEDIDO",
+    4
+   ],
+   "DT_PEDIDO_yearMonth": [
+    "DT_PEDIDO",
+    33
+   ],
+   "DT_PRODUCAO_date": [
+    "DT_PRODUCAO",
+    34
+   ],
+   "DT_PRODUCAO_day": [
+    "DT_PRODUCAO",
+    9
+   ],
+   "DT_PRODUCAO_hour": [
+    "DT_PRODUCAO",
+    14
+   ],
+   "DT_PRODUCAO_minute": [
+    "DT_PRODUCAO",
+    19
+   ],
+   "DT_PRODUCAO_month": [
+    "DT_PRODUCAO",
+    5
+   ],
+   "DT_PRODUCAO_year": [
+    "DT_PRODUCAO",
+    4
+   ],
+   "DT_PRODUCAO_yearMonth": [
+    "DT_PRODUCAO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_EXAME": "AggCnt(\"CD_PEDIDO\")"
+  }
+ },
+ {
+  "metadado": "6-833",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_EXAME": "integer",
+   "CD_GRUPO_EXAME": "integer",
+   "CD_ITPED_RX": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PEDIDO": "integer",
+   "CD_SETOR_EXECUTANTE": "number",
+   "CD_SETOR_ORIGEM_ATEND": "integer",
+   "CD_SETOR_SOLICITANTE": "integer",
+   "COMPETENCIA": "string",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_EXAME_REALIZADO": "datetime",
+   "DH_PEDIDO": "datetime",
+   "DS_EXAME": "string",
+   "DS_GRUPO_EXAME": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DT_PEDIDO": "datetime",
+   "DT_PRODUCAO": "datetime",
+   "MES_ORDEM": "number",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SETOR_EXECUTANTE": "string",
+   "NM_SETOR_ORIGEM_ATEND": "string",
+   "NM_SETOR_SOLICITANTE": "string",
+   "QT_TOTAL_EXAME": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DH_ATENDIMENTO_date": [
+    "DH_ATENDIMENTO",
+    34
+   ],
+   "DH_ATENDIMENTO_day": [
+    "DH_ATENDIMENTO",
+    9
+   ],
+   "DH_ATENDIMENTO_hour": [
+    "DH_ATENDIMENTO",
+    14
+   ],
+   "DH_ATENDIMENTO_minute": [
+    "DH_ATENDIMENTO",
+    19
+   ],
+   "DH_ATENDIMENTO_month": [
+    "DH_ATENDIMENTO",
+    5
+   ],
+   "DH_ATENDIMENTO_year": [
+    "DH_ATENDIMENTO",
+    4
+   ],
+   "DH_ATENDIMENTO_yearMonth": [
+    "DH_ATENDIMENTO",
+    33
+   ],
+   "DH_EXAME_REALIZADO_date": [
+    "DH_EXAME_REALIZADO",
+    34
+   ],
+   "DH_EXAME_REALIZADO_day": [
+    "DH_EXAME_REALIZADO",
+    9
+   ],
+   "DH_EXAME_REALIZADO_hour": [
+    "DH_EXAME_REALIZADO",
+    14
+   ],
+   "DH_EXAME_REALIZADO_minute": [
+    "DH_EXAME_REALIZADO",
+    19
+   ],
+   "DH_EXAME_REALIZADO_month": [
+    "DH_EXAME_REALIZADO",
+    5
+   ],
+   "DH_EXAME_REALIZADO_year": [
+    "DH_EXAME_REALIZADO",
+    4
+   ],
+   "DH_EXAME_REALIZADO_yearMonth": [
+    "DH_EXAME_REALIZADO",
+    33
+   ],
+   "DH_PEDIDO_date": [
+    "DH_PEDIDO",
+    34
+   ],
+   "DH_PEDIDO_day": [
+    "DH_PEDIDO",
+    9
+   ],
+   "DH_PEDIDO_hour": [
+    "DH_PEDIDO",
+    14
+   ],
+   "DH_PEDIDO_minute": [
+    "DH_PEDIDO",
+    19
+   ],
+   "DH_PEDIDO_month": [
+    "DH_PEDIDO",
+    5
+   ],
+   "DH_PEDIDO_year": [
+    "DH_PEDIDO",
+    4
+   ],
+   "DH_PEDIDO_yearMonth": [
+    "DH_PEDIDO",
+    33
+   ],
+   "DT_PEDIDO_date": [
+    "DT_PEDIDO",
+    34
+   ],
+   "DT_PEDIDO_day": [
+    "DT_PEDIDO",
+    9
+   ],
+   "DT_PEDIDO_hour": [
+    "DT_PEDIDO",
+    14
+   ],
+   "DT_PEDIDO_minute": [
+    "DT_PEDIDO",
+    19
+   ],
+   "DT_PEDIDO_month": [
+    "DT_PEDIDO",
+    5
+   ],
+   "DT_PEDIDO_year": [
+    "DT_PEDIDO",
+    4
+   ],
+   "DT_PEDIDO_yearMonth": [
+    "DT_PEDIDO",
+    33
+   ],
+   "DT_PRODUCAO_date": [
+    "DT_PRODUCAO",
+    34
+   ],
+   "DT_PRODUCAO_day": [
+    "DT_PRODUCAO",
+    9
+   ],
+   "DT_PRODUCAO_hour": [
+    "DT_PRODUCAO",
+    14
+   ],
+   "DT_PRODUCAO_minute": [
+    "DT_PRODUCAO",
+    19
+   ],
+   "DT_PRODUCAO_month": [
+    "DT_PRODUCAO",
+    5
+   ],
+   "DT_PRODUCAO_year": [
+    "DT_PRODUCAO",
+    4
+   ],
+   "DT_PRODUCAO_yearMonth": [
+    "DT_PRODUCAO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_EXAME": " AggCnt(\"CD_PEDIDO\")"
+  }
+ },
+ {
+  "metadado": "6-834",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_EXAME": "integer",
+   "CD_GRUPO_EXAME": "integer",
+   "CD_ITPED_RX": "integer",
+   "CD_PACIENTE": "integer",
+   "CD_PEDIDO": "integer",
+   "CD_SETOR_EXECUTANTE": "number",
+   "CD_SETOR_ORIGEM_ATEND": "integer",
+   "CD_SETOR_SOLICITANTE": "integer",
+   "COMPETENCIA": "string",
+   "DH_ATENDIMENTO": "datetime",
+   "DH_EXAME_REALIZADO": "datetime",
+   "DH_PEDIDO": "datetime",
+   "DS_EXAME": "string",
+   "DS_GRUPO_EXAME": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DT_PEDIDO": "datetime",
+   "DT_PRODUCAO": "datetime",
+   "MES_ORDEM": "number",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_SETOR_EXECUTANTE": "string",
+   "NM_SETOR_ORIGEM_ATEND": "string",
+   "NM_SETOR_SOLICITANTE": "string",
+   "QT_TOTAL_EXAME": "number",
+   "TP_ATENDIMENTO": "string"
+  },
+  "derivadas": {
+   "DH_ATENDIMENTO_date": [
+    "DH_ATENDIMENTO",
+    34
+   ],
+   "DH_ATENDIMENTO_day": [
+    "DH_ATENDIMENTO",
+    9
+   ],
+   "DH_ATENDIMENTO_hour": [
+    "DH_ATENDIMENTO",
+    14
+   ],
+   "DH_ATENDIMENTO_minute": [
+    "DH_ATENDIMENTO",
+    19
+   ],
+   "DH_ATENDIMENTO_month": [
+    "DH_ATENDIMENTO",
+    5
+   ],
+   "DH_ATENDIMENTO_year": [
+    "DH_ATENDIMENTO",
+    4
+   ],
+   "DH_ATENDIMENTO_yearMonth": [
+    "DH_ATENDIMENTO",
+    33
+   ],
+   "DH_EXAME_REALIZADO_date": [
+    "DH_EXAME_REALIZADO",
+    34
+   ],
+   "DH_EXAME_REALIZADO_day": [
+    "DH_EXAME_REALIZADO",
+    9
+   ],
+   "DH_EXAME_REALIZADO_hour": [
+    "DH_EXAME_REALIZADO",
+    14
+   ],
+   "DH_EXAME_REALIZADO_minute": [
+    "DH_EXAME_REALIZADO",
+    19
+   ],
+   "DH_EXAME_REALIZADO_month": [
+    "DH_EXAME_REALIZADO",
+    5
+   ],
+   "DH_EXAME_REALIZADO_year": [
+    "DH_EXAME_REALIZADO",
+    4
+   ],
+   "DH_EXAME_REALIZADO_yearMonth": [
+    "DH_EXAME_REALIZADO",
+    33
+   ],
+   "DH_PEDIDO_date": [
+    "DH_PEDIDO",
+    34
+   ],
+   "DH_PEDIDO_day": [
+    "DH_PEDIDO",
+    9
+   ],
+   "DH_PEDIDO_hour": [
+    "DH_PEDIDO",
+    14
+   ],
+   "DH_PEDIDO_minute": [
+    "DH_PEDIDO",
+    19
+   ],
+   "DH_PEDIDO_month": [
+    "DH_PEDIDO",
+    5
+   ],
+   "DH_PEDIDO_year": [
+    "DH_PEDIDO",
+    4
+   ],
+   "DH_PEDIDO_yearMonth": [
+    "DH_PEDIDO",
+    33
+   ],
+   "DT_PEDIDO_date": [
+    "DT_PEDIDO",
+    34
+   ],
+   "DT_PEDIDO_day": [
+    "DT_PEDIDO",
+    9
+   ],
+   "DT_PEDIDO_hour": [
+    "DT_PEDIDO",
+    14
+   ],
+   "DT_PEDIDO_minute": [
+    "DT_PEDIDO",
+    19
+   ],
+   "DT_PEDIDO_month": [
+    "DT_PEDIDO",
+    5
+   ],
+   "DT_PEDIDO_year": [
+    "DT_PEDIDO",
+    4
+   ],
+   "DT_PEDIDO_yearMonth": [
+    "DT_PEDIDO",
+    33
+   ],
+   "DT_PRODUCAO_date": [
+    "DT_PRODUCAO",
+    34
+   ],
+   "DT_PRODUCAO_day": [
+    "DT_PRODUCAO",
+    9
+   ],
+   "DT_PRODUCAO_hour": [
+    "DT_PRODUCAO",
+    14
+   ],
+   "DT_PRODUCAO_minute": [
+    "DT_PRODUCAO",
+    19
+   ],
+   "DT_PRODUCAO_month": [
+    "DT_PRODUCAO",
+    5
+   ],
+   "DT_PRODUCAO_year": [
+    "DT_PRODUCAO",
+    4
+   ],
+   "DT_PRODUCAO_yearMonth": [
+    "DT_PRODUCAO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_EXAME": "AggCnt(\"CD_PEDIDO\")"
+  }
+ },
+ {
+  "metadado": "6-836",
+  "colunas": {
+   "ANO": "string",
+   "ANOMES": "string",
+   "CD_UNIDADE": "integer",
+   "CVU_SAI_ALTAS": "number",
+   "CVU_SAI_OBITOS": "number",
+   "CVU_SAI_TRANSFPARA": "number",
+   "DS_UNIDADE": "string",
+   "DT": "datetime",
+   "SN_ATIVO": "string",
+   "SN_EXTRA": "string",
+   "SN_HOSPITAL_DIA": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_UNID_INT": "string"
+  },
+  "derivadas": {
+   "DT_date": [
+    "DT",
+    34
+   ],
+   "DT_day": [
+    "DT",
+    9
+   ],
+   "DT_hour": [
+    "DT",
+    14
+   ],
+   "DT_minute": [
+    "DT",
+    19
+   ],
+   "DT_month": [
+    "DT",
+    5
+   ],
+   "DT_year": [
+    "DT",
+    4
+   ],
+   "DT_yearMonth": [
+    "DT",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_IND_RENOVACAO": "case(aggSum(\"LEITOS_DISPONIVEIS\")=0,0,getVar(\"MD_SAIDAS\")/aggSum(\"LEITOS_DISPONIVEIS\"))",
+   "MD_TX_MORTALIDADE_HSP": "div(aggSum(\"CVU_SAI_OBITOS\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_TX_MORTALIDADE_INS": "div(aggSum(\"CVU_SAI_OBITOS48\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_SAIDAS": "aggSum(\"CVU_SAI_ALTAS\")+aggSum(\"CVU_SAI_OBITOS\")+aggSum(\"CVU_SAI_TRANSFPARA\")",
+   "MD_LEITO_HOSP": "aggsum(\"LEITOS_ATIVOS\")",
+   "MD_OCUP_HOSP": "div(aggSum(\"CVU_PAC_DIA\"),aggSum(\"LEITOS_ATIVOS\"))*100",
+   "MD_OBITOS": "aggSum(\"CVU_SAI_OBITOS\")",
+   "MD_MEDIA_PERMANENCIA": "case(getVar(\"MD_SAIDAS\")=0,0,aggSum(\"CVU_PAC_DIA\")/getVar(\"MD_SAIDAS\"))"
+  }
+ },
+ {
+  "metadado": "6-843",
+  "colunas": {
+   "ANO": "string",
+   "ANOMES": "string",
+   "CD_UNIDADE": "integer",
+   "CLINICA": "string",
+   "CVU_ENT_INTERNADOS": "number",
+   "CVU_ENT_TRANSF": "number",
+   "CVU_HOSP_DIA": "number",
+   "CVU_OBITO_DIA": "number",
+   "CVU_PAC_DIA": "number",
+   "CVU_PAC_INT_00H": "number",
+   "CVU_SAI_ALTAS": "number",
+   "CVU_SAI_OBITOS": "number",
+   "CVU_SAI_OBITOS24": "number",
+   "CVU_SAI_OBITOS48": "number",
+   "CVU_SAI_TRANSFPARA": "number",
+   "DIA_MES": "string",
+   "DIA_SEMANA": "string",
+   "DS_UNIDADE": "string",
+   "DT": "datetime",
+   "LEITO": "string",
+   "LEITOS_ATIVOS": "number",
+   "LEITOS_DISPONIVEIS": "number",
+   "MES": "string",
+   "MES_EXTENSO": "string",
+   "SN_ATIVO": "string",
+   "SN_EXTRA": "string",
+   "SN_HOSPITAL_DIA": "string",
+   "SN_RESIDENTE_30D": "number",
+   "TIPO_INTERNACAO": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_UNID_INT": "string"
+  },
+  "derivadas": {
+   "DT_date": [
+    "DT",
+    34
+   ],
+   "DT_day": [
+    "DT",
+    9
+   ],
+   "DT_hour": [
+    "DT",
+    14
+   ],
+   "DT_minute": [
+    "DT",
+    19
+   ],
+   "DT_month": [
+    "DT",
+    5
+   ],
+   "DT_year": [
+    "DT",
+    4
+   ],
+   "DT_yearMonth": [
+    "DT",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_IND_RENOVACAO": "case(aggSum(\"LEITOS_DISPONIVEIS\")=0,0,getVar(\"MD_SAIDAS\")/aggSum(\"LEITOS_DISPONIVEIS\"))",
+   "MD_TX_MORTALIDADE_HSP": "div(aggSum(\"CVU_SAI_OBITOS\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_TX_MORTALIDADE_INS": "div(aggSum(\"CVU_SAI_OBITOS48\"),getVar(\"MD_SAIDAS\"))*100",
+   "MD_SAIDAS": "aggSum(\"CVU_SAI_ALTAS\")+aggSum(\"CVU_SAI_OBITOS\")+aggSum(\"CVU_SAI_TRANSFPARA\")",
+   "MD_LEITO_HOSP": "aggsum(\"LEITOS_ATIVOS\")",
+   "MD_OCUP_HOSP": "div(aggSum(\"CVU_PAC_DIA\"),aggSum(\"LEITOS_ATIVOS\"))*100",
+   "MD_MEDIA_PERMANENCIA": "case(getVar(\"MD_SAIDAS\")=0,0,aggSum(\"CVU_PAC_DIA\")/getVar(\"MD_SAIDAS\"))"
+  }
+ },
+ {
+  "metadado": "6-846",
+  "colunas": {
+   "DATA_FILTRO": "datetime",
+   "FLG_APGAR_BAIXO": "number",
+   "FLG_BAIXO_PESO": "number",
+   "FLG_OBITO": "number",
+   "FLG_UTI": "number",
+   "QTD_NASCIMENTO": "number"
+  },
+  "derivadas": {
+   "DATA_FILTRO_date": [
+    "DATA_FILTRO",
+    34
+   ],
+   "DATA_FILTRO_day": [
+    "DATA_FILTRO",
+    9
+   ],
+   "DATA_FILTRO_hour": [
+    "DATA_FILTRO",
+    14
+   ],
+   "DATA_FILTRO_minute": [
+    "DATA_FILTRO",
+    19
+   ],
+   "DATA_FILTRO_month": [
+    "DATA_FILTRO",
+    5
+   ],
+   "DATA_FILTRO_year": [
+    "DATA_FILTRO",
+    4
+   ],
+   "DATA_FILTRO_yearMonth": [
+    "DATA_FILTRO",
+    33
+   ]
+  },
+  "calculados": {
+   "TAXA_NEONATAL": "AggSum(\"FLG_UTI\")/ AggSum (\"QTD_NASCIMENTO\") * 100",
+   "TAXA_APGAR": "AggSum(\"FLG_APGAR_BAIXO\")/ AggSum (\"QTD_NASCIMENTO\") * 100",
+   "TAXA_BAIXO_PESO": "AggSum(\"FLG_BAIXO_PESO\")/ AggSum (\"QTD_NASCIMENTO\") * 100",
+   "TAXA_MORTALIDADE": "AggSum(\"FLG_OBITO\")/ AggSum (\"QTD_NASCIMENTO\") * 100"
+  }
+ },
+ {
+  "metadado": "6-881",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_MULTI_EMPRESA": "integer",
+   "CD_ORI_ATE": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ATENDIMENTO_CHAMADA": "datetime",
+   "DH_ATENDIMENTO_FINAL": "datetime",
+   "DH_ATENDIMENTO_INICIAL": "datetime",
+   "DH_CLASSIFICACAO_CHAMADA": "datetime",
+   "DH_CLASSIFICACAO_FINAL": "datetime",
+   "DH_CLASSIFICACAO_INICIAL": "datetime",
+   "DH_MEDICO_ALTA": "datetime",
+   "DH_MEDICO_CHAMADA": "datetime",
+   "DH_MEDICO_FINAL": "datetime",
+   "DH_MEDICO_INICIAL": "datetime",
+   "DH_RETIRADA_SENHA": "datetime",
+   "DS_MULTI_EMPRESA": "string",
+   "DT_ATENDIMENTO": "datetime",
+   "FAIXA_HR_CLASSIFICACAO_FINAL": "string",
+   "FAIXA_HR_MEDICO_CHAMADA": "string",
+   "NM_CONVENIO": "string",
+   "NM_COR": "string",
+   "NM_PACIENTE": "string",
+   "QT_ATE_TOTAL": "number",
+   "ST_PROCESSO_CONFORMIDADE": "string",
+   "TEMP_ESPERA_MEDICO": "number",
+   "TEMP_ESPERA_PROTOCOLO": "number",
+   "TEMP_ESPERA_RECEPCAO": "number",
+   "TEMP_ESPERA_TOTAL": "number",
+   "TEMP_ESPERA_TRIAGEM": "number",
+   "TEMP_REAL_ATENDIMENTO": "number",
+   "TEMP_REAL_CLASSIFICACAO": "number",
+   "TEMP_REAL_MEDICO": "number",
+   "TEMP_REAL_RECEPCAO": "number"
+  },
+  "derivadas": {
+   "DH_ALTA_date": [
+    "DH_ALTA",
+    34
+   ],
+   "DH_ALTA_day": [
+    "DH_ALTA",
+    9
+   ],
+   "DH_ALTA_hour": [
+    "DH_ALTA",
+    14
+   ],
+   "DH_ALTA_minute": [
+    "DH_ALTA",
+    19
+   ],
+   "DH_ALTA_month": [
+    "DH_ALTA",
+    5
+   ],
+   "DH_ALTA_year": [
+    "DH_ALTA",
+    4
+   ],
+   "DH_ALTA_yearMonth": [
+    "DH_ALTA",
+    33
+   ],
+   "DH_ATENDIMENTO_CHAMADA_date": [
+    "DH_ATENDIMENTO_CHAMADA",
+    34
+   ],
+   "DH_ATENDIMENTO_CHAMADA_day": [
+    "DH_ATENDIMENTO_CHAMADA",
+    9
+   ],
+   "DH_ATENDIMENTO_CHAMADA_hour": [
+    "DH_ATENDIMENTO_CHAMADA",
+    14
+   ],
+   "DH_ATENDIMENTO_CHAMADA_minute": [
+    "DH_ATENDIMENTO_CHAMADA",
+    19
+   ],
+   "DH_ATENDIMENTO_CHAMADA_month": [
+    "DH_ATENDIMENTO_CHAMADA",
+    5
+   ],
+   "DH_ATENDIMENTO_CHAMADA_year": [
+    "DH_ATENDIMENTO_CHAMADA",
+    4
+   ],
+   "DH_ATENDIMENTO_CHAMADA_yearMonth": [
+    "DH_ATENDIMENTO_CHAMADA",
+    33
+   ],
+   "DH_ATENDIMENTO_FINAL_date": [
+    "DH_ATENDIMENTO_FINAL",
+    34
+   ],
+   "DH_ATENDIMENTO_FINAL_day": [
+    "DH_ATENDIMENTO_FINAL",
+    9
+   ],
+   "DH_ATENDIMENTO_FINAL_hour": [
+    "DH_ATENDIMENTO_FINAL",
+    14
+   ],
+   "DH_ATENDIMENTO_FINAL_minute": [
+    "DH_ATENDIMENTO_FINAL",
+    19
+   ],
+   "DH_ATENDIMENTO_FINAL_month": [
+    "DH_ATENDIMENTO_FINAL",
+    5
+   ],
+   "DH_ATENDIMENTO_FINAL_year": [
+    "DH_ATENDIMENTO_FINAL",
+    4
+   ],
+   "DH_ATENDIMENTO_FINAL_yearMonth": [
+    "DH_ATENDIMENTO_FINAL",
+    33
+   ],
+   "DH_ATENDIMENTO_INICIAL_date": [
+    "DH_ATENDIMENTO_INICIAL",
+    34
+   ],
+   "DH_ATENDIMENTO_INICIAL_day": [
+    "DH_ATENDIMENTO_INICIAL",
+    9
+   ],
+   "DH_ATENDIMENTO_INICIAL_hour": [
+    "DH_ATENDIMENTO_INICIAL",
+    14
+   ],
+   "DH_ATENDIMENTO_INICIAL_minute": [
+    "DH_ATENDIMENTO_INICIAL",
+    19
+   ],
+   "DH_ATENDIMENTO_INICIAL_month": [
+    "DH_ATENDIMENTO_INICIAL",
+    5
+   ],
+   "DH_ATENDIMENTO_INICIAL_year": [
+    "DH_ATENDIMENTO_INICIAL",
+    4
+   ],
+   "DH_ATENDIMENTO_INICIAL_yearMonth": [
+    "DH_ATENDIMENTO_INICIAL",
+    33
+   ],
+   "DH_CLASSIFICACAO_CHAMADA_date": [
+    "DH_CLASSIFICACAO_CHAMADA",
+    34
+   ],
+   "DH_CLASSIFICACAO_CHAMADA_day": [
+    "DH_CLASSIFICACAO_CHAMADA",
+    9
+   ],
+   "DH_CLASSIFICACAO_CHAMADA_hour": [
+    "DH_CLASSIFICACAO_CHAMADA",
+    14
+   ],
+   "DH_CLASSIFICACAO_CHAMADA_minute": [
+    "DH_CLASSIFICACAO_CHAMADA",
+    19
+   ],
+   "DH_CLASSIFICACAO_CHAMADA_month": [
+    "DH_CLASSIFICACAO_CHAMADA",
+    5
+   ],
+   "DH_CLASSIFICACAO_CHAMADA_year": [
+    "DH_CLASSIFICACAO_CHAMADA",
+    4
+   ],
+   "DH_CLASSIFICACAO_CHAMADA_yearMonth": [
+    "DH_CLASSIFICACAO_CHAMADA",
+    33
+   ],
+   "DH_CLASSIFICACAO_FINAL_date": [
+    "DH_CLASSIFICACAO_FINAL",
+    34
+   ],
+   "DH_CLASSIFICACAO_FINAL_day": [
+    "DH_CLASSIFICACAO_FINAL",
+    9
+   ],
+   "DH_CLASSIFICACAO_FINAL_hour": [
+    "DH_CLASSIFICACAO_FINAL",
+    14
+   ],
+   "DH_CLASSIFICACAO_FINAL_minute": [
+    "DH_CLASSIFICACAO_FINAL",
+    19
+   ],
+   "DH_CLASSIFICACAO_FINAL_month": [
+    "DH_CLASSIFICACAO_FINAL",
+    5
+   ],
+   "DH_CLASSIFICACAO_FINAL_year": [
+    "DH_CLASSIFICACAO_FINAL",
+    4
+   ],
+   "DH_CLASSIFICACAO_FINAL_yearMonth": [
+    "DH_CLASSIFICACAO_FINAL",
+    33
+   ],
+   "DH_CLASSIFICACAO_INICIAL_date": [
+    "DH_CLASSIFICACAO_INICIAL",
+    34
+   ],
+   "DH_CLASSIFICACAO_INICIAL_day": [
+    "DH_CLASSIFICACAO_INICIAL",
+    9
+   ],
+   "DH_CLASSIFICACAO_INICIAL_hour": [
+    "DH_CLASSIFICACAO_INICIAL",
+    14
+   ],
+   "DH_CLASSIFICACAO_INICIAL_minute": [
+    "DH_CLASSIFICACAO_INICIAL",
+    19
+   ],
+   "DH_CLASSIFICACAO_INICIAL_month": [
+    "DH_CLASSIFICACAO_INICIAL",
+    5
+   ],
+   "DH_CLASSIFICACAO_INICIAL_year": [
+    "DH_CLASSIFICACAO_INICIAL",
+    4
+   ],
+   "DH_CLASSIFICACAO_INICIAL_yearMonth": [
+    "DH_CLASSIFICACAO_INICIAL",
+    33
+   ],
+   "DH_MEDICO_ALTA_date": [
+    "DH_MEDICO_ALTA",
+    34
+   ],
+   "DH_MEDICO_ALTA_day": [
+    "DH_MEDICO_ALTA",
+    9
+   ],
+   "DH_MEDICO_ALTA_hour": [
+    "DH_MEDICO_ALTA",
+    14
+   ],
+   "DH_MEDICO_ALTA_minute": [
+    "DH_MEDICO_ALTA",
+    19
+   ],
+   "DH_MEDICO_ALTA_month": [
+    "DH_MEDICO_ALTA",
+    5
+   ],
+   "DH_MEDICO_ALTA_year": [
+    "DH_MEDICO_ALTA",
+    4
+   ],
+   "DH_MEDICO_ALTA_yearMonth": [
+    "DH_MEDICO_ALTA",
+    33
+   ],
+   "DH_MEDICO_CHAMADA_date": [
+    "DH_MEDICO_CHAMADA",
+    34
+   ],
+   "DH_MEDICO_CHAMADA_day": [
+    "DH_MEDICO_CHAMADA",
+    9
+   ],
+   "DH_MEDICO_CHAMADA_hour": [
+    "DH_MEDICO_CHAMADA",
+    14
+   ],
+   "DH_MEDICO_CHAMADA_minute": [
+    "DH_MEDICO_CHAMADA",
+    19
+   ],
+   "DH_MEDICO_CHAMADA_month": [
+    "DH_MEDICO_CHAMADA",
+    5
+   ],
+   "DH_MEDICO_CHAMADA_year": [
+    "DH_MEDICO_CHAMADA",
+    4
+   ],
+   "DH_MEDICO_CHAMADA_yearMonth": [
+    "DH_MEDICO_CHAMADA",
+    33
+   ],
+   "DH_MEDICO_FINAL_date": [
+    "DH_MEDICO_FINAL",
+    34
+   ],
+   "DH_MEDICO_FINAL_day": [
+    "DH_MEDICO_FINAL",
+    9
+   ],
+   "DH_MEDICO_FINAL_hour": [
+    "DH_MEDICO_FINAL",
+    14
+   ],
+   "DH_MEDICO_FINAL_minute": [
+    "DH_MEDICO_FINAL",
+    19
+   ],
+   "DH_MEDICO_FINAL_month": [
+    "DH_MEDICO_FINAL",
+    5
+   ],
+   "DH_MEDICO_FINAL_year": [
+    "DH_MEDICO_FINAL",
+    4
+   ],
+   "DH_MEDICO_FINAL_yearMonth": [
+    "DH_MEDICO_FINAL",
+    33
+   ],
+   "DH_MEDICO_INICIAL_date": [
+    "DH_MEDICO_INICIAL",
+    34
+   ],
+   "DH_MEDICO_INICIAL_day": [
+    "DH_MEDICO_INICIAL",
+    9
+   ],
+   "DH_MEDICO_INICIAL_hour": [
+    "DH_MEDICO_INICIAL",
+    14
+   ],
+   "DH_MEDICO_INICIAL_minute": [
+    "DH_MEDICO_INICIAL",
+    19
+   ],
+   "DH_MEDICO_INICIAL_month": [
+    "DH_MEDICO_INICIAL",
+    5
+   ],
+   "DH_MEDICO_INICIAL_year": [
+    "DH_MEDICO_INICIAL",
+    4
+   ],
+   "DH_MEDICO_INICIAL_yearMonth": [
+    "DH_MEDICO_INICIAL",
+    33
+   ],
+   "DH_RETIRADA_SENHA_date": [
+    "DH_RETIRADA_SENHA",
+    34
+   ],
+   "DH_RETIRADA_SENHA_day": [
+    "DH_RETIRADA_SENHA",
+    9
+   ],
+   "DH_RETIRADA_SENHA_hour": [
+    "DH_RETIRADA_SENHA",
+    14
+   ],
+   "DH_RETIRADA_SENHA_minute": [
+    "DH_RETIRADA_SENHA",
+    19
+   ],
+   "DH_RETIRADA_SENHA_month": [
+    "DH_RETIRADA_SENHA",
+    5
+   ],
+   "DH_RETIRADA_SENHA_year": [
+    "DH_RETIRADA_SENHA",
+    4
+   ],
+   "DH_RETIRADA_SENHA_yearMonth": [
+    "DH_RETIRADA_SENHA",
+    33
+   ],
+   "DT_ATENDIMENTO_date": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_hour": [
+    "DT_ATENDIMENTO",
+    14
+   ],
+   "DT_ATENDIMENTO_minute": [
+    "DT_ATENDIMENTO",
+    19
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "TEMPO_ESPERA_CADASTRO": "AVG(CASE WHEN NM_COR NOT IN ('VERMELHO','LARANJA') AND CD_ORI_ATE NOT IN (46, 75) THEN TEMP_ESPERA_RECEPCAO/60 END)",
+   "TEMPO_PROCESSO_CADASTRO": "AVG(CASE WHEN NM_COR NOT IN ('VERMELHO','LARANJA') AND CD_ORI_ATE NOT IN (46, 75) THEN TEMP_REAL_RECEPCAO/60 END)",
+   "TEMPO_MAXIMO_ESPERA_CADASTRO": "MAX(CASE WHEN NM_COR NOT IN ('VERMELHO','LARANJA') AND CD_ORI_ATE NOT IN (46, 75) THEN TEMP_ESPERA_RECEPCAO/60 END)",
+   "QT_CASOS_ACIMA_15MIN_CADASTRO": " SUM(CASE WHEN NM_COR NOT IN ('VERMELHO','LARANJA') AND CD_ORI_ATE NOT IN (46, 75) AND TEMP_ESPERA_RECEPCAO/60 > 15 THEN 1 ELSE 0 END)",
+   "QT_ATENDIMENTOS_TOTAL_CADASTRO": " COUNT(*)"
+  }
+ },
+ {
+  "metadado": "6-891",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_INCIDENTE": "string",
+   "CD_REG_FAT": "integer",
+   "CD_REMESSA": "integer",
+   "COMPETENCIA_FECHAMENTO": "datetime",
+   "DT_FECHAMENTO": "datetime",
+   "DT_REMESSA": "datetime",
+   "NIVEL_DIVERGENCIA": "string",
+   "NM_CONVENIO": "string",
+   "SN_TRATAMENTO_APLICADO": "string",
+   "VL_FECHADO_BASE_MV": "number",
+   "VL_FECHADO_GERENCIAL": "number"
+  },
+  "derivadas": {
+   "COMPETENCIA_FECHAMENTO_date": [
+    "COMPETENCIA_FECHAMENTO",
+    34
+   ],
+   "COMPETENCIA_FECHAMENTO_day": [
+    "COMPETENCIA_FECHAMENTO",
+    9
+   ],
+   "COMPETENCIA_FECHAMENTO_hour": [
+    "COMPETENCIA_FECHAMENTO",
+    14
+   ],
+   "COMPETENCIA_FECHAMENTO_minute": [
+    "COMPETENCIA_FECHAMENTO",
+    19
+   ],
+   "COMPETENCIA_FECHAMENTO_month": [
+    "COMPETENCIA_FECHAMENTO",
+    5
+   ],
+   "COMPETENCIA_FECHAMENTO_year": [
+    "COMPETENCIA_FECHAMENTO",
+    4
+   ],
+   "COMPETENCIA_FECHAMENTO_yearMonth": [
+    "COMPETENCIA_FECHAMENTO",
+    33
+   ],
+   "DT_FECHAMENTO_date": [
+    "DT_FECHAMENTO",
+    34
+   ],
+   "DT_FECHAMENTO_day": [
+    "DT_FECHAMENTO",
+    9
+   ],
+   "DT_FECHAMENTO_hour": [
+    "DT_FECHAMENTO",
+    14
+   ],
+   "DT_FECHAMENTO_minute": [
+    "DT_FECHAMENTO",
+    19
+   ],
+   "DT_FECHAMENTO_month": [
+    "DT_FECHAMENTO",
+    5
+   ],
+   "DT_FECHAMENTO_year": [
+    "DT_FECHAMENTO",
+    4
+   ],
+   "DT_FECHAMENTO_yearMonth": [
+    "DT_FECHAMENTO",
+    33
+   ],
+   "DT_REMESSA_date": [
+    "DT_REMESSA",
+    34
+   ],
+   "DT_REMESSA_day": [
+    "DT_REMESSA",
+    9
+   ],
+   "DT_REMESSA_hour": [
+    "DT_REMESSA",
+    14
+   ],
+   "DT_REMESSA_minute": [
+    "DT_REMESSA",
+    19
+   ],
+   "DT_REMESSA_month": [
+    "DT_REMESSA",
+    5
+   ],
+   "DT_REMESSA_year": [
+    "DT_REMESSA",
+    4
+   ],
+   "DT_REMESSA_yearMonth": [
+    "DT_REMESSA",
+    33
+   ]
+  },
+  "calculados": {
+   "PERC_REMETIDO": "                         CASE\r\n    WHEN SUM(VL_FECHADO_GERENCIAL) = 0 THEN 0\r\n    ELSE\r\n        (\r\n            SUM(\r\n                CASE\r\n                    WHEN CD_REMESSA IS NOT NULL\r\n                    THEN VL_FECHADO_GERENCIAL\r\n                    ELSE 0\r\n                END\r\n            )\r\n            /\r\n            SUM(VL_FECHADO_GERENCIAL)\r\n        ) * 100\r\nEND"
+  }
+ },
+ {
+  "metadado": "6-69",
+  "colunas": {
+   "CD_ATENDIMENTO": "integer",
+   "CD_CID": "string",
+   "CD_CIDADE": "integer",
+   "CD_CONVENIO": "integer",
+   "CD_EMPRESA": "integer",
+   "CD_GRUPO_CID": "integer",
+   "CD_IBGE_CIDADE": "integer",
+   "CD_IBGE_UF": "string",
+   "CD_PACIENTE": "integer",
+   "CD_PAIS": "integer",
+   "CD_PRESTADOR": "integer",
+   "CD_SETOR_ORIGEM": "integer",
+   "CD_SGRUPO_CID": "string",
+   "CD_TIPO_INTERNACAO": "integer",
+   "DH_ALTA": "datetime",
+   "DH_ALTA_MEDICA": "datetime",
+   "DH_ATENDIMENTO": "datetime",
+   "DS_BIMESTRE_ATENDIMENTO": "string",
+   "DS_CID": "string",
+   "DS_COR": "string",
+   "DS_ESTADO_CIVIL": "string",
+   "DS_FAIXA_ETARIA_ANS": "string",
+   "DS_GRUPO_CID": "string",
+   "DS_QUADRIMESTRE_ATENDIMENTO": "string",
+   "DS_SEMESTRE_ATENDIMENTO": "string",
+   "DS_SEXO": "string",
+   "DS_SGRUPO_CID": "string",
+   "DS_SN_ALTA": "string",
+   "DS_TIPO_CONVENIO": "string",
+   "DS_TIPO_INTERNACAO": "string",
+   "DS_TP_ATENDIMENTO": "string",
+   "DS_TRIMESTRE_ATENDIMENTO": "string",
+   "DT_ALTA": "datetime",
+   "DT_ATENDIMENTO": "datetime",
+   "DT_NASCIMENTO": "datetime",
+   "NM_BAIRRO": "string",
+   "NM_CIDADE": "string",
+   "NM_CONVENIO": "string",
+   "NM_EMPRESA": "string",
+   "NM_PACIENTE": "string",
+   "NM_PAIS": "string",
+   "NM_PRESTADOR": "string",
+   "NM_SETOR_ORIGEM": "string",
+   "NM_UF": "string",
+   "NR_CEP": "string",
+   "QT_ANO_IDADE": "number",
+   "QT_DIAS_PERMANENCIA": "number",
+   "QT_SEG_PERMANENCIA": "number",
+   "SG_UF": "string",
+   "TP_ATENDIMENTO": "string",
+   "TP_COR": "string",
+   "TP_ESTADO_CIVIL": "string",
+   "TP_SEXO": "string"
+  },
+  "derivadas": {
+   "DT_ALTA_day": [
+    "DT_ALTA",
+    9
+   ],
+   "DT_ALTA_hierarchy": [
+    "DT_ALTA",
+    34
+   ],
+   "DT_ALTA_month": [
+    "DT_ALTA",
+    5
+   ],
+   "DT_ALTA_year": [
+    "DT_ALTA",
+    4
+   ],
+   "DT_ALTA_yearMonth": [
+    "DT_ALTA",
+    33
+   ],
+   "DT_ATENDIMENTO_day": [
+    "DT_ATENDIMENTO",
+    9
+   ],
+   "DT_ATENDIMENTO_hierarchy": [
+    "DT_ATENDIMENTO",
+    34
+   ],
+   "DT_ATENDIMENTO_month": [
+    "DT_ATENDIMENTO",
+    5
+   ],
+   "DT_ATENDIMENTO_year": [
+    "DT_ATENDIMENTO",
+    4
+   ],
+   "DT_ATENDIMENTO_yearMonth": [
+    "DT_ATENDIMENTO",
+    33
+   ]
+  },
+  "calculados": {
+   "MD_QT_TOTAL_ATENDIMENTO": "aggCnt(\"CD_ATENDIMENTO\")",
+   "MD_QT_IDADE_MEDIA": "aggAvg(\"QT_ANO_IDADE\")",
+   "MD_QT_MEDIA_DIAS_PERMANENCIA": "aggAvg(\"QT_DIAS_PERMANENCIA\")",
+   "MD_QT_MEDIA_TEMPO_PERMANENCIA": "aggAvg(\"QT_SEG_PERMANENCIA\")",
+   "MD_QT_PACIENTE": "aggDCnt(\"CD_PACIENTE\")"
+  }
+ }
+]

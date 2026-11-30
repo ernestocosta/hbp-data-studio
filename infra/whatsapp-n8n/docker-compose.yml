@@ -1,0 +1,55 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: hbp-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=America/Belem
+      - TZ=America/Belem
+      - N8N_HOST=SEU_SERVIDOR
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://SEU_SERVIDOR:5678/
+      - N8N_SECURE_COOKIE=false
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - WAHA_API_KEY=${WAHA_API_KEY}
+      - WAHA_SESSION=default
+      - N8N_WHATSAPP_TOKEN=${N8N_WHATSAPP_TOKEN}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - waha
+
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: hbp-waha
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3010:3000"
+    environment:
+      - TZ=America/Belem
+      - WAHA_API_KEY=${WAHA_API_KEY}
+      - WAHA_DASHBOARD_ENABLED=True
+      - WAHA_DASHBOARD_USERNAME=admin
+      - WAHA_DASHBOARD_PASSWORD=${WAHA_DASHBOARD_PASSWORD}
+      - WHATSAPP_SWAGGER_ENABLED=True
+      - WHATSAPP_SWAGGER_USERNAME=admin
+      - WHATSAPP_SWAGGER_PASSWORD=${WAHA_DASHBOARD_PASSWORD}
+      - WHATSAPP_DEFAULT_ENGINE=GOWS
+      - WHATSAPP_START_SESSION=default
+      - WHATSAPP_RESTART_ALL_SESSIONS=True
+      - WAHA_CLIENT_DEVICE_NAME=BP Data Studio
+      - WAHA_BASE_URL=http://localhost:3010
+      - WAHA_PRINT_QR=False
+      - WAHA_LOG_FORMAT=PRETTY
+      - WAHA_LOG_LEVEL=info
+    volumes:
+      - waha_sessions:/app/.sessions
+      - waha_media:/app/.media
+
+volumes:
+  n8n_data:
+  waha_sessions:
+  waha_media:

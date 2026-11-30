@@ -1,0 +1,145 @@
+# Compose de PRODUÇÃO (hbpdev SEU_SERVIDOR — migrado do hbplab SEU_SERVIDOR)
+# Usado pelo job deploy_producao do .gitlab-ci.yml.
+# __REGISTRY_IMAGE__ e __IMAGE_TAG__ são substituídos pelo pipeline;
+# o arquivo final fica em $DEPLOY_DIR/docker-compose.yml no servidor.
+# Não faz build — só usa as imagens publicadas no Container Registry.
+#
+# PUBLIC_HOST (opcional no .env) = IP/host pelo qual a rede acessa o servidor.
+#
+# WhatsApp (n8n + WAHA/GOWS) sobe junto. Os segredos WAHA_API_KEY,
+# WAHA_DASHBOARD_PASSWORD e N8N_WHATSAPP_TOKEN ficam no .env do servidor
+# (o pipeline gera na primeira vez se não existirem).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-interface_bi_bp}
+      POSTGRES_USER: ${POSTGRES_USER:-interface_bi_bp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-interface_bi_bp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+    restart: unless-stopped
+
+  backend:
+    image: __REGISTRY_IMAGE__/backend:__IMAGE_TAG__
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      # WhatsApp: backend fala com o n8n pela rede interna do compose
+      N8N_WHATSAPP_WEBHOOK_URL: http://n8n:5678/webhook/hbp-whatsapp
+      # Bot de consultas: backend responde direto pelo WAHA (WAHA_API_KEY vem do .env)
+      WAHA_BASE_URL: http://waha:3000
+      WAHA_SESSION: default
+    volumes:
+      # arquivos enviados na tela Conexões de dados (SQLite, DuckDB, CSV, Excel)
+      - conexoes_arquivos:/app/dados
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks: [internal]
+    restart: unless-stopped
+
+  frontend:
+    image: __REGISTRY_IMAGE__/frontend:__IMAGE_TAG__
+    networks: [internal]
+    restart: unless-stopped
+
+  nginx:
+    image: __REGISTRY_IMAGE__/nginx:__IMAGE_TAG__
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    networks: [internal]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # WhatsApp: n8n (workflow hbp-whatsapp) + WAHA (engine GOWS)
+  # ---------------------------------------------------------------------------
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    ports:
+      - "${N8N_HOST_PORT:-5678}:5678"
+    mem_limit: 512m
+    environment:
+      GENERIC_TIMEZONE: America/Belem
+      TZ: America/Belem
+      N8N_HOST: ${PUBLIC_HOST:-SEU_SERVIDOR}
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://${PUBLIC_HOST:-SEU_SERVIDOR}:${N8N_HOST_PORT:-5678}/
+      N8N_SECURE_COOKIE: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "168"
+      WAHA_API_KEY: ${WAHA_API_KEY:?defina WAHA_API_KEY no .env}
+      WAHA_SESSION: default
+      N8N_WHATSAPP_TOKEN: ${N8N_WHATSAPP_TOKEN:?defina N8N_WHATSAPP_TOKEN no .env}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - waha
+    networks: [internal]
+    restart: unless-stopped
+
+  waha:
+    image: devlikeapro/waha:latest
+    ports:
+      # dashboard p/ ler o QR (protegido por usuário/senha); depois pode trocar p/ 127.0.0.1
+      - "${WAHA_HOST_PORT:-3010}:3000"
+    mem_limit: 384m
+    environment:
+      TZ: America/Belem
+      WAHA_API_KEY: ${WAHA_API_KEY:?defina WAHA_API_KEY no .env}
+      WAHA_DASHBOARD_ENABLED: "True"
+      WAHA_DASHBOARD_USERNAME: admin
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:?defina WAHA_DASHBOARD_PASSWORD no .env}
+      WHATSAPP_SWAGGER_ENABLED: "True"
+      WHATSAPP_SWAGGER_USERNAME: admin
+      WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:?defina WAHA_DASHBOARD_PASSWORD no .env}
+      WHATSAPP_DEFAULT_ENGINE: GOWS
+      WHATSAPP_START_SESSION: default
+      WHATSAPP_RESTART_ALL_SESSIONS: "True"
+      WAHA_CLIENT_DEVICE_NAME: BP Data Studio
+      WAHA_BASE_URL: http://${PUBLIC_HOST:-SEU_SERVIDOR}:${WAHA_HOST_PORT:-3010}
+      WAHA_PRINT_QR: "False"
+      WAHA_LOG_FORMAT: PRETTY
+      WAHA_LOG_LEVEL: info
+      # Bot de consultas: toda mensagem recebida vai pro backend, que responde
+      # (só números cadastrados em Automações e WhatsApp > Bot de consultas).
+      WHATSAPP_HOOK_URL: http://backend:8000/api/v1/whatsapp/inbound?token=${N8N_WHATSAPP_TOKEN:?defina N8N_WHATSAPP_TOKEN no .env}
+      # poll.vote / poll.vote.failed: votos na enquete do menu do bot.
+      WHATSAPP_HOOK_EVENTS: message,poll.vote,poll.vote.failed
+    volumes:
+      - waha_sessions:/app/.sessions
+      - waha_media:/app/.media
+    networks: [internal]
+    restart: unless-stopped
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  conexoes_arquivos:
+  n8n_data:
+  waha_sessions:
+  waha_media:

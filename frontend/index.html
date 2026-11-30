@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/bp-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a707e" />
+    <meta name="description" content="Interface BI da Beneficente Portuguesa do Pará" />
+    <title>Interface BI BP — Beneficente Portuguesa do Pará</title>
+    <script>
+      // Aplica a classe "dark" antes do primeiro paint pra evitar flash de tema
+      // errado (FOUC) enquanto o React ainda não montou o ThemeProvider.
+      (function () {
+        try {
+          var salvo = localStorage.getItem("hbp-theme");
+          var escuro =
+            salvo === "dark" ||
+            (salvo !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", escuro);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

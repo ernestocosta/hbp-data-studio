@@ -1,0 +1,77 @@
+# Copiar como docker-compose.dedicado.yml na raiz do hbp-data-studio.
+name: bp-bi
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-interface_bi_bp}
+      POSTGRES_USER: ${POSTGRES_USER:-interface_bi_bp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina senha privada do PostgreSQL}
+    volumes: ["${BI_POSTGRES_DIR:?Defina pasta persistente do PostgreSQL}:/var/lib/postgresql/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U ${POSTGRES_USER:-interface_bi_bp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [bi]
+    logging: &logs
+      options: {max-size: "10m", max-file: "3"}
+  backend:
+    build: ./backend
+    image: ${BI_BACKEND_IMAGE:-bp-bi-backend:20261123}
+    env_file: ${BI_PRIVATE_ENV:?Defina arquivo privado da configuracao BI}
+    environment:
+      POSTGRES_HOST: postgres
+      # Limite ao recorte original. Oracle permanece somente leitura.
+      TZ: America/Belem
+    volumes: ["${BI_UPLOADS_DIR:?Defina pasta persistente das fontes enviadas}:/app/dados"]
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks: [bi]
+    logging: *logs
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infra/dedicado/Dockerfile.frontend
+    image: ${BI_FRONTEND_IMAGE:-bp-bi-frontend:20261123}
+    restart: unless-stopped
+    networks: [bi]
+    logging: *logs
+  nginx:
+    image: nginx:1.28-alpine
+    volumes: ["./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+      frontend: {condition: service_started}
+    networks: [bi]
+    logging: *logs
+  edge:
+    image: nginx:1.28-alpine
+    user: "101:101"
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    ports: ["${BI_BIND_IP:-127.0.0.1}:${BI_HTTPS_PORT:-8444}:8443"]
+    volumes:
+      - ./infra/dedicado/nginx-tls.conf:/etc/nginx/nginx.conf:ro
+      - ${BI_TLS_CERT:?Defina certificado HTTPS do BI}:/run/secrets/tls.crt:ro
+      - ${BI_TLS_KEY:?Defina chave HTTPS do BI}:/run/secrets/tls.key:ro
+    depends_on: [nginx]
+    networks: [bi]
+    logging: *logs
+networks:
+  bi:
+    driver: bridge
+    ipam:
+      config: [{subnet: "${BI_DOCKER_SUBNET:?Confirme faixa Docker sem conflito}"}]

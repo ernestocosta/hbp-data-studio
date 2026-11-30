@@ -1,0 +1,275 @@
+{
+  "name": "HBP - Alertas WhatsApp (WAHA)",
+  "nodes": [
+    {
+      "id": "db280336-8053-4346-a883-491b4b67f188",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "62a1cf96-05f9-451c-a487-bd6d704f3707",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hbp-whatsapp",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "d91e32fc-bb07-40be-af61-f8702792f476",
+      "name": "Token valido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [220, 0],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.headers['x-hbp-token'] || '' }}",
+              "operation": "equal",
+              "value2": "={{ $env.N8N_WHATSAPP_TOKEN }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "9e9e18ef-7384-476c-ad68-627992096bbf",
+      "name": "WAHA - Verifica numero",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, -100],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://waha:3000/api/contacts/check-exists?session=' + ($env.WAHA_SESSION || 'default') + '&phone=' + String($json.body.number || '').replace(/\\D/g, '') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Api-Key", "value": "={{ $env.WAHA_API_KEY }}" }
+          ]
+        },
+        "options": {
+          "response": { "response": { "fullResponse": true, "neverError": true } }
+        }
+      }
+    },
+    {
+      "id": "f8668a6d-24ed-4cb2-a78c-7c7762214051",
+      "name": "Tem WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [680, -100],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.statusCode === 200 && $json.body.numberExists === true }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "954693f2-2e08-4406-9e05-ee7ebceddd02",
+      "name": "Responde sem WhatsApp",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 400, error: 'Bad Request', response: { message: [ { exists: false, number: String($('Webhook').item.json.body.number || ''), jid: String($('Webhook').item.json.body.number || '') + '@s.whatsapp.net' } ] } }) }}",
+        "options": { "responseCode": 400 }
+      }
+    },
+    {
+      "id": "b1b89413-0f91-4865-b8f9-1e8324549a60",
+      "name": "Responde token invalido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [460, 120],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 401, error: 'Unauthorized', response: { message: 'Token X-HBP-Token invalido ou ausente' } }) }}",
+        "options": { "responseCode": 401 }
+      }
+    },
+    {
+      "id": "5e3f9503-deb8-419b-8509-e9e0c11c3660",
+      "name": "Monta envios (texto/imagens)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, -200],
+      "parameters": {
+        "jsCode": "const check = $input.first().json.body || {};\nconst w = $('Webhook').first().json.body || {};\nconst session = $env.WAHA_SESSION || 'default';\nconst chatId = check.chatId;\nconst text = String(w.text || '');\nconst images = (Array.isArray(w.images) ? w.images : []).filter(i => i && (i.data || i.url));\n// Igual ao Telegram: primeiro o texto, depois um sendImage por grafico\n// com o titulo do grafico como legenda.\nconst out = [{ json: { endpoint: 'sendText', body: { session, chatId, text } } }];\nimages.forEach((img, i) => {\n  const file = { mimetype: img.mimetype || 'image/jpeg', filename: img.filename || ('grafico-' + (i + 1) + '.jpg') };\n  if (img.data) file.data = img.data; else file.url = img.url;\n  out.push({ json: { endpoint: 'sendImage', body: { session, chatId, file, caption: String(img.caption || '') } } });\n});\nreturn out;"
+      }
+    },
+    {
+      "id": "57d9045e-d209-4b02-a924-bfad73f72b3f",
+      "name": "WAHA - Envia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, -200],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://waha:3000/api/' + $json.endpoint }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Api-Key", "value": "={{ $env.WAHA_API_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 60000,
+          "response": { "response": { "fullResponse": true, "neverError": true } }
+        }
+      }
+    },
+    {
+      "id": "aac699ea-af73-4a2a-8071-070e48ade132",
+      "name": "Consolida resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2000, -200],
+      "parameters": {
+        "jsCode": "// Resultado = texto + graficos (WAHA - Envia). O botao do painel e extra:\n// se a previa falhar, ja caiu no fallback em texto e nao derruba o envio.\nconst res = $('WAHA - Envia').all().map(i => i.json);\nconst fail = res.find(r => !r.statusCode || r.statusCode >= 300);\nconst first = res[0] || {};\nlet botao = 'sem_link';\ntry { botao = $('WAHA - Botao do painel').first().json.statusCode < 300 ? 'previa' : 'texto'; } catch (e) {}\nreturn [{ json: { statusCode: fail ? (fail.statusCode || 502) : 200, body: fail ? fail.body : first.body, enviados: res.length, botao } }];"
+      }
+    },
+    {
+      "id": "c804ad9f-0f7b-4130-a291-d16d20871841",
+      "name": "Responde resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2220, -200],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.statusCode < 300 ? { key: { id: ($json.body && $json.body.id && ($json.body.id._serialized || $json.body.id.id)) || ($json.body && $json.body.id) || null }, status: 'SENT', provider: 'waha', enviados: $json.enviados } : { status: $json.statusCode, error: 'WAHA', response: { message: [ ($json.body && ($json.body.message || $json.body.error)) || JSON.stringify($json.body) ] } }) }}",
+        "options": { "responseCode": "={{ $json.statusCode }}" }
+      }
+    },
+    {
+      "id": "a3f1c2d4-1b2c-4d5e-8f90-0a1b2c3d4e01",
+      "name": "Tem botao do painel?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1340, -200],
+      "executeOnce": true,
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ !!($('Webhook').first().json.body.link && $('Webhook').first().json.body.link.url) }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a3f1c2d4-1b2c-4d5e-8f90-0a1b2c3d4e02",
+      "name": "WAHA - Botao do painel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, -300],
+      "executeOnce": true,
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/send/link-custom-preview",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Api-Key", "value": "={{ $env.WAHA_API_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const l = $('Webhook').first().json.body.link; const b = { session: $env.WAHA_SESSION || 'default', chatId: $('Monta envios (texto/imagens)').first().json.body.chatId, text: String(l.text || l.url), linkPreviewHighQuality: true, preview: { url: String(l.url), title: String(l.title || 'Abrir painel completo'), description: String(l.description || '') } }; if (l.image && (l.image.data || l.image.url)) b.preview.image = l.image; return JSON.stringify(b); })() }}",
+        "options": {
+          "timeout": 60000,
+          "response": { "response": { "fullResponse": true, "neverError": true } }
+        }
+      }
+    },
+    {
+      "id": "a3f1c2d4-1b2c-4d5e-8f90-0a1b2c3d4e03",
+      "name": "Botao enviado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1780, -300],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ !!$json.statusCode && $json.statusCode < 300 }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a3f1c2d4-1b2c-4d5e-8f90-0a1b2c3d4e04",
+      "name": "WAHA - Link em texto (fallback)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1780, -100],
+      "executeOnce": true,
+      "parameters": {
+        "method": "POST",
+        "url": "http://waha:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Api-Key", "value": "={{ $env.WAHA_API_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session: $env.WAHA_SESSION || 'default', chatId: $('Monta envios (texto/imagens)').first().json.body.chatId, text: String($('Webhook').first().json.body.link.fallback_text || ('Abrir painel completo: ' + $('Webhook').first().json.body.link.url)) }) }}",
+        "options": {
+          "timeout": 60000,
+          "response": { "response": { "fullResponse": true, "neverError": true } }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Token valido?", "type": "main", "index": 0 }]] },
+    "Token valido?": {
+      "main": [
+        [{ "node": "WAHA - Verifica numero", "type": "main", "index": 0 }],
+        [{ "node": "Responde token invalido", "type": "main", "index": 0 }]
+      ]
+    },
+    "WAHA - Verifica numero": { "main": [[{ "node": "Tem WhatsApp?", "type": "main", "index": 0 }]] },
+    "Tem WhatsApp?": {
+      "main": [
+        [{ "node": "Monta envios (texto/imagens)", "type": "main", "index": 0 }],
+        [{ "node": "Responde sem WhatsApp", "type": "main", "index": 0 }]
+      ]
+    },
+    "Monta envios (texto/imagens)": { "main": [[{ "node": "WAHA - Envia", "type": "main", "index": 0 }]] },
+    "WAHA - Envia": { "main": [[{ "node": "Tem botao do painel?", "type": "main", "index": 0 }]] },
+    "Consolida resultado": { "main": [[{ "node": "Responde resultado", "type": "main", "index": 0 }]] },
+    "Tem botao do painel?": {
+      "main": [
+        [{ "node": "WAHA - Botao do painel", "type": "main", "index": 0 }],
+        [{ "node": "Consolida resultado", "type": "main", "index": 0 }]
+      ]
+    },
+    "WAHA - Botao do painel": { "main": [[{ "node": "Botao enviado?", "type": "main", "index": 0 }]] },
+    "Botao enviado?": {
+      "main": [
+        [{ "node": "Consolida resultado", "type": "main", "index": 0 }],
+        [{ "node": "WAHA - Link em texto (fallback)", "type": "main", "index": 0 }]
+      ]
+    },
+    "WAHA - Link em texto (fallback)": { "main": [[{ "node": "Consolida resultado", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

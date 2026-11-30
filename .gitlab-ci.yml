@@ -1,0 +1,418 @@
+# CI/CD — HBP Data Studio
+#
+# Fluxo:
+# 1. build -> runners compartilhados do GitLab.com constroem backend/frontend/nginx
+#    e publicam no Container Registry do projeto (tag = SHA do commit + latest)
+# 2. deploy -> runner "shell" instalado no hbpdev (SEU_SERVIDOR, tag: hbpdev)
+#    só faz pull das imagens e sobe com docker compose (nada de build no servidor)
+#
+# Variáveis de CI/CD opcionais (Settings > CI/CD > Variables):
+#   DEPLOY_DIR            pasta do deploy no servidor (padrão: /opt/hbp-data-studio)
+#   COMPOSE_PROJECT_NAME  nome do projeto compose (padrão: hbp-data-studio)
+#                         -> mantenha o MESMO nome pra reaproveitar os volumes migrados.
+#
+# Migrado do hbplab (SEU_SERVIDOR) para o hbpdev em out/2026 (IP atual SEU_SERVIDOR).
+
+stages:
+  - build
+  - deploy
+
+variables:
+  DEPLOY_DIR: /opt/hbp-data-studio
+  COMPOSE_PROJECT_NAME: hbp-data-studio
+
+# ---------------------------------------------------------------------------
+# BUILD — roda nos runners do GitLab.com (docker-in-docker)
+# ---------------------------------------------------------------------------
+build:
+  stage: build
+  # Runner próprio do hbpdev (shell + Docker): os minutos de CI dos runners compartilhados
+  # do GitLab.com acabaram em 23/10/2026 (ci_quota_exceeded). Runner próprio não gasta cota.
+  tags:
+    - hbpdev
+  parallel:
+    matrix:
+      - SERVICE: [backend, frontend, nginx]
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  script:
+    - IMAGE="$CI_REGISTRY_IMAGE/$SERVICE"
+    - docker pull "$IMAGE:latest" || true
+    - docker build --cache-from "$IMAGE:latest" -t "$IMAGE:$CI_COMMIT_SHORT_SHA" -t "$IMAGE:latest" "./$SERVICE"
+    - docker push "$IMAGE:$CI_COMMIT_SHORT_SHA"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        docker push "$IMAGE:latest"
+      fi
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# ---------------------------------------------------------------------------
+# TESTES DO BACKEND — compila tudo e roda os testes de filtros/consulta (sem Oracle:
+# os testes usam SQLite em memória e dublês do client Oracle).
+# ---------------------------------------------------------------------------
+testes_backend:
+  stage: build
+  tags:
+    - hbpdev
+  script:
+    - |
+      docker run --rm -v "$CI_PROJECT_DIR/backend:/src:ro" python:3.12-slim sh -c '
+        set -e
+        cp -r /src /app && cd /app
+        pip install --no-cache-dir -q ".[dev]"
+        python -m compileall -q app alembic
+        alembic heads
+        test "$(alembic heads | grep -c head)" = "1" || { echo "ERRO: o Alembic tem mais de um head"; exit 1; }
+        python -m pytest -q -p no:cacheprovider tests/unit/test_sqlserver_agregado.py
+        python -m pytest -q -p no:cacheprovider tests/unit/test_filtros_painel.py tests/unit/test_public_dashboard.py tests/unit/test_sql_agregado.py tests/unit/test_usuarios_studio.py tests/unit/test_indicators.py::test_bpa_resumo_serializa_datas_e_decimais tests/unit/test_indicators.py::test_qualidade_competencias_nao_aceita_periodo tests/unit/test_indicators.py::test_fontes_sus_registradas_e_com_sql_existente tests/unit/test_migracao_datasets_sus.py tests/unit/test_conexoes_dados.py tests/unit/test_fontes_externas.py tests/unit/test_formula_python.py tests/unit/test_fontes_externas_agregacao.py tests/unit/test_cache_consultas.py tests/unit/test_carregamento_visuais.py tests/unit/test_fila_indicadores.py tests/unit/test_automation_recipients.py tests/unit/test_query_catalog.py tests/unit/test_sincronizar_campos.py tests/unit/test_sincronizar_campos_rota.py tests/unit/test_exportar_excel.py tests/unit/test_descrever_filtros.py
+      '
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# ---------------------------------------------------------------------------
+# DEPLOY — roda no runner shell do hbpdev (SEU_SERVIDOR)
+# ---------------------------------------------------------------------------
+paridade_totvs_78:
+  stage: deploy
+  tags: [hbpdev]
+  needs: [build, testes_backend]
+  resource_group: auditoria-totvs
+  script:
+    - |
+      set -eu
+      BACKEND_ID=$(docker compose -p "$COMPOSE_PROJECT_NAME" -f "$DEPLOY_DIR/docker-compose.yml" ps -q backend)
+      test -n "$BACKEND_ID"
+      echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+      docker pull "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
+      AUDIT_NAME="hbp-paridade-$CI_JOB_ID"
+      trap 'docker rm -f "$AUDIT_NAME" >/dev/null 2>&1 || true' EXIT
+      timeout --foreground --signal=TERM --kill-after=10s 240s docker run --rm --init --name "$AUDIT_NAME" --network "container:$BACKEND_ID" --env-file "$DEPLOY_DIR/.env" \
+        -e POSTGRES_HOST=postgres "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA" \
+        python -m app.services.paridade_sqlserver --painel 78 > paridade-totvs-78.txt
+  artifacts:
+    when: always
+    access: developer
+    paths: [paridade-totvs-78.txt]
+    expire_in: 7 days
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true
+
+limpar_ensaio_65ec3346:
+  stage: build
+  tags: [hbpdev]
+  needs: []
+  script:
+    - |
+      set -eu
+      for audit_id in $(docker ps -q --filter "ancestor=registry.gitlab.com/beneficente-portuguesa/hbp-data-studio/backend:65ec3346"); do
+        audit_cmd=$(docker inspect --format '{{json .Config.Cmd}}' "$audit_id")
+        audit_net=$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$audit_id")
+        if [ "$audit_cmd" = '["python","-m","app.services.paridade_sqlserver","--painel","78"]' ]; then
+          case "$audit_net" in
+            container:*) docker rm -f "$audit_id" ;;
+          esac
+        fi
+      done
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true
+
+deploy_producao:
+  stage: deploy
+  tags:
+    - hbpdev
+  # Só sobe se o build (inclui tsc do front) e os testes do backend passarem.
+  needs:
+    - build
+    - testes_backend
+  resource_group: producao-hbpdev
+  environment:
+    name: producao
+    url: http://SEU_SERVIDOR:8088
+  variables:
+    GIT_DEPTH: "1"
+    IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+  script:
+    - set -e
+    - mkdir -p "$DEPLOY_DIR"
+    - |
+      if [ ! -f "$DEPLOY_DIR/.env" ]; then
+        echo "ERRO: $DEPLOY_DIR/.env não existe no servidor. Crie a partir do .env.example antes do primeiro deploy."
+        exit 1
+      fi
+    # garante os segredos do WhatsApp no .env do servidor (gera só na primeira vez)
+    - |
+      for VAR in WAHA_API_KEY WAHA_DASHBOARD_PASSWORD N8N_WHATSAPP_TOKEN; do
+        if ! grep -qE "^${VAR}=.+" "$DEPLOY_DIR/.env"; then
+          sed -i "/^${VAR}=/d" "$DEPLOY_DIR/.env"
+          echo "${VAR}=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 48)" >> "$DEPLOY_DIR/.env"
+          echo "Gerado ${VAR} no .env do servidor"
+        fi
+      done
+    # gera o compose final com registry + tag do commit já fixados
+    - sed -e "s#__REGISTRY_IMAGE__#$CI_REGISTRY_IMAGE#g" -e "s#__IMAGE_TAG__#$IMAGE_TAG#g" docker-compose.prod.yml > "$DEPLOY_DIR/docker-compose.yml"
+    - cd "$DEPLOY_DIR"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker compose -p "$COMPOSE_PROJECT_NAME" pull
+    - docker compose -p "$COMPOSE_PROJECT_NAME" up -d --remove-orphans --wait --wait-timeout 480
+    - docker logout "$CI_REGISTRY" || true
+    # health check pela porta publicada do nginx (APP_PORT do .env; hoje 8088)
+    - APP_PORT=$(grep -E '^APP_PORT=' .env | cut -d= -f2 | tr -d '"' | tr -d "'" || true)
+    - APP_PORT=${APP_PORT:-8080}
+    - |
+      for i in $(seq 1 20); do
+        if curl -fsS "http://127.0.0.1:$APP_PORT/api/v1/health" > /dev/null; then
+          echo "Health OK na porta $APP_PORT"; break
+        fi
+        if [ "$i" = "20" ]; then
+          echo "Health check falhou"; docker compose -p "$COMPOSE_PROJECT_NAME" logs --tail=80 backend; exit 1
+        fi
+        sleep 5
+      done
+    # limpa imagens antigas DESTE projeto
+    - |
+      docker images "$CI_REGISTRY_IMAGE/*" --format '{{.Repository}}:{{.Tag}}' \
+        | grep -v ":$IMAGE_TAG$" | xargs -r docker rmi 2>/dev/null || true
+    - docker image prune -f
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Ativação separada: só fica disponível depois do deploy confirmado na main.
+.alternar_sqlserver:
+  stage: deploy
+  tags: [hbpdev]
+  needs: [deploy_producao]
+  resource_group: producao-hbpdev
+  environment:
+    name: producao
+    action: access
+  script:
+    - |
+      set -eu
+      case "$SQLSERVER_VALOR" in 0|1) ;; *) exit 1 ;; esac
+      cd "$DEPLOY_DIR"
+      test -f .env
+      if grep -q '^SQLSERVER_AGREGACAO=' .env; then
+        sed -i "s/^SQLSERVER_AGREGACAO=.*/SQLSERVER_AGREGACAO=$SQLSERVER_VALOR/" .env
+      else
+        printf '\nSQLSERVER_AGREGACAO=%s\n' "$SQLSERVER_VALOR" >> .env
+      fi
+      docker compose -p "$COMPOSE_PROJECT_NAME" up -d --no-deps --force-recreate --wait --wait-timeout 180 backend
+      docker compose -p "$COMPOSE_PROJECT_NAME" exec -T backend python -c "import os,urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health'); print('SQLSERVER_AGREGACAO=' + os.getenv('SQLSERVER_AGREGACAO','0'))"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+
+ativar_sqlserver:
+  extends: .alternar_sqlserver
+  variables:
+    SQLSERVER_VALOR: '1'
+
+voltar_python:
+  extends: .alternar_sqlserver
+  variables:
+    SQLSERVER_VALOR: '0'
+
+plano_totvs_select:
+  stage: deploy
+  tags: [hbpdev]
+  needs: [deploy_producao]
+  resource_group: auditoria-totvs
+  script:
+    - |
+      set -eu
+      BACKEND_ID=$(docker compose -p "$COMPOSE_PROJECT_NAME" -f "$DEPLOY_DIR/docker-compose.yml" ps -q backend)
+      test -n "$BACKEND_ID"
+      echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+      docker pull "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA"
+      AUDIT_NAME="hbp-plano-$CI_JOB_ID"
+      trap 'docker rm -f "$AUDIT_NAME" >/dev/null 2>&1 || true' EXIT
+      timeout --foreground --signal=TERM --kill-after=10s 90s docker run --rm --init --name "$AUDIT_NAME" --network "container:$BACKEND_ID" --env-file "$DEPLOY_DIR/.env" \
+        -e POSTGRES_HOST=postgres "$CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA" \
+        python -m app.services.plano_sqlserver --fonte 95 > plano-totvs-select.json
+  artifacts:
+    when: always
+    access: developer
+    paths: [plano-totvs-select.json]
+    expire_in: 7 days
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+
+plano_totvs_select_mr:
+  extends: plano_totvs_select
+  needs: [build, testes_backend]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true
+
+# ---------------------------------------------------------------------------
+# AMBIENTE DE TESTE DO MR — SEMPRE manual (nunca automático). Ver docs/AMBIENTE-TESTE-MR.md
+# Sobe a branch do MR no hbpdev (porta 8089, só rede interna) com uma CÓPIA do banco do
+# Studio feita por pipe (pg_dump | psql, sem arquivo intermediário) e com tudo que sai
+# para fora desligado. Produção não é tocada.
+# ---------------------------------------------------------------------------
+.ambiente_teste:
+  stage: deploy
+  tags: [hbpdev]
+  resource_group: ambiente-teste-mr
+  variables:
+    TESTE_PROJECT: hbp-data-studio-teste
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true
+
+# Só leitura: tamanho do banco do Studio em produção (nenhum dado sai do servidor).
+medir_banco_studio:
+  extends: .ambiente_teste
+  needs: []
+  script:
+    - |
+      set -euo pipefail
+      PROD_PG=$(docker compose -p "$COMPOSE_PROJECT_NAME" -f "$DEPLOY_DIR/docker-compose.yml" ps -q postgres)
+      test -n "$PROD_PG"
+      docker exec "$PROD_PG" sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT pg_size_pretty(pg_database_size(current_database())) AS tamanho_banco" -c "SELECT relname AS tabela, pg_size_pretty(pg_total_relation_size(relid)) AS tamanho FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10"'
+
+ambiente_teste_mr:
+  extends: .ambiente_teste
+  needs: [build, testes_backend]
+  environment:
+    name: teste-mr
+    url: http://SEU_SERVIDOR:8089
+    on_stop: remover_ambiente_teste
+  script:
+    - |
+      set -euo pipefail
+      # Pasta do compose de teste na home do runner (sem permissão em /opt); só o docker-compose.yml gerado fica nela.
+      TESTE_DIR="$HOME/hbp-data-studio-teste"
+      PROD_PG=$(docker compose -p "$COMPOSE_PROJECT_NAME" -f "$DEPLOY_DIR/docker-compose.yml" ps -q postgres)
+      test -n "$PROD_PG"
+      if docker volume ls -q | grep -q "^${TESTE_PROJECT}_"; then
+        echo "ERRO: já existe um ambiente de teste (volume ${TESTE_PROJECT}_*). Rode remover_ambiente_teste antes."
+        exit 1
+      fi
+      mkdir -p "$TESTE_DIR"
+      sed -e "s#__REGISTRY_IMAGE__#$CI_REGISTRY_IMAGE#g" -e "s#__IMAGE_TAG__#$CI_COMMIT_SHORT_SHA#g" -e "s#__DEPLOY_DIR__#$DEPLOY_DIR#g" \
+        docker-compose.teste-mr.yml > "$TESTE_DIR/docker-compose.yml"
+      cd "$TESTE_DIR"
+      # Segredos vêm do .env da produção, lido no lugar (nenhuma cópia do .env é gravada).
+      export TESTE_BOT_TOKEN=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 48)
+      # Chave JWT própria da cópia, nova a cada subida: nunca vazia, nunca igual à da produção.
+      export TESTE_SECRET_KEY=$(tr -dc 'a-f0-9' < /dev/urandom | head -c 64)
+      PROD_SECRET_KEY=$(grep -E '^SECRET_KEY=' "$DEPLOY_DIR/.env" | tail -n 1 | cut -d= -f2- | tr -d '"' | tr -d "'" || true)
+      PROD_SECRET_KEY=${PROD_SECRET_KEY:-changeme-dev-only}
+      if [ "${#TESTE_SECRET_KEY}" -lt 64 ]; then echo "ERRO: TESTE_SECRET_KEY vazia ou curta. Abortando."; exit 1; fi
+      if [ "$TESTE_SECRET_KEY" = "$PROD_SECRET_KEY" ]; then echo "ERRO: TESTE_SECRET_KEY igual à SECRET_KEY da produção. Abortando."; exit 1; fi
+      unset PROD_SECRET_KEY
+      echo "SECRET_KEY da cópia gerada (64 hex) e diferente da produção."
+      DC="docker compose -p $TESTE_PROJECT --env-file $DEPLOY_DIR/.env"
+      echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+      $DC pull
+      $DC up -d --wait --wait-timeout 120 postgres
+      TESTE_PG=$($DC ps -q postgres)
+      # Cópia por PIPE: pg_dump da produção direto no psql do Postgres de teste. Nenhum
+      # arquivo de dump é criado (nem no servidor, nem no GitLab).
+      docker exec "$PROD_PG" sh -c 'nice -n 10 pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner --no-privileges' \
+        | docker exec -i "$TESTE_PG" sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -q' > /dev/null
+      echo "Cópia feita por pipe (pg_dump | psql) — nenhum arquivo de dump gravado."
+      # Neutraliza na CÓPIA tudo que pode sair para fora (a produção não é tocada).
+      docker exec "$TESTE_PG" sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c "UPDATE automation_rules SET is_active = false" -c "UPDATE data_connections SET is_active = false" -c "UPDATE dashboards SET share_token = NULL WHERE share_token IS NOT NULL" -c "SELECT (SELECT count(*) FROM automation_rules WHERE is_active) AS automacoes_ativas, (SELECT count(*) FROM data_connections WHERE is_active) AS conexoes_ativas, (SELECT count(*) FROM dashboards WHERE share_token IS NOT NULL) AS links_publicos"'
+      $DC up -d --wait --wait-timeout 480
+      docker logout "$CI_REGISTRY" || true
+      PUBLIC_HOST=$(grep -E '^PUBLIC_HOST=' "$DEPLOY_DIR/.env" | cut -d= -f2 | tr -d '"' | tr -d "'" || true)
+      PUBLIC_HOST=${PUBLIC_HOST:-SEU_SERVIDOR}
+      for i in $(seq 1 20); do
+        if curl -fsS "http://$PUBLIC_HOST:8089/api/v1/health" > /dev/null; then echo "Ambiente de teste OK em http://$PUBLIC_HOST:8089"; break; fi
+        if [ "$i" = "20" ]; then echo "Health check falhou"; $DC logs --tail=80 backend; exit 1; fi
+        sleep 5
+      done
+      # Confere que o backend da cópia subiu com a chave própria (compara só o hash; nada é impresso).
+      TESTE_KEY_SHA=$(printf '%s' "$TESTE_SECRET_KEY" | sha256sum | cut -d' ' -f1)
+      BACKEND_KEY_SHA=$($DC exec -T backend python -c "import hashlib; from app.core.config import get_settings as g; print(hashlib.sha256(g().secret_key.encode()).hexdigest())" | tr -d '\r')
+      if [ "$BACKEND_KEY_SHA" != "$TESTE_KEY_SHA" ]; then echo "ERRO: o backend da cópia não está usando a TESTE_SECRET_KEY."; exit 1; fi
+      echo "Backend da cópia usando SECRET_KEY própria (hash confere)."
+      $DC exec -T backend python -c "from app.core.config import get_settings as g; print('app_env', g().app_env)"
+      $DC exec -T backend python -c "from app.core.config import get_settings as g; s=g(); print('scheduler', s.automation_scheduler_enabled, '| smtp', bool(s.smtp_host), '| telegram', bool(s.telegram_bot_token), '| whatsapp', bool(s.whatsapp_access_token or s.n8n_whatsapp_webhook_url or s.waha_base_url), '| push', bool(s.vapid_private_key), '| ia', s.ai_enabled)"
+
+remover_ambiente_teste:
+  extends: .ambiente_teste
+  needs: []
+  environment:
+    name: teste-mr
+    action: stop
+  script:
+    - |
+      set -euo pipefail
+      TESTE_DIR="$HOME/hbp-data-studio-teste"
+      export TESTE_BOT_TOKEN=remover  # só para a interpolação do compose no "down"
+      export TESTE_SECRET_KEY=remover  # idem
+      if [ -f "$TESTE_DIR/docker-compose.yml" ]; then
+        docker compose -p "$TESTE_PROJECT" --env-file "$DEPLOY_DIR/.env" -f "$TESTE_DIR/docker-compose.yml" down -v --remove-orphans
+      fi
+      for v in $(docker volume ls -q | grep "^${TESTE_PROJECT}_" || true); do docker volume rm "$v"; done
+      if docker volume ls -q | grep -q "^${TESTE_PROJECT}_"; then
+        echo "ERRO: sobrou volume do ambiente de teste:"; docker volume ls | grep "$TESTE_PROJECT"; exit 1
+      fi
+      rm -f "$TESTE_DIR/docker-compose.yml"
+      rmdir "$TESTE_DIR" 2>/dev/null || true
+      docker images "$CI_REGISTRY_IMAGE/*" --format '{{.Repository}}:{{.Tag}}' | grep ":$CI_COMMIT_SHORT_SHA$" | xargs -r docker rmi 2>/dev/null || true
+      echo "Ambiente de teste removido: containers parados e volume da cópia (${TESTE_PROJECT}_postgres_teste) apagado."
+
+# Liga/desliga a conexão TOTVS RM (id 2) SÓ na cópia do ambiente de teste, para os
+# testes visuais de painéis que usam o TOTVS. Altera apenas is_active (nunca usuário,
+# senha ou host) e falha se o container de teste não existir — nunca cai no Postgres
+# da produção. Sempre manuais.
+.totvs_teste:
+  extends: .ambiente_teste
+  needs: []
+  variables:
+    TESTE_PROJECT: hbp-data-studio-teste
+    TESTE_PG: hbp-data-studio-teste-postgres-1
+  before_script:
+    - |
+      set -euo pipefail
+      if ! docker inspect "$TESTE_PG" > /dev/null 2>&1; then
+        echo "ERRO: o container $TESTE_PG não existe (ambiente de teste fora do ar). Nada foi alterado."
+        exit 1
+      fi
+      PROJETO=$(docker inspect --format '{{ index .Config.Labels "com.docker.compose.project" }}' "$TESTE_PG")
+      if [ "$PROJETO" != "$TESTE_PROJECT" ]; then
+        echo "ERRO: $TESTE_PG pertence ao projeto '$PROJETO', não a '$TESTE_PROJECT'. Nada foi alterado."
+        exit 1
+      fi
+      echo "Container de teste confirmado: $TESTE_PG (projeto $PROJETO)."
+
+ligar_totvs_teste:
+  extends: .totvs_teste
+  script:
+    - |
+      set -euo pipefail
+      docker exec -i "$TESTE_PG" sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1' <<'SQL'
+      DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM data_connections WHERE id = 2 AND name = 'TOTVS RM') THEN
+          RAISE EXCEPTION 'Conexão id 2 "TOTVS RM" não encontrada na cópia';
+        END IF;
+      END $$;
+      UPDATE data_connections SET is_active = true WHERE id = 2 AND name = 'TOTVS RM' RETURNING id, name, is_active;
+      SELECT id, name, db_type, is_active FROM data_connections ORDER BY id;
+      SQL
+
+desligar_totvs_teste:
+  extends: .totvs_teste
+  script:
+    - |
+      set -euo pipefail
+      docker exec -i "$TESTE_PG" sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1' <<'SQL'
+      UPDATE data_connections SET is_active = false WHERE id = 2 RETURNING id, name, is_active;
+      SELECT id, name, db_type, is_active FROM data_connections ORDER BY id;
+      SQL

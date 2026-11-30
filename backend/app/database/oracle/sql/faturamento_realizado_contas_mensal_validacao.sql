@@ -1,0 +1,40 @@
+SELECT competencia,
+       SUM(valor_faturado) AS valor_faturado,
+       SUM(qtd_contas) AS qtd_contas
+  FROM (
+        SELECT TRUNC(f.dt_competencia, 'MM') AS competencia,
+               SUM(NVL(r.vl_total_conta, 0)) AS valor_faturado,
+               COUNT(*) AS qtd_contas
+          FROM DBAMV.FATURA f
+          JOIN DBAMV.REMESSA_FATURA rem
+            ON rem.cd_fatura = f.cd_fatura
+          JOIN DBAMV.REG_FAT r
+            ON r.cd_remessa = rem.cd_remessa
+          JOIN DBAMV.CONVENIO c
+            ON c.cd_convenio = r.cd_convenio
+         WHERE f.cd_multi_empresa = :cd_multi_empresa
+           AND f.dt_competencia >= :dt_inicio
+           AND f.dt_competencia < :dt_fim_exclusivo
+           AND f.dt_competencia <= TRUNC(SYSDATE, 'MM')
+           AND NVL(r.sn_diagno, 'N') = 'N'
+         GROUP BY TRUNC(f.dt_competencia, 'MM')
+        UNION ALL
+        SELECT TRUNC(f.dt_competencia, 'MM') AS competencia,
+               SUM(NVL(r.vl_total_conta, 0)) AS valor_faturado,
+               COUNT(*) AS qtd_contas
+          FROM DBAMV.FATURA f
+          JOIN DBAMV.REMESSA_FATURA rem
+            ON rem.cd_fatura = f.cd_fatura
+          JOIN DBAMV.REG_AMB r
+            ON r.cd_remessa = rem.cd_remessa
+          JOIN DBAMV.CONVENIO c
+            ON c.cd_convenio = r.cd_convenio
+         WHERE f.cd_multi_empresa = :cd_multi_empresa
+           AND f.dt_competencia >= :dt_inicio
+           AND f.dt_competencia < :dt_fim_exclusivo
+           AND f.dt_competencia <= TRUNC(SYSDATE, 'MM')
+           AND NVL(r.sn_diagno, 'N') = 'N'
+         GROUP BY TRUNC(f.dt_competencia, 'MM')
+       )
+ GROUP BY competencia
+ ORDER BY competencia
