@@ -83,7 +83,7 @@ def test_colaborador_convidado_ve_painel_publicado_fora_do_dominio() -> None:
 
         invite = admin.post(
             f"/api/v1/studio/dashboards/{dashboard_id}/collaborators",
-            json={"cd_usuario": "f08094"},
+            json={"cd_usuario": "f000126"},
         )
         assert invite.status_code == 200
         assert invite.json()["layout"]["collaborators"][0]["cd_usuario"] == "F000126"

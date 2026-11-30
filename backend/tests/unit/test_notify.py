@@ -83,7 +83,7 @@ def test_email_sem_smtp_simula_sem_repetir_destinatario_no_detail(mock_settings)
 
     resultado = EmailNotifier().send(
         NotificationMessage(
-            title="Alerta", body="Indicador fora do limite", recipient="Gestor@BP.ORG.BR"
+            title="Alerta", body="Indicador fora do limite", recipient="Gestor@EXEMPLO.ORG.BR"
         )
     )
 

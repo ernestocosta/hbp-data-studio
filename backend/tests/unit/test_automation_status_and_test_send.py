@@ -224,7 +224,7 @@ def test_envio_de_teste_de_regra_salva_em_dry_run_nao_grava_historico(mock_setti
                 schedule_label="Diariamente",
                 schedule_interval_minutes=1440,
                 timezone="America/Sao_Paulo",
-                recipients=["Gestor@BP.org.br"],
+                recipients=["Gestor@EXEMPLO.org.br"],
                 delivery_mode="text",
                 message_template="Valor: {metric_value}",
                 is_active=True,
@@ -245,7 +245,7 @@ def test_envio_de_teste_de_regra_salva_em_dry_run_nao_grava_historico(mock_setti
     assert "Valor: 3.589" in body["rendered_body"]
     assert body["results"] == [
         {
-            "recipient": "Gestor@BP.org.br",
+            "recipient": "Gestor@EXEMPLO.org.br",
             "status": "dry_run",
             "detail": "dry-run: SMTP não configurado, envio de e-mail simulado",
         }
